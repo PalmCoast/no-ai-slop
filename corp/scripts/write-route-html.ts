@@ -103,6 +103,8 @@ writeFileSync(
     "/build/ /build/index.html 200!",
     "/consult /consult/index.html 200!",
     "/consult/ /consult/index.html 200!",
+    "/send-your-bill /send-your-bill/index.html 200!",
+    "/send-your-bill/ /send-your-bill/index.html 200!",
     // B2B reset 2026-11-24: retired old-ladder pages 301 to the new offer pages.
     ...RETIRED_CONSULT_PATHS.flatMap((path) => [`${path} /consult 301!`, `${path}/ /consult 301!`]),
     ...RETIRED_AEO_PAGES.flatMap((r) => [`${r.path} ${r.to} 301!`, `${r.path}/ ${r.to} 301!`]),
