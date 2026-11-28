@@ -260,6 +260,11 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # Security hardening 2026-11-28 (staged for the batch deploy; see /workspace/security/BATCH-NOTES-2026-11-28.md).
+    # HSTS: every live subdomain was checked (infrastructure, latch, mall, www) and serves valid HTTPS. No preload.
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    # Report-Only first: review the browser console for violations before switching to Content-Security-Policy.
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com https://us.i.posthog.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.shopify.com https://fazier.com https://launchaf.com https://agenthiveinc.com https://firstdeploy.ai https://us.i.posthog.com; connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://ingesteer.services-prod.nsvcs.net; frame-src 'self' https://js.stripe.com https://checkout.stripe.com https://calendar.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
 [[headers]]
   for = "/assets/*"
