@@ -22,7 +22,8 @@ export const GO_LINKS: Record<string, GoLink> = {
   // /go/ads-sprint (retired $297 Ad Sprint, then the retired $150 audit) now lands on the sprint page.
   // Tests check the redirect target only; do not fetch these URLs.
   "ads-sprint": { url: "https://agenthiveinc.com/consult", kind: "page", label: "Sprint page (retired Ad Sprint / $150 audit traffic)" },
-  "ads-engine": { url: "https://buy.stripe.com/4gM9ATa6U2mD36tbuq2ZO1M", kind: "stripe", label: "AI Ad Sprint monthly — $997/mo" },
+  // /go/ads-engine was the $997/mo AI Ad Engine (plink_1UX116...). Retired 2026-11-29; old links land on the sprint page.
+  "ads-engine": { url: "https://agenthiveinc.com/consult", kind: "page", label: "Sprint page (retired $997/mo AI Ad Engine link)" },
   // Live on Palm Coast AI, 2026-11-10: price_1UaJ40FJWYd4pYuxxNJ078sT, unit_amount 75000.
   "burn-book": { url: "https://buy.stripe.com/7sYcN5a6Ud1hcH3eGC2ZO1O", kind: "stripe", label: "Burn Book board packet — $750 once" },
   // /go/consult-30 was the $75 30-minute consult; retired, lands on the sprint page.

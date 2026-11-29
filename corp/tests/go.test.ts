@@ -93,11 +93,11 @@ describe("/go tracker", () => {
     expect(goTarget("nope", "x")).toBeNull();
   });
 
-  it("keeps the monthly ad engine link", () => {
-    const monthly = new URL(goTarget("ads-engine", "ads")!);
-    expect(monthly.origin + monthly.pathname).toBe("https://buy.stripe.com/4gM9ATa6U2mD36tbuq2ZO1M");
-    expect(monthly.searchParams.get("client_reference_id")).toBe("ah_ads_ads-engine");
-    expect(GO_LINKS["ads-engine"].kind).toBe("stripe");
+  it("keeps a Stripe link example (burn-book)", () => {
+    const monthly = new URL(goTarget("burn-book", "ads")!);
+    expect(monthly.origin + monthly.pathname).toBe("https://buy.stripe.com/7sYcN5a6Ud1hcH3eGC2ZO1O");
+    expect(monthly.searchParams.get("client_reference_id")).toBe("ah_ads_burn-book");
+    expect(GO_LINKS["burn-book"].kind).toBe("stripe");
   });
 
   it("sends Burn Book to the $750 packet checkout", () => {
@@ -212,7 +212,7 @@ describe("/go handler bot gate and human 302", () => {
   ])("returns 403 and no Location for %s", async (_label, ua) => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    const res = await handler(req("/go/ads-engine", { headers: { "user-agent": ua } }), context("ads-engine") as never);
+    const res = await handler(req("/go/burn-book", { headers: { "user-agent": ua } }), context("burn-book") as never);
     expect(res.status).toBe(403);
     expect(await res.text()).toBe(BOT_FORBIDDEN_BODY);
     expect(res.headers.get("location")).toBeNull();
@@ -223,14 +223,14 @@ describe("/go handler bot gate and human 302", () => {
   it("returns the click-through interstitial for a browser UA with no referer and no cookie", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    const res = await handler(req("/go/ads-engine", { headers: { "user-agent": BROWSER_UA } }), context("ads-engine") as never);
+    const res = await handler(req("/go/burn-book", { headers: { "user-agent": BROWSER_UA } }), context("burn-book") as never);
     expect(res.status).toBe(200);
     expect(res.headers.get("location")).toBeNull();
     expect(res.headers.get("content-type")).toMatch(/text\/html/);
     const body = await res.text();
     expect(body).toContain("Continue to checkout");
     expect(body).toContain('method="POST"');
-    expect(body).toContain('action="/go/ads-engine"');
+    expect(body).toContain('action="/go/burn-book"');
     expect(body).not.toContain("buy.stripe.com");
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -273,12 +273,12 @@ describe("/go handler bot gate and human 302", () => {
     vi.stubGlobal("fetch", fetchMock);
     const waits: Promise<unknown>[] = [];
     const res = await handler(
-      req("/go/ads-engine", { headers: { "user-agent": BROWSER_UA, referer: SITE_REFERER } }),
-      context("ads-engine", waits) as never,
+      req("/go/burn-book", { headers: { "user-agent": BROWSER_UA, referer: SITE_REFERER } }),
+      context("burn-book", waits) as never,
     );
     await Promise.all(waits);
     expect(res.status).toBe(302);
-    expect(res.headers.get("location")).toBe(goTarget("ads-engine", "consult"));
+    expect(res.headers.get("location")).toBe(goTarget("burn-book", "consult"));
     expect(cookiesOf(res).some((c) => c.startsWith(`${GO_OK_COOKIE}=`))).toBe(true);
     expect(cookiesOf(res).some((c) => c.startsWith(`${ANON_COOKIE}=anon_`))).toBe(true);
   });
@@ -288,12 +288,12 @@ describe("/go handler bot gate and human 302", () => {
     vi.stubGlobal("fetch", fetchMock);
     const waits: Promise<unknown>[] = [];
     const res = await handler(
-      req("/go/ads-engine", { headers: { "user-agent": BROWSER_UA, cookie: GO_OK_HEADER } }),
-      context("ads-engine", waits) as never,
+      req("/go/burn-book", { headers: { "user-agent": BROWSER_UA, cookie: GO_OK_HEADER } }),
+      context("burn-book", waits) as never,
     );
     await Promise.all(waits);
     expect(res.status).toBe(302);
-    expect(res.headers.get("location")).toBe(goTarget("ads-engine", "direct"));
+    expect(res.headers.get("location")).toBe(goTarget("burn-book", "direct"));
   });
 
   it("302s a POST confirm from the interstitial and keeps query params", async () => {
@@ -314,7 +314,7 @@ describe("/go handler bot gate and human 302", () => {
     vi.stubGlobal("fetch", fetchMock);
     const cases: Array<{ path: string; name: string; headers?: Record<string, string>; from: string }> = [
       { path: "/go/ads-sprint?from=ads", name: "ads-sprint", from: "ads" },
-      { path: "/go/ads-engine?from=ads", name: "ads-engine", from: "ads" },
+      { path: "/go/burn-book?from=ads", name: "burn-book", from: "ads" },
       { path: "/go/first-deploy", name: "first-deploy", from: "direct" },
       { path: "/go/concierge", name: "concierge", from: "direct" },
       { path: "/go/indexme-pro", name: "indexme-pro", from: "direct" },
@@ -350,14 +350,14 @@ describe("/go handler bot gate and human 302", () => {
     vi.stubGlobal("fetch", fetchMock);
     const waits: Promise<unknown>[] = [];
     const res = await handler(
-      req("/go/ads-engine?from=ads&utm_source=li", {
+      req("/go/burn-book?from=ads&utm_source=li", {
         headers: {
           "user-agent": BROWSER_UA,
           referer: "https://agenthiveinc.com/ads/index.html",
           cookie: `${POSTHOG_COOKIE}=${encodeURIComponent(JSON.stringify({ distinct_id: "ph-test-123", $sesid: [1, "ses-abc"] }))}`,
         },
       }),
-      context("ads-engine", waits) as never,
+      context("burn-book", waits) as never,
     );
     await Promise.all(waits);
     expect(res.status).toBe(302);
@@ -373,10 +373,10 @@ describe("/go handler bot gate and human 302", () => {
     for (const ev of body.batch) {
       expect(ev.distinct_id).toBe("ph-test-123");
       expect(ev.properties.distinct_id).toBe("ph-test-123");
-      expect(ev.properties.slug).toBe("ads-engine");
+      expect(ev.properties.slug).toBe("burn-book");
       expect(ev.properties.destination_host).toBe("buy.stripe.com");
-      expect(ev.properties.client_reference_id).toBe("ah_ads_ads-engine");
-      expect(ev.properties.utm_campaign).toBe("ads-engine");
+      expect(ev.properties.client_reference_id).toBe("ah_ads_burn-book");
+      expect(ev.properties.utm_campaign).toBe("burn-book");
       expect(ev.properties.utm_source).toBe("agenthiveinc.com");
       expect(ev.properties.utm_medium).toBe("hub");
       expect(ev.properties.utm_content).toBe("ads");
@@ -388,7 +388,7 @@ describe("/go handler bot gate and human 302", () => {
       expect(ev.properties.$source).toBe("server_go");
       expect(ev.properties.$raw_user_agent).toBe(BROWSER_UA);
       expect(ev.properties.$session_id).toBe("ses-abc");
-      expect(ev.properties.$current_url).toContain("/go/ads-engine");
+      expect(ev.properties.$current_url).toContain("/go/burn-book");
     }
     expect(cookiesOf(res).some((c) => c.startsWith(`${ANON_COOKIE}=`))).toBe(false);
   });
@@ -434,10 +434,10 @@ describe("go analytics helpers", () => {
       captureGoEvents(
         "id-1",
         goClickProperties({
-          slug: "ads-engine",
+          slug: "burn-book",
           from: "direct",
-          dest: new URL(goTarget("ads-engine", "direct")!),
-          requestUrl: new URL("https://agenthiveinc.com/go/ads-engine"),
+          dest: new URL(goTarget("burn-book", "direct")!),
+          requestUrl: new URL("https://agenthiveinc.com/go/burn-book"),
           referer: "",
           kind: "human",
           gate: "cookie",
@@ -576,5 +576,12 @@ describe("2026-11-27 traffic fixes", () => {
     expect(b.status).toBe(302);
     expect(a.headers.get("location")).toBe(TRIAGE_SCHEDULE_URL);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("retired ads-engine link", () => {
+  it("no longer points at the $997/mo Stripe link", () => {
+    expect(GO_LINKS["ads-engine"].kind).toBe("page");
+    expect(GO_LINKS["ads-engine"].url).toBe("https://agenthiveinc.com/consult");
   });
 });
