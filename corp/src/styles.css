@@ -692,3 +692,9 @@ button, input, textarea { font: inherit; }
   border-radius: 8px;
 }
 .certs-ah-lead { display: block; width: auto; max-height: 88px; height: auto; margin: 0 0 14px; }
+
+/* Home quick answers (2026-11-30) */
+.home-faq{display:grid;gap:1rem;margin:0;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.home-faq-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem}
+.home-faq dt{font-weight:700;color:var(--ink);margin:0 0 .4rem}
+.home-faq dd{margin:0;color:var(--muted)}

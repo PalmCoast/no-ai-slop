@@ -2,6 +2,7 @@ import FdPath from "../components/FdPath";
 import AskAiBar from "../components/AskAiBar";
 import Certifications from "../components/Certifications";
 import { B2B_TRUST_LINE, CASE_STUDY_HTML } from "../../shared/b2bCopy";
+import { HOME_FAQS } from "../../shared/faqs";
 import {
   BOOK_CTA_LABEL,
   CONSULT_DISPLAY,
@@ -163,6 +164,28 @@ export default function Home() {
       </section>
 
       <Certifications />
+
+      <section className="section" id="faq">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow">Quick answers</p>
+            <h2>AgentHive Inc in six answers</h2>
+          </div>
+          <dl className="home-faq">
+            {HOME_FAQS.map((faq) => (
+              <div key={faq.q} className="home-faq-item">
+                <dt>{faq.q}</dt>
+                <dd>{faq.a}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="fine" style={{ marginTop: 18 }}>
+            <a href="/send-your-bill/?from=home-faq" data-ph-cta="send-bill" data-ph-from="home-faq">Send your AI bill</a> ·{" "}
+            <a href="/consult">The $2,500 sprint</a> · <a href="/concierge">The $3,500/mo retainer</a> ·{" "}
+            <a href="#credentials">Credentials</a> · <a href="/about">About</a>
+          </p>
+        </div>
+      </section>
 
       <section className="section">
         <div className="container">

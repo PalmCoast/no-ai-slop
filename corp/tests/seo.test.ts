@@ -206,7 +206,7 @@ describe("per-route SEO", () => {
     expect(xml).toContain("https://agenthiveinc.com/disclosure");
     expect(xml).not.toContain("firstdeploy.ai");
     expect(xml).not.toContain("llms.txt");
-    expect(xml).toContain("<lastmod>2026-11-27</lastmod>");
+    expect(xml).toContain("<lastmod>2026-11-30</lastmod>");
     // Redirecting, 404, and noindex URLs must stay out of the sitemap (GSC 2026-11-26 404 report).
     const banned = [
       "https://agenthiveinc.com/questions</loc>",
@@ -229,7 +229,7 @@ describe("per-route SEO", () => {
     const index = sitemapIndexXml();
     expect(index).toContain("<sitemapindex");
     expect(index).toContain("https://agenthiveinc.com/sitemap.xml");
-    expect(index).toContain("<lastmod>2026-11-27</lastmod>");
+    expect(index).toContain("<lastmod>2026-11-30</lastmod>");
     expect(index).not.toContain("askyard.firstdeploy.ai");
     expect(index).not.toContain("https://firstdeploy.ai/sitemap.xml");
     expect(readFileSync(join(corpRoot, "public/sitemaps.xml"), "utf8")).toBe(index);
@@ -381,3 +381,23 @@ describe("city-only address", () => {
   });
 });
 
+
+describe("2026-11-30 SEO/AEO batch", () => {
+  it("home JSON-LD has Organization, Person with credentials, three Services and an FAQPage", async () => {
+    const { jsonLdFor, PAGE_SEO } = await import("../shared/seo");
+    const home = jsonLdFor(PAGE_SEO.find((p) => p.path === "/")!) as { "@graph": Record<string, unknown>[] };
+    const types = home["@graph"].map((n) => n["@type"]);
+    expect(types).toEqual(expect.arrayContaining(["Organization", "LocalBusiness", "Person", "WebSite", "Service", "FAQPage"]));
+    expect(types.filter((t) => t === "Service")).toHaveLength(3);
+    const person = home["@graph"].find((n) => n["@type"] === "Person")!;
+    const creds = person.hasCredential as Record<string, unknown>[];
+    expect(creds.length).toBeGreaterThanOrEqual(13);
+    const json = JSON.stringify(home);
+    expect(json).toContain("skills.google/public_profiles/c4f723a3-ba92-44f1-bca0-4a4a4e62e825");
+    expect(json).toContain("huggingface.co/datasets/agents-course/certificates");
+    expect(json).not.toMatch(/OpenAI Academy|Cisco|SAFe|\$70k|14 apps|guarantee/i);
+    expect(json).toContain('"price":"0.00"');
+    expect(json).toContain('"price":"2500.00"');
+    expect(json).toContain('"price":"3500.00"');
+  });
+});

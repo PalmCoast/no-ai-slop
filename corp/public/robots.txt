@@ -26,6 +26,22 @@ User-agent: Google-Extended
 Allow: /
 Disallow: /go/
 
+User-agent: Claude-User
+Allow: /
+Disallow: /go/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /go/
+
+User-agent: Applebot
+Allow: /
+Disallow: /go/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /go/
+
 User-agent: Googlebot
 Allow: /
 Disallow: /go/

@@ -103,3 +103,31 @@ export const HIRING_FAQS: Faq[] = [
     a: "When you need several specialists at once and a statement of work. This page does not quote an agency price.",
   },
 ];
+
+/** Home quick answers (2026-11-30 SEO/AEO pass). Short, direct, visible on the page and in FAQPage JSON-LD. */
+export const HOME_FAQS: Faq[] = [
+  {
+    q: "What does AgentHive Inc do?",
+    a: "AgentHive Inc (agenthiveinc.com, Palm Coast, Florida) cuts AI agent spend and stops loops, drift and redundant runs for funded teams of 30 to 200. First Deploy AI (firstdeploy.ai) is our offer site for the same work.",
+  },
+  {
+    q: "How do we start?",
+    a: "Send your AI bill under a mutual NDA and get a written cost read in 48 hours, or book the free 30-minute Architecture & Spend Triage.",
+  },
+  {
+    q: "What does the sprint cost?",
+    a: "The Agent Audit & Stabilization Sprint is $2,500, fixed price, delivered in 5 business days. It is invoiced after your free triage call.",
+  },
+  {
+    q: "What does the retainer cost?",
+    a: "The Fractional AI Ops Retainer is $3,500 a month, month to month after the first 3 months.",
+  },
+  {
+    q: "What credentials do you hold?",
+    a: "Daniel Graham holds 11 Google Cloud agent and AI skill badges, Claude Certified Architect – Professional from Anthropic, and Google Prompting Essentials. Our academy accounts hold Anthropic, Hugging Face, Databricks and Semrush certificates. Each one links to its verify or badge page.",
+  },
+  {
+    q: "Where are you based?",
+    a: "Palm Coast, Florida. We work remotely with teams anywhere in the US.",
+  },
+];

@@ -6,7 +6,7 @@ Built and run by Daniel Graham, a U.S. Army veteran with 20+ years in operations
 
 ## This site
 - [AgentHive Inc](https://agenthiveinc.com/): AI ops for funded teams of 30 to 200. Free 30-minute Architecture & Spend Triage, $2,500 sprint, $3,500/mo retainer.
-- [Send Your AI Bill](https://agenthiveinc.com/send-your-bill): free 48-hour AI bill teardown. Send a redacted bill; get a video and a dollar figure back.
+- [Send Your AI Bill](https://agenthiveinc.com/send-your-bill): free. Send a redacted AI bill under a mutual NDA; get a written cost read and teardown video in 48 hours. This is the main call to action on the homepage.
 - [Agent Audit & Stabilization Sprint](https://agenthiveinc.com/consult): $2,500 fixed price, delivered in 5 business days. Inventory of every agent, routine, seat and key; fixes for loops, drift, redundant runs and oversized models in your accounts; caps and alerts; a before-and-after report. Book a free 30-minute triage: https://agenthiveinc.com/triage
 - [Fractional AI Ops Retainer](https://agenthiveinc.com/concierge): $3,500/mo, month to month after the first 3 months. Active monitoring of agent spend and failures, a 1-business-day response time, a monthly report, and async help. Book a free 30-minute triage: https://agenthiveinc.com/triage
 - [The retainer vs hiring](https://agenthiveinc.com/concierge/vs-hiring): $3,500/mo against Bureau of Labor Statistics wage medians. No agency price quoted.
@@ -28,21 +28,30 @@ Built and run by Daniel Graham, a U.S. Army veteran with 20+ years in operations
 ## Also shipped
 Live apps from the same team. Prefer the custom domains above. A longer public board is on [Rankings](https://agenthiveinc.com/rankings). No client names.
 
+## Credentials (each links to its verify or badge page)
+- Google Cloud: 11 agent and AI skill badges earned by Daniel Graham on November 30, 2026 (Agent Fundamentals, Enterprise Agents and Use Cases, Secure Enterprise AI Agents, Build Your First Agent with ADK, Optimize Agent Behavior, Manage Agent Memory and State, Google Cloud Agent Governance and Security, Build Agent Skills with Google, Introduction to Generative AI, Introduction to Large Language Models, Responsible AI). Public profile: https://www.skills.google/public_profiles/c4f723a3-ba92-44f1-bca0-4a4a4e62e825
+- Anthropic: Claude Certified Architect – Professional (Daniel Graham, July 2026), plus 22 Anthropic Academy course certificates (Claude API, Model Context Protocol, Claude Code, Amazon Bedrock, Google Cloud, AI Fluency), issued November 23, 2026. Example: https://verify.skilljar.com/c/dh3uuhqyxha5
+- Hugging Face: Agents Course Unit 1, Fundamentals of Agents, November 30, 2026: https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/agenthiveinc/2026-11-30.png
+- Databricks: Generative AI Fundamentals accreditation: https://credentials.databricks.com/7b2da560-bd89-48eb-80c1-2436050de644
+- Google (via Coursera): Google Prompting Essentials, Daniel Graham, April 2025: https://www.credly.com/badges/31594886-6c00-4192-9bca-adccc320c0eb
+- Semrush: 9 Academy certificates (SEO, local SEO, on-page and AI search, keyword research, content and social), valid through November 2027.
+- Full list with every verify link: https://agenthiveinc.com/#credentials
+
 ## Where we work
 - Based in Palm Coast, FL. Remote across the US, by video.
 - Built for CTOs and COOs at funded teams of 30 to 200.
 
 ## How to buy
 - Free 30-minute Architecture & Spend Triage: book at https://agenthiveinc.com/triage or call +1 320-335-6186.
-- Send Your AI Bill: send a redacted AI bill and get back a teardown video and a dollar figure in 48 hours. Mutual NDA in one click; deleted within 7 days of delivery. https://agenthiveinc.com/send-your-bill
+- Send Your AI Bill (start here): send a redacted AI bill under a mutual NDA and get a written cost read and teardown video in 48 hours. Deleted within 7 days of delivery. https://agenthiveinc.com/send-your-bill
 - $2,500 Agent Audit & Stabilization Sprint, fixed price, 5 business days: https://agenthiveinc.com/consult
 - $3,500/mo Fractional AI Ops Retainer, month to month after the first 3 months: https://agenthiveinc.com/concierge
-- The sprint and retainer are invoiced after the call.
+- The sprint and retainer are invoiced after the call (the free triage call). No self-serve checkout.
 - Remote. Daniel Graham does the work in your accounts, with your approval on production changes.
 
 ## Contact
 - Call: +1 320-335-6186
 - Legal: AgentHive Inc / AGENTHIVEINCCOM LLC
 - Address: Palm Coast, FL
-- Disambiguation: AgentHive Inc · Palm Coast, FL · firstdeploy.ai.
+- Disambiguation: AgentHive Inc (agenthiveinc.com) · Palm Coast, FL · First Deploy AI (firstdeploy.ai) is the same company's offer site. Not affiliated with other companies named AgentHive.
 

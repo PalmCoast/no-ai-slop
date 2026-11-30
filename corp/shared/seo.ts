@@ -36,7 +36,8 @@ import {
 } from "./brand.ts";
 import { DANIEL_BIO, DANIEL_ID, DANIEL_JOB_TITLE, DANIEL_NAME, DANIEL_SAME_AS, DANIEL_URL } from "./author.ts";
 import { CONCIERGE_NAME, CONCIERGE_PRICE, CONCIERGE_PRICE_AMOUNT, CONCIERGE_URL } from "./concierge.ts";
-import { CONCIERGE_FAQS, CONSULT_COST_FAQS, CONSULT_FAQS, HIRING_FAQS } from "./faqs.ts";
+import { CONCIERGE_FAQS, CONSULT_COST_FAQS, CONSULT_FAQS, HIRING_FAQS, HOME_FAQS } from "./faqs.ts";
+import { ORG_CREDENTIALS, PERSON_CREDENTIALS } from "./credentials.ts";
 import { CONSULT_COST_CHECKED_ISO, CONSULT_COST_URL } from "./consult.ts";
 import { BILL_CLOSE_BODY, BILL_CLOSE_H, BILL_FAQ, BILL_FAQ_HTML, BILL_FORM_TITLE, BILL_H1, BILL_NDA_CLAUSE, BILL_NDA_LABEL, BILL_REDACT_HTML, BILL_RETENTION_HTML, BILL_SMALL, BILL_SUB, BILL_TOP_HTML } from "./b2bCopy.ts";
 import { CONSULT_COMPARE_CHECKED_ISO, consultComparePageFor } from "./consultCompare.ts";
@@ -75,7 +76,7 @@ export const PAGE_SEO: SeoPage[] = [
     path: "/",
     title: "AgentHive Inc: cut AI agent spend and stop the loops in 5 business days",
     description:
-      "Cut AI agent spend and stop loops. Free 30-minute Architecture & Spend Triage, a $2,500 sprint in 5 business days, then $3,500/mo AI ops.",
+      "Send your AI bill under NDA for a written cost read in 48h. Free 30-minute triage, $2,500 5-day sprint, $3,500/mo AI ops. Palm Coast, FL.",
     h1: HERO_H1,
     bodyHtml: `<main id="route-home" class="section"><div class="container"><h1 class="display">${HERO_H1}</h1><p class="lede">${HERO_WHAT}</p><p>${FD_PRICE_LINE_HTML}</p><p>70+ live AI apps in production, built and run by Daniel Graham, a U.S. Army veteran with 20+ years in operations.</p><h2>Where the money goes</h2><ul><li>Loops and runaway retries.</li><li>Drift and redundant scheduled runs.</li><li>The wrong model on the wrong job, with no caching.</li><li>Seats and API keys with no caps and no owner.</li></ul><p><a href="${triageGoHref("home-prerender")}" data-ph-cta="triage" data-ph-from="home-prerender">${BOOK_CTA_LABEL}</a> · <a href="/consult">The $2,500 sprint</a> · <a href="/concierge">The $3,500/mo retainer</a> · Phone ${CONSULT_DISPLAY}</p><p>Also from ${BRAND_NAME}: the <a href="https://firstdeploy.ai/consult">$2,500 sprint</a> and the <a href="https://firstdeploy.ai/freight-ops-ai-agent/">Freight Ops AI Agent</a> proof. ${INDEXME_NAME} is the ${INDEXME_BLURB} at indexme.lol.</p></div></main>`,
   },
@@ -340,6 +341,7 @@ function danielPerson() {
     },
     sameAs: [...DANIEL_SAME_AS],
     worksFor: { "@id": `${BRAND_URL}/#organization` },
+    hasCredential: PERSON_CREDENTIALS,
   };
 }
 
@@ -380,6 +382,19 @@ function monthlyOffer(name: string, price: string, url: string) {
   };
 }
 
+function homeService(slug: string, name: string, description: string, offer: Record<string, unknown>) {
+  return {
+    "@type": "Service",
+    "@id": `${BRAND_URL}/#service-${slug}`,
+    name,
+    description,
+    serviceType: "AI agent spend audit and AI operations",
+    provider: { "@id": `${BRAND_URL}/#organization` },
+    areaServed: { "@type": "Country", name: "United States" },
+    offers: offer,
+  };
+}
+
 export function jsonLdFor(page: SeoPage): object | null {
   if (page.noindex) return null;
   const aeo = aeoPageFor(page.path);
@@ -400,9 +415,39 @@ export function jsonLdFor(page: SeoPage): object | null {
       "@graph": [organizationNode(), { "@type": "BreadcrumbList", itemListElement: crumbs }, faqPage(aeo.faqs)],
     };
   }
-  if (page.path === "/") return organizationJsonLd();
+  if (page.path === "/") {
+    const base = organizationJsonLd();
+    const [org, local] = base["@graph"] as Record<string, unknown>[];
+    const orgId = `${BRAND_URL}/#organization`;
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          ...org,
+          alternateName: ["AgentHive", "agenthiveinc.com"],
+          description: `${BRAND_NAME} (agenthiveinc.com, Palm Coast, Florida) is AI ops for funded teams of 30 to 200. ${FD_NAME} (firstdeploy.ai) is its offer site.`,
+          founder: { "@id": DANIEL_ID },
+          brand: { "@type": "Brand", name: FD_NAME, url: FD_URL },
+          hasCredential: ORG_CREDENTIALS,
+        },
+        local,
+        danielPerson(),
+        {
+          "@type": "WebSite",
+          "@id": `${BRAND_URL}/#website`,
+          url: `${BRAND_URL}/`,
+          name: BRAND_NAME,
+          publisher: { "@id": orgId },
+        },
+        homeService("triage", "Free 30-minute Architecture & Spend Triage", "A 30-minute call. Bring last month's AI bill; we tell you where the money most likely goes and whether the sprint will pay for itself.", { "@type": "Offer", price: "0.00", priceCurrency: "USD", url: TRIAGE_URL }),
+        homeService("sprint", SPRINT_NAME, "Fixed price, delivered in 5 business days: an inventory of every agent, routine, seat and API key, fixes for loops, drift and redundant runs, caps and alerts, and a before-and-after report. Invoiced after the free triage call.", { "@type": "Offer", price: SPRINT_PRICE_AMOUNT, priceCurrency: "USD", url: `${BRAND_URL}/consult` }),
+        homeService("retainer", CONCIERGE_NAME, "Monthly monitoring of agent spend and failures, a 1-business-day response time, a monthly report and async help. Month to month after the first 3 months.", monthlyOffer(CONCIERGE_NAME, CONCIERGE_PRICE_AMOUNT, CONCIERGE_URL)),
+        { ...faqPage(HOME_FAQS), "@id": `${BRAND_URL}/#faq` },
+      ],
+    };
+  }
   if (page.path === "/about") {
-    return { "@context": "https://schema.org", "@graph": [organizationNode(), danielPerson()] };
+    return { "@context": "https://schema.org", "@graph": [{ ...organizationNode(), hasCredential: ORG_CREDENTIALS }, danielPerson()] };
   }
   if (page.path === "/send-your-bill") {
     return {
