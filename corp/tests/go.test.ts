@@ -585,3 +585,15 @@ describe("retired ads-engine link", () => {
     expect(GO_LINKS["ads-engine"].url).toBe("https://agenthiveinc.com/consult");
   });
 });
+
+describe("2026-11-30 /go/ads-engine", () => {
+  it("301s straight to the sprint page for humans and bots", async () => {
+    const { default: handler } = await import("../netlify/functions/go");
+    for (const ua of ["Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36", "curl/8.0"]) {
+      const res = await handler(new Request("https://agenthiveinc.com/go/ads-engine", { headers: { "user-agent": ua } }), { params: { name: "ads-engine" } } as never);
+      expect(res.status).toBe(301);
+      const loc = new URL(res.headers.get("location")!);
+      expect(loc.origin + loc.pathname).toBe("https://agenthiveinc.com/consult");
+    }
+  });
+});

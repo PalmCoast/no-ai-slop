@@ -63,6 +63,12 @@ export default async (req: Request, context: Context) => {
     return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
   }
 
+  // 2026-11-30 batch: the retired $997/mo /go/ads-engine link lands on the sprint page with a plain 301.
+  // Nothing to protect, so no "Continue to checkout" interstitial and no bot 403.
+  if (name === "ads-engine") {
+    return new Response(null, { status: 301, headers: { ...noStore, location: target } });
+  }
+
   const ua = req.headers.get("user-agent") || "";
   const { test, bot, kind } = classifyUa(ua);
   const prefetch = isPrefetch(req);
