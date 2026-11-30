@@ -1,7 +1,7 @@
 import FdPath from "../components/FdPath";
 import AskAiBar from "../components/AskAiBar";
-import BillForm from "../components/BillForm";
-import { B2B_CTA_PRIMARY, B2B_CTA_SECONDARY, B2B_TRUST_LINE, CASE_STUDY_HTML } from "../../shared/b2bCopy";
+import Certifications from "../components/Certifications";
+import { B2B_TRUST_LINE, CASE_STUDY_HTML } from "../../shared/b2bCopy";
 import {
   BOOK_CTA_LABEL,
   CONSULT_DISPLAY,
@@ -52,14 +52,20 @@ export default function Home() {
           </h1>
           <p className="lede">{HERO_WHAT}</p>
           <div className="hero-actions">
-            <a className="btn btn-primary" {...triageGoLinkProps("home-hero")}>
-              {B2B_CTA_PRIMARY}
-            </a>
-            <a className="btn btn-outline" href="/send-your-bill" data-ph-cta="send-bill" data-ph-from="home-hero">
-              {B2B_CTA_SECONDARY}
+            <a
+              className="btn btn-primary"
+              href="/send-your-bill/?from=hero-primary"
+              data-ph-cta="send-bill"
+              data-ph-from="hero-primary"
+            >
+              Send your AI bill (NDA), get a written cost read in 48h
             </a>
           </div>
-          <BillForm from="home-hero" />
+          <p className="hero-triage-link">
+            <a className="text-link" {...triageGoLinkProps("hero-secondary")}>
+              Book a free 30-minute Architecture & Spend Triage
+            </a>
+          </p>
           <p className="fine">
             {B2B_TRUST_LINE}
           </p>
@@ -156,7 +162,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-alt">
+      <Certifications />
+
+      <section className="section">
         <div className="container">
           <div className="cta-box">
             <h2>Bring last month’s AI bill</h2>

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import FaqList from "../components/FaqList";
 import BillForm from "../components/BillForm";
+import Certifications from "../components/Certifications";
 import { CONSULT_FAQS } from "../../shared/faqs";
 import {
   BOOK_CTA_LABEL,
@@ -181,7 +182,9 @@ export default function Consult() {
         </div>
       </section>
 
-      <section className="section section-alt" id="faq">
+      <Certifications />
+
+      <section className="section" id="faq">
         <div className="container">
           <div className="section-head">
             <h2>Questions CTOs and COOs ask</h2>
@@ -190,7 +193,7 @@ export default function Consult() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section-alt">
         <div className="container cta-split">
           <div>
             <div className="eyebrow">Free, 30 minutes</div>

@@ -635,3 +635,60 @@ button, input, textarea { font: inherit; }
 .cx blockquote { margin: 1rem 0; padding: .8rem 1rem; border-left: 3px solid rgba(127, 127, 127, .5); background: rgba(127, 127, 127, .07); }
 .cx details { border-top: 1px solid rgba(127, 127, 127, .3); padding: .7rem 0; }
 .cx summary { cursor: pointer; font-weight: 700; }
+
+
+/* Homepage hero: single primary bill CTA; triage is a text link under it (2026-11-30). */
+.hero-actions .btn { white-space: normal; text-align: center; max-width: 100%; }
+.hero-triage-link { margin: -0.35rem 0 1.2rem; }
+.hero-triage-link a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Certifications section (Marketing 2026-11-30). No orange. Issuer names are plain text. */
+.certs-ah { color: var(--ink); }
+.certs-ah-lede { color: var(--muted); max-width: 40rem; margin: 0 0 2rem; }
+.certs-ah-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.certs-ah-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.4rem 1.35rem 1.25rem;
+}
+.certs-ah-by {
+  margin: 0 0 .6rem;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.certs-ah-card h3 {
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 500;
+  margin: 0 0 .4rem;
+  font-size: 1.35rem;
+  color: var(--ink);
+}
+.certs-ah-meta { margin: 0 0 .75rem; color: var(--muted); font-size: .92rem; }
+.certs-ah-card p { margin: 0 0 .75rem; }
+.certs-ah-card a { color: var(--gold); text-underline-offset: 3px; }
+.certs-ah-card summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+}
+.certs-ah-card ul { margin: .75rem 0 0; padding: 0; list-style: none; display: grid; gap: .55rem; }
+.certs-ah-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.certs-ah-badges img,
+.certs-ah-lead {
+  object-fit: contain;
+  background: #fff;
+  border-radius: 8px;
+}
+.certs-ah-lead { display: block; width: auto; max-height: 88px; height: auto; margin: 0 0 14px; }

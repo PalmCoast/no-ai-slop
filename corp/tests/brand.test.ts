@@ -101,7 +101,9 @@ describe("AgentHive Inc brand facts", () => {
     // B2B invoice swap 2026-11-27: no self-serve checkout on the homepage; buy CTAs book the triage.
     expect(home).not.toMatch(/SPRINT_GO_HREF|CONCIERGE_GO_HREF|data-product="(sprint2500|retainer3500)"/);
     expect(home).toMatch(/INVOICE_LINE/);
-    expect(home).toMatch(/<BillForm from="home-hero"/);
+    expect(home).toMatch(/href="\/send-your-bill\/\?from=hero-primary"/);
+    expect(home).toMatch(/Send your AI bill \(NDA\), get a written cost read in 48h/);
+    expect(home).not.toMatch(/<BillForm/);
     expect(home).not.toMatch(/commercial earth mover|dirty physical businesses|field owners|crew|whiteboard/i);
     expect(home).toMatch(/AskAiBar/);
     expect(home).toMatch(/queen-full\.webp/);
@@ -112,7 +114,7 @@ describe("AgentHive Inc brand facts", () => {
     const primaryHrefs = [...home.matchAll(/className="btn btn-primary"[^>]*href=\{([^}]+)\}/g)].map((m) => m[1]);
     const primaryTriage = [...home.matchAll(/className="btn btn-primary"[^>]*\{\.\.\.triageGoLinkProps\("([^"]+)"\)\}/g)].map((m) => m[1]);
     expect(primaryHrefs).toEqual([]);
-    expect(new Set(primaryTriage)).toEqual(new Set(["home-hero", "home-offers", "ah-home-pricing-sprint", "home-contact"]));
+    expect(new Set(primaryTriage)).toEqual(new Set(["home-offers", "ah-home-pricing-sprint", "home-contact"]));
   });
 
   it("About keeps Inc vs LLC, the shop line, and the 320 consult line", () => {

@@ -22,8 +22,17 @@ describe("AI-bill form (B2B invoice swap 2026-11-27)", () => {
     expect(src).toContain('data.set("form-name", "ai-bill-test")');
     expect(src).toContain('"bill_form_submit"');
   });
-  it("shows the form next to the triage CTA on home and /consult", () => {
-    expect(read("src/pages/Home.tsx")).toContain('<BillForm from="home-hero" />');
+  it("keeps the visible form on /consult and /send-your-bill, and the home hero points at the bill page", () => {
+    expect(read("src/pages/Home.tsx")).not.toContain("<BillForm");
+    expect(read("src/pages/Home.tsx")).toContain('href="/send-your-bill/?from=hero-primary"');
+    expect(read("src/pages/Home.tsx")).toContain("Send your AI bill (NDA), get a written cost read in 48h");
     expect(read("src/pages/Consult.tsx")).toContain('<BillForm from="consult-hero" />');
+    expect(read("src/pages/SendYourBill.tsx")).toContain('<BillForm from="bill-page" />');
+  });
+  it("sets the hidden from field from ?from= when present (hero-primary)", () => {
+    const src = read("src/components/BillForm.tsx");
+    expect(src).toContain('get("from")');
+    expect(src).toContain("sourceFromQuery");
+    expect(src).toContain('name="from" value={source}');
   });
 });

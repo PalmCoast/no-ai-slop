@@ -1,4 +1,10 @@
 import { useState, type FormEvent } from "react";
+
+function sourceFromQuery(fallback: string): string {
+  if (typeof window === "undefined") return fallback;
+  const raw = new URLSearchParams(window.location.search).get("from");
+  return raw && /^[\w-]{1,80}$/.test(raw) ? raw : fallback;
+}
 import { BILL_NDA_LABEL, BILL_SUBMIT } from "../../shared/b2bCopy";
 
 /**
@@ -8,6 +14,7 @@ import { BILL_NDA_LABEL, BILL_SUBMIT } from "../../shared/b2bCopy";
  * Labels follow COPY.md (approved 2026-11-27).
  */
 export default function BillForm({ from }: { from: string }) {
+  const [source] = useState(() => sourceFromQuery(from));
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [err, setErr] = useState("");
   const [sentTo, setSentTo] = useState("");
@@ -38,7 +45,7 @@ export default function BillForm({ from }: { from: string }) {
       setState("sent");
       try {
         const ph = (window as unknown as { posthog?: { capture?: (e: string, p: object, o?: object) => void } }).posthog;
-        ph?.capture?.("bill_form_submit", { from, page: location.pathname, has_file: !!file, is_test: isTest }, { send_instantly: true });
+        ph?.capture?.("bill_form_submit", { from: source, page: location.pathname, has_file: !!file, is_test: isTest }, { send_instantly: true });
       } catch {
         /* analytics never blocks the form */
       }
@@ -50,7 +57,7 @@ export default function BillForm({ from }: { from: string }) {
 
   if (state === "sent") {
     return (
-      <div className="billform" id="bill" data-ph-from={from}>
+      <div className="billform" id="bill" data-ph-from={source}>
         <p className="bf-ok" role="status">
           Got it. Your teardown video and savings estimate will arrive at {sentTo || "your email"} within 48 hours. If we need
           anything else, we will ask within one business day. Want to talk it through?{" "}
@@ -70,12 +77,12 @@ export default function BillForm({ from }: { from: string }) {
       action="/?bill=sent"
       encType="multipart/form-data"
       data-netlify="true"
-      data-ph-from={from}
+      data-ph-from={source}
       onSubmit={onSubmit}
     >
       <input type="hidden" name="form-name" value="ai-bill" />
       <input type="hidden" name="is_test" value="0" />
-      <input type="hidden" name="from" value={from} />
+      <input type="hidden" name="from" value={source} />
       <p hidden>
         <label>
           Leave empty <input name="bot-field" tabIndex={-1} autoComplete="off" />
