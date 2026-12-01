@@ -171,7 +171,7 @@ export function registerEmployer(r: Router): void {
     const s = stripe();
     if (!s) {
       if (!demoPaymentsAllowed()) {
-        throw new HttpError(503, "payments_unconfigured", "Payments are not configured yet. Set STRIPE_SECRET_KEY to accept job postings.");
+        throw new HttpError(503, "payments_unconfigured", "Postings open soon.");
       }
       const demoId = `demo_${job.id}`;
       await q.query(

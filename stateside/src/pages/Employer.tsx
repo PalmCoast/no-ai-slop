@@ -150,7 +150,7 @@ export function EmployerDashboard() {
           </div>
           <p className="small muted">30 days live. Applicants come to you here; veterans are listed first.</p>
           {data.payments === "demo" && <Alert kind="gold">Payments are in demo mode on this environment: postings publish without a charge.</Alert>}
-          {data.payments === "unconfigured" && <Alert kind="error">Payments are not configured. Set STRIPE_SECRET_KEY to accept postings.</Alert>}
+          {data.payments === "unconfigured" && <Alert kind="info">Postings open soon.</Alert>}
           {data.company ? (
             <Link className="btn gold" to="/employer/post">
               Post a job
