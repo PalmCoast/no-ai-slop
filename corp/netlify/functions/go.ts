@@ -64,8 +64,9 @@ export default async (req: Request, context: Context) => {
   }
 
   // 2026-11-30 batch: the retired $997/mo /go/ads-engine link lands on the sprint page with a plain 301.
-  // Nothing to protect, so no "Continue to checkout" interstitial and no bot 403.
-  if (name === "ads-engine") {
+  // 2026-12-01: same for every retired link that now points at one of our own pages (ads-sprint, consult-30,
+  // concierge): no "Continue to checkout" interstitial for a plain page, and no bot 403.
+  if (name === "ads-engine" || GO_LINKS[name]?.kind === "page") {
     return new Response(null, { status: 301, headers: { ...noStore, location: target } });
   }
 
@@ -114,6 +115,21 @@ export default async (req: Request, context: Context) => {
   if (!gate) {
     const action = url.pathname + url.search;
     const label = GO_LINKS[name]?.label || "checkout";
+    // 2026-12-01: log the intent when a person opens the interstitial (e.g. /go/retainer from another site);
+    // the confirm POST then logs buy_click only, so one click is one go_click.
+    if (req.method === "GET") {
+      const ip = clientIp(req, context);
+      if (kind === "human" && !isInternalTraffic(ip, ua)) {
+        const { id } = distinctIdFromRequest(req);
+        const props = goClickProperties({
+          slug: name, from, dest, requestUrl: url, referer, kind: "human",
+          country: context.geo?.country?.code || null, gate: "interstitial", userAgent: ua, ip, sessionId: sessionIdFromRequest(req),
+        });
+        const send = captureGoEvents(id, props).catch((e: unknown) => console.error("go: posthog capture failed", e));
+        if (context.waitUntil) context.waitUntil(send);
+        else await send;
+      }
+    }
     return new Response(interstitialHtml(action, label), {
       status: 200,
       headers: { ...noStore, "content-type": "text/html; charset=utf-8" },

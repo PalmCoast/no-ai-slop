@@ -5,7 +5,7 @@
     // 2026-11-27: our own QA browsers (shipcheck, headless, clicktest) never send PostHog events.
     // 2026-11-27: the edge filter (analytics-filter.ts) marks our own IPs, scripted clients and crawlers with
     // window.__PH_SKIP and sets ah_noanalytics=1 for internal browsers; webdriver catches spoofed-UA automation.
-    if (window.__PH_SKIP || /(?:^|;\s*)ah_noanalytics=1(?:;|$)/.test(document.cookie || "") || navigator.webdriver || /shipcheck|HeadlessChrome|clicktest/i.test((navigator && navigator.userAgent) || "")) return;
+    if (window.__PH_SKIP || /(?:^|;\s*)ah_noanalytics=1(?:;|$)/.test(document.cookie || "") || navigator.webdriver || /shipcheck|HeadlessChrome|clicktest|owner-security-review|AgentHiveSalesRead|Respondent-DomainSecurity|iPhone OS 13_2_3/i.test((navigator && navigator.userAgent) || "")) return;
     !function (t, e) {
       var o, n, p, r;
       if (e.__SV) return;
@@ -77,6 +77,29 @@
           },
           { send_instantly: true, transport: "sendBeacon" },
         );
+      },
+      true,
+    );
+
+    // 2026-12-01 identity stitch (Daniel GO 10:24 AM ET): at click time, same-site /go/* and /triage links set a
+    // 2-minute /go cookie with this browser's PostHog distinct_id + session id, so the server-side go_click /
+    // triage_click joins this page's $pageview session. Plain /triage links go through the tracked /go/triage hop.
+    document.addEventListener(
+      "click",
+      function (ev) {
+        try {
+          var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+          if (!a || !window.posthog || !posthog.__loaded) return;
+          var u = new URL(a.href, location.href);
+          if (u.host !== location.host) return;
+          if (/^\/triage\/?$/.test(u.pathname)) u.pathname = "/go/triage";
+          if (!/^\/go\/[a-z0-9-]+\/?$/i.test(u.pathname)) return;
+          var did = posthog.get_distinct_id && posthog.get_distinct_id();
+          var ssid = posthog.get_session_id && posthog.get_session_id();
+          if (did) document.cookie = "ph_stitch=" + encodeURIComponent(did + "|" + (ssid || "")) + "; Path=/go; Max-Age=120; SameSite=Lax; Secure";
+          if (!u.searchParams.get("from")) u.searchParams.set("from", a.getAttribute("data-ph-from") || (location.pathname.replace(/^\/+|\/+$/g, "").replace(/\//g, "-") || "home"));
+          a.href = u.toString();
+        } catch (e) {}
       },
       true,
     );

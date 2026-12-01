@@ -13,7 +13,8 @@ export const POSTHOG_COOKIE = `ph_${POSTHOG_KEY}_posthog`;
 export const ANON_COOKIE = "ah_go_id";
 export const GO_OK_COOKIE = "ah_go_ok";
 export const GO_OK_COOKIE_VALUE = "1";
-export const POSTHOG_TIMEOUT_MS = 500;
+// 2026-12-01: 500ms aborted real sends from the edge (e.g. /go/retainer views with 0 go_click); waitUntil keeps it off the response path.
+export const POSTHOG_TIMEOUT_MS = 2500;
 export const GO_LIB = "agenthive-go";
 export const GO_LIB_VERSION = "2026-11-27";
 
@@ -24,7 +25,7 @@ export const TEST_RE = /ah-clicktest/i;
 
 export const BOT_FORBIDDEN_BODY = "Checkout links open for people, not bots.";
 
-export type GoGate = "referer" | "cookie" | "confirm" | "direct";
+export type GoGate = "referer" | "cookie" | "confirm" | "direct" | "interstitial";
 
 export function isPrefetch(req: Request): boolean {
   return /prefetch|prerender/i.test(
@@ -40,7 +41,8 @@ export function classifyUa(ua: string): { test: boolean; bot: boolean; kind: "te
 }
 
 // 2026-11-27: our own traffic (box WARP egress + QA user agents) never goes to PostHog.
-export const INTERNAL_UA_RE = /shipcheck|headlesschrome|fd-clicktest|ah-clicktest|curl\//i;
+// 2026-12-01: plus known scanner / internal UAs and the default Playwright iPhone UA (iOS 13.2.3).
+export const INTERNAL_UA_RE = /shipcheck|headlesschrome|fd-clicktest|ah-clicktest|curl\/|owner-security-review|agenthivesalesread|respondent-domainsecurity|iphone os 13_2_3/i;
 export function isInternalTraffic(ip: string | null | undefined, ua: string): boolean {
   const addr = String(ip || "").trim().toLowerCase();
   if (addr.startsWith("104.28.") || addr.startsWith("2a09:bac")) return true;
@@ -174,7 +176,23 @@ function distinctFromPosthogCookie(raw: string): string {
   }
 }
 
+// 2026-12-01 identity stitch: at click time ph.js sets a 2-minute first-party cookie
+// ph_stitch=<distinct_id>|<session_id> (Path=/go). Ids never go in the redirect URL.
+const STITCH_ID_RE = /^[A-Za-z0-9_$.:@+-]{6,200}$/;
+export function stitchIds(req: Request): { did: string | null; sid: string | null } {
+  try {
+    const raw = cookieValue(req.headers.get("cookie") || "", "ph_stitch");
+    if (!raw) return { did: null, sid: null };
+    const [did = "", sid = ""] = decodeURIComponent(raw).split("|").map((x) => x.trim());
+    return { did: STITCH_ID_RE.test(did) ? did : null, sid: STITCH_ID_RE.test(sid) ? sid : null };
+  } catch {
+    return { did: null, sid: null };
+  }
+}
+
 export function sessionIdFromRequest(req: Request): string | null {
+  const stitched = stitchIds(req).sid;
+  if (stitched) return stitched;
   const raw = cookieValue(req.headers.get("cookie") || "", POSTHOG_COOKIE);
   if (!raw) return null;
   try {
@@ -192,6 +210,8 @@ export function sessionIdFromRequest(req: Request): string | null {
 }
 
 export function distinctIdFromRequest(req: Request): { id: string; setCookie: string | null } {
+  const stitched = stitchIds(req).did;
+  if (stitched) return { id: stitched, setCookie: null };
   const header = req.headers.get("cookie") || "";
   const fromPh = distinctFromPosthogCookie(cookieValue(header, POSTHOG_COOKIE));
   if (fromPh) return { id: fromPh, setCookie: null };
@@ -303,7 +323,8 @@ type CaptureFetch = (input: string, init: RequestInit) => Promise<unknown>;
  */
 export function goEventNames(gate: GoGate | "triage"): string[] {
   if (gate === "triage") return ["go_click", "triage_click"];
-  return gate === "confirm" ? ["buy_click", "go_click"] : ["go_click"];
+  // 2026-12-01: the interstitial view already logged go_click, so the confirm POST logs buy_click only.
+  return gate === "confirm" ? ["buy_click"] : ["go_click"];
 }
 
 export async function captureGoEvents(

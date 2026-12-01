@@ -24,6 +24,7 @@ import {
   isDirectFromXOrEmail,
   isInternalTraffic,
   resolveGoGate,
+  stitchIds,
 } from "../shared/go-gate";
 import { TRIAGE_SCHEDULE_URL } from "../shared/brand";
 
@@ -232,7 +233,11 @@ describe("/go handler bot gate and human 302", () => {
     expect(body).toContain('method="POST"');
     expect(body).toContain('action="/go/burn-book"');
     expect(body).not.toContain("buy.stripe.com");
-    expect(fetchMock).not.toHaveBeenCalled();
+    // 2026-12-01: the interstitial view logs one go_click (gate interstitial); the confirm POST logs buy_click only.
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const sent = JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body)) as { batch: Array<{ event: string; properties: { gate: string } }> };
+    expect(sent.batch.map((e) => e.event)).toEqual(["go_click"]);
+    expect(sent.batch[0].properties.gate).toBe("interstitial");
   });
 
   it("returns the interstitial for a cross-site referer such as ainexus360.com, with no cookie", async () => {
@@ -247,7 +252,7 @@ describe("/go handler bot gate and human 302", () => {
     const body = await res.text();
     expect(body).toContain("Continue to checkout");
     expect(body).toContain('action="/go/ainexus-tier2"');
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("treats a preview-host Referer as first-party when stamping from and client_reference_id", async () => {
@@ -340,7 +345,8 @@ describe("/go handler bot gate and human 302", () => {
         context(c.name, waits) as never,
       );
       await Promise.all(waits);
-      expect(res.status, c.path).toBe(302);
+      // 2026-12-01: links to our own pages (kind "page") are a plain 301; checkout links stay 302.
+      expect(res.status, c.path).toBe(GO_LINKS[c.name]?.kind === "page" ? 301 : 302);
       expect(res.headers.get("location"), c.path).toBe(goTarget(c.name, c.from));
     }
   });
@@ -397,12 +403,12 @@ describe("/go handler bot gate and human 302", () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     const attempts: Request[] = [
-      req("/go/ads-sprint", { headers: { "user-agent": "curl/8.5.0", referer: SITE_REFERER } }),
-      req("/go/ads-sprint", { headers: { "user-agent": "Googlebot/2.1", cookie: GO_OK_HEADER } }),
-      req("/go/ads-sprint", { method: "POST", headers: { "user-agent": "python-requests/2.32.3" } }),
+      req("/go/burn-book", { headers: { "user-agent": "curl/8.5.0", referer: SITE_REFERER } }),
+      req("/go/burn-book", { headers: { "user-agent": "Googlebot/2.1", cookie: GO_OK_HEADER } }),
+      req("/go/burn-book", { method: "POST", headers: { "user-agent": "python-requests/2.32.3" } }),
     ];
     for (const r of attempts) {
-      const res = await handler(r, context("ads-sprint") as never);
+      const res = await handler(r, context("burn-book") as never);
       expect(res.status).toBe(403);
       expect(res.headers.get("location")).toBeNull();
     }
@@ -463,7 +469,8 @@ describe("2026-11-27 traffic fixes", () => {
   }
 
   it("buy_click only on the confirm POST", () => {
-    expect(goEventNames("confirm")).toEqual(["buy_click", "go_click"]);
+    expect(goEventNames("confirm")).toEqual(["buy_click"]);
+    expect(goEventNames("interstitial")).toEqual(["go_click"]);
     expect(goEventNames("referer")).toEqual(["go_click"]);
     expect(goEventNames("cookie")).toEqual(["go_click"]);
     expect(goEventNames("direct")).toEqual(["go_click"]);
@@ -478,7 +485,7 @@ describe("2026-11-27 traffic fixes", () => {
     await Promise.all(waits);
     expect(res.status).toBe(302);
     expect(res.headers.get("location")).toBe(goTarget("sprint", "direct"));
-    expect(postedEvents(fetchMock)).toEqual(["buy_click", "go_click"]);
+    expect(postedEvents(fetchMock)).toEqual(["buy_click"]);
   });
 
   it("detects X and email arrivals", () => {
@@ -595,5 +602,38 @@ describe("2026-11-30 /go/ads-engine", () => {
       const loc = new URL(res.headers.get("location")!);
       expect(loc.origin + loc.pathname).toBe("https://agenthiveinc.com/consult");
     }
+  });
+});
+
+describe("2026-12-01 identity stitch and retired page links", () => {
+  it("uses the ph_stitch cookie for distinct_id and $session_id", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+    const waits: Promise<unknown>[] = [];
+    const res = await handler(
+      req("/go/triage?from=home-hero", { headers: { "user-agent": BROWSER_UA, cookie: "ph_stitch=" + encodeURIComponent("0193abc-def01|0193sess-0001") } }),
+      context("triage", waits) as never,
+    );
+    await Promise.all(waits);
+    expect(res.status).toBe(302);
+    const sent = JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body)) as { batch: Array<{ distinct_id: string; properties: { $session_id: string } }> };
+    expect(sent.batch[0].distinct_id).toBe("0193abc-def01");
+    expect(sent.batch[0].properties.$session_id).toBe("0193sess-0001");
+  });
+  it("ignores a malformed ph_stitch cookie", () => {
+    expect(stitchIds(req("/go/triage", { headers: { cookie: "ph_stitch=%3Cscript%3E%7Cx" } }))).toEqual({ did: null, sid: null });
+  });
+  it("301s retired page links straight to the page, even for bots", async () => {
+    vi.stubGlobal("fetch", vi.fn());
+    for (const name of ["ads-sprint", "consult-30", "concierge"]) {
+      const res = await handler(req("/go/" + name, { headers: { "user-agent": "curl/8.5.0" } }), context(name) as never);
+      expect(res.status).toBe(301);
+      expect(res.headers.get("location")).toBe(goTarget(name, "direct"));
+    }
+  });
+  it("never sends known scanner user agents to PostHog", () => {
+    expect(isInternalTraffic("8.8.8.8", "Mozilla/5.0 (owner-security-review)")).toBe(true);
+    expect(isInternalTraffic("8.8.8.8", "Respondent-DomainSecurity/1.0 (+https://respondent.io)")).toBe(true);
+    expect(isInternalTraffic("8.8.8.8", "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15")).toBe(true);
   });
 });
