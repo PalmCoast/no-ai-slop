@@ -16,7 +16,8 @@ export const GO_OK_COOKIE_VALUE = "1";
 // 2026-12-01: 500ms aborted real sends from the edge (e.g. /go/retainer views with 0 go_click); waitUntil keeps it off the response path.
 export const POSTHOG_TIMEOUT_MS = 2500;
 export const GO_LIB = "agenthive-go";
-export const GO_LIB_VERSION = "2026-11-27";
+// 2026-12-02: bumped (the 12/01 stitch shipped without a version bump, so events still read 2026-11-27).
+export const GO_LIB_VERSION = "2026-12-02";
 
 // Same regex as firstdeploy.ai netlify/functions/go.mjs, including "quora link".
 export const BOT_RE =
@@ -177,17 +178,35 @@ function distinctFromPosthogCookie(raw: string): string {
 }
 
 // 2026-12-01 identity stitch: at click time ph.js sets a 2-minute first-party cookie
-// ph_stitch=<distinct_id>|<session_id> (Path=/go). Ids never go in the redirect URL.
+// ph_stitch=<distinct_id>|<session_id>[|<click_id>] (Path=/go). Ids never go in the redirect URL.
+// 2026-12-02: optional third part = the click id the browser also put on its client-side go_click / triage_click,
+// so analysts can pair the client event with the server event of the same click.
 const STITCH_ID_RE = /^[A-Za-z0-9_$.:@+-]{6,200}$/;
-export function stitchIds(req: Request): { did: string | null; sid: string | null } {
+const CLICK_ID_RE = /^[A-Za-z0-9_-]{6,40}$/;
+export function stitchIds(req: Request): { did: string | null; sid: string | null; cid: string | null } {
   try {
     const raw = cookieValue(req.headers.get("cookie") || "", "ph_stitch");
-    if (!raw) return { did: null, sid: null };
-    const [did = "", sid = ""] = decodeURIComponent(raw).split("|").map((x) => x.trim());
-    return { did: STITCH_ID_RE.test(did) ? did : null, sid: STITCH_ID_RE.test(sid) ? sid : null };
+    if (!raw) return { did: null, sid: null, cid: null };
+    const [did = "", sid = "", cid = ""] = decodeURIComponent(raw).split("|").map((x) => x.trim());
+    return {
+      did: STITCH_ID_RE.test(did) ? did : null,
+      sid: STITCH_ID_RE.test(sid) ? sid : null,
+      cid: CLICK_ID_RE.test(cid) ? cid : null,
+    };
   } catch {
-    return { did: null, sid: null };
+    return { did: null, sid: null, cid: null };
   }
+}
+
+export type IdInfo = { stitched: boolean; source: "stitch" | "ph_cookie" | "anon"; clickId: string | null };
+
+/** Where the server-side click got its identity: the ph_stitch cookie, the PostHog cookie, or an anonymous id. */
+export function idInfoFromRequest(req: Request): IdInfo {
+  const st = stitchIds(req);
+  if (st.did) return { stitched: true, source: "stitch", clickId: st.cid };
+  const header = req.headers.get("cookie") || "";
+  if (distinctFromPosthogCookie(cookieValue(header, POSTHOG_COOKIE))) return { stitched: false, source: "ph_cookie", clickId: null };
+  return { stitched: false, source: "anon", clickId: null };
 }
 
 export function sessionIdFromRequest(req: Request): string | null {
@@ -248,6 +267,10 @@ export type GoClickProperties = {
   referer: string;
   kind: "human" | "test";
   via: "server_go";
+  source: "server";
+  id_stitched: boolean;
+  id_source: string;
+  client_click_id: string | null;
   site: string;
   project: string;
   country?: string | null;
@@ -263,7 +286,7 @@ export type GoClickProperties = {
   $raw_user_agent: string;
   $ip?: string | null;
   $session_id?: string | null;
-  [key: string]: string | null | undefined;
+  [key: string]: string | boolean | null | undefined;
 };
 
 export function goClickProperties(opts: {
@@ -278,6 +301,7 @@ export function goClickProperties(opts: {
   userAgent?: string;
   ip?: string | null;
   sessionId?: string | null;
+  idInfo?: IdInfo;
 }): GoClickProperties {
   const destUtms = destinationUtms(opts.dest);
   const reqUtms = incomingUtms(opts.requestUrl);
@@ -292,6 +316,11 @@ export function goClickProperties(opts: {
     referer: opts.referer.slice(0, 500),
     kind: opts.kind,
     via: "server_go",
+    // 2026-12-02: the server /go capture is tagged source=server; the browser capture in ph.js is source=client.
+    source: "server",
+    id_stitched: opts.idInfo?.stitched ?? false,
+    id_source: opts.idInfo?.source ?? "anon",
+    client_click_id: opts.idInfo?.clickId ?? null,
     site: "agenthiveinc.com",
     project: POSTHOG_PROJECT,
     country: opts.country ?? null,

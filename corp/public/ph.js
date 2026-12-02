@@ -81,27 +81,53 @@
       true,
     );
 
-    // 2026-12-01 identity stitch (Daniel GO 10:24 AM ET): at click time, same-site /go/* and /triage links set a
-    // 2-minute /go cookie with this browser's PostHog distinct_id + session id, so the server-side go_click /
-    // triage_click joins this page's $pageview session. Plain /triage links go through the tracked /go/triage hop.
-    document.addEventListener(
-      "click",
-      function (ev) {
+    // 2026-12-01 identity stitch + 2026-12-02 intent-click fix. ONE capture-phase click handler (bound once, so nothing double-fires):
+    //  1) same-site /go/* and /triage links: set a 2-minute /go cookie ph_stitch=<distinct_id>|<session_id>|<click_id>, so the
+    //     server go_click / triage_click joins this page's $pageview session (ids never ride in the redirect URL); plain /triage
+    //     links are routed through the tracked /go/triage hop and every /go link gets ?from=.
+    //  2) client-side go_click (triage_click for triage) for those links and for same-site /send-your-bill links, sent over
+    //     sendBeacon BEFORE navigation with { cta, from, source: "client", click_id }. The server /go capture stays and is
+    //     tagged source: "server" with the same click_id (client_click_id), so the pair of one click is easy to dedupe.
+    //  If PostHog has not finished loading, nothing is sent from the browser and the server /go event still fires.
+    if (!window.__phIntentBound) {
+      window.__phIntentBound = true;
+      var lastIntentAt = 0, lastIntentKey = "";
+      document.addEventListener("click", function (ev) {
         try {
           var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
           if (!a || !window.posthog || !posthog.__loaded) return;
           var u = new URL(a.href, location.href);
           if (u.host !== location.host) return;
           if (/^\/triage\/?$/.test(u.pathname)) u.pathname = "/go/triage";
-          if (!/^\/go\/[a-z0-9-]+\/?$/i.test(u.pathname)) return;
+          var go = u.pathname.match(/^\/go\/([a-z0-9-]+)\/?$/i);
+          var bill = /^\/send-your-bill\/?$/.test(u.pathname) && !/^\/send-your-bill\/?$/.test(location.pathname);
+          if (!go && !bill) return;
+          var from = u.searchParams.get("from") || a.getAttribute("data-ph-from") || (location.pathname.replace(/^\/+|\/+$/g, "").replace(/\//g, "-") || "home");
           var did = posthog.get_distinct_id && posthog.get_distinct_id();
           var ssid = posthog.get_session_id && posthog.get_session_id();
-          if (did) document.cookie = "ph_stitch=" + encodeURIComponent(did + "|" + (ssid || "")) + "; Path=/go; Max-Age=120; SameSite=Lax; Secure";
-          if (!u.searchParams.get("from")) u.searchParams.set("from", a.getAttribute("data-ph-from") || (location.pathname.replace(/^\/+|\/+$/g, "").replace(/\//g, "-") || "home"));
-          a.href = u.toString();
+          var cid = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+          if (go) {
+            // short-lived first-party cookie scoped to /go, so the ids never ride along to the off-site redirect target.
+            if (did) document.cookie = "ph_stitch=" + encodeURIComponent(did + "|" + (ssid || "") + "|" + cid) + "; Path=/go; Max-Age=120; SameSite=Lax; Secure";
+            if (!u.searchParams.get("from")) u.searchParams.set("from", from);
+            a.href = u.toString();
+          }
+          var key = u.pathname;
+          var now = Date.now();
+          if (key === lastIntentKey && now - lastIntentAt < 1000) return;
+          lastIntentKey = key; lastIntentAt = now;
+          posthog.capture(go && /^triage$/i.test(go[1]) ? "triage_click" : "go_click", {
+            cta: a.getAttribute("data-ph-cta") || (go ? go[1].toLowerCase() : "send-your-bill"),
+            slug: go ? go[1].toLowerCase() : "send-your-bill",
+            from: from,
+            source: "client",
+            via: "client_cta",
+            click_id: cid,
+            page: location.pathname,
+            href: u.origin + u.pathname
+          }, { send_instantly: true, transport: "sendBeacon" });
         } catch (e) {}
-      },
-      true,
-    );
+      }, true);
+    }
   } catch (e) {}
 })();

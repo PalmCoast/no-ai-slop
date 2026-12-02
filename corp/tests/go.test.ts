@@ -25,7 +25,11 @@ import {
   isInternalTraffic,
   resolveGoGate,
   stitchIds,
+  idInfoFromRequest,
+  GO_LIB_VERSION,
 } from "../shared/go-gate";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { TRIAGE_SCHEDULE_URL } from "../shared/brand";
 
 const BROWSER_UA =
@@ -621,7 +625,7 @@ describe("2026-12-01 identity stitch and retired page links", () => {
     expect(sent.batch[0].properties.$session_id).toBe("0193sess-0001");
   });
   it("ignores a malformed ph_stitch cookie", () => {
-    expect(stitchIds(req("/go/triage", { headers: { cookie: "ph_stitch=%3Cscript%3E%7Cx" } }))).toEqual({ did: null, sid: null });
+    expect(stitchIds(req("/go/triage", { headers: { cookie: "ph_stitch=%3Cscript%3E%7Cx" } }))).toEqual({ did: null, sid: null, cid: null });
   });
   it("301s retired page links straight to the page, even for bots", async () => {
     vi.stubGlobal("fetch", vi.fn());
@@ -635,5 +639,55 @@ describe("2026-12-01 identity stitch and retired page links", () => {
     expect(isInternalTraffic("8.8.8.8", "Mozilla/5.0 (owner-security-review)")).toBe(true);
     expect(isInternalTraffic("8.8.8.8", "Respondent-DomainSecurity/1.0 (+https://respondent.io)")).toBe(true);
     expect(isInternalTraffic("8.8.8.8", "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15")).toBe(true);
+  });
+});
+
+describe("2026-12-02 intent-click fix", () => {
+  const sentBatch = (fetchMock: ReturnType<typeof vi.fn>) =>
+    JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body)) as { batch: Array<{ event: string; properties: Record<string, unknown> }> };
+
+  it("bumps the go lib version so the live function is identifiable", () => {
+    expect(GO_LIB_VERSION).toBe("2026-12-02");
+  });
+  it("tags a stitched server click id_stitched=true, source=server, with the browser click id", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+    const waits: Promise<unknown>[] = [];
+    const cookie = "ph_stitch=" + encodeURIComponent("0193abc-def01|0193sess-0001|k1abc23xyz");
+    const res = await handler(req("/go/triage?from=home-hero", { headers: { "user-agent": BROWSER_UA, cookie } }), context("triage", waits) as never);
+    await Promise.all(waits);
+    expect(res.status).toBe(302);
+    const sent = sentBatch(fetchMock);
+    expect(sent.batch.map((e) => e.event)).toEqual(["go_click", "triage_click"]);
+    for (const e of sent.batch) {
+      expect(e.properties.id_stitched).toBe(true);
+      expect(e.properties.id_source).toBe("stitch");
+      expect(e.properties.source).toBe("server");
+      expect(e.properties.client_click_id).toBe("k1abc23xyz");
+      expect(e.properties.$lib_version).toBe("2026-12-02");
+    }
+  });
+  it("tags an unstitched server click id_stitched=false with where its identity came from", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+    const waits: Promise<unknown>[] = [];
+    await handler(req("/go/triage?from=x", { headers: { "user-agent": BROWSER_UA } }), context("triage", waits) as never);
+    await Promise.all(waits);
+    const props = sentBatch(fetchMock).batch[0].properties;
+    expect(props.id_stitched).toBe(false);
+    expect(props.id_source).toBe("anon");
+    expect(props.source).toBe("server");
+    expect(props.client_click_id).toBeNull();
+    const phCookie = POSTHOG_COOKIE + "=" + encodeURIComponent(JSON.stringify({ distinct_id: "0193abc-def01", $sesid: [1, "0193sess-0002", 1] }));
+    expect(idInfoFromRequest(req("/go/triage", { headers: { cookie: phCookie } }))).toEqual({ stitched: false, source: "ph_cookie", clickId: null });
+  });
+  it("ph.js: one bound click handler captures go_click/triage_click over sendBeacon with source=client before navigation", () => {
+    const js = readFileSync(join(__dirname, "..", "public", "ph.js"), "utf8");
+    expect(js).toContain("window.__phIntentBound");
+    expect(js).toContain('"triage_click" : "go_click"');
+    expect(js).toContain('source: "client"');
+    expect(js).toContain('transport: "sendBeacon"');
+    expect(js).toContain("send-your-bill");
+    expect(js.match(/document\.cookie = "ph_stitch="/g)).toHaveLength(1);
   });
 });

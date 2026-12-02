@@ -9,6 +9,7 @@ import {
   distinctIdFromRequest,
   goClickProperties,
   goOkSetCookie,
+  idInfoFromRequest,
   interstitialHtml,
   isHiveHost,
   isInternalTraffic,
@@ -123,7 +124,7 @@ export default async (req: Request, context: Context) => {
         const { id } = distinctIdFromRequest(req);
         const props = goClickProperties({
           slug: name, from, dest, requestUrl: url, referer, kind: "human",
-          country: context.geo?.country?.code || null, gate: "interstitial", userAgent: ua, ip, sessionId: sessionIdFromRequest(req),
+          country: context.geo?.country?.code || null, gate: "interstitial", userAgent: ua, ip, sessionId: sessionIdFromRequest(req), idInfo: idInfoFromRequest(req),
         });
         const send = captureGoEvents(id, props).catch((e: unknown) => console.error("go: posthog capture failed", e));
         if (context.waitUntil) context.waitUntil(send);
@@ -154,7 +155,7 @@ export default async (req: Request, context: Context) => {
     gate,
     userAgent: ua,
     ip: clientIp(req, context),
-    sessionId: sessionIdFromRequest(req),
+    sessionId: sessionIdFromRequest(req), idInfo: idInfoFromRequest(req),
   });
   if (kind === "human" && !isInternalTraffic(properties.$ip, ua)) {
     const send = captureGoEvents(id, properties).catch((e: unknown) => console.error("go: posthog capture failed", e));
@@ -189,7 +190,7 @@ async function triage(req: Request, context: Context, url: URL, referer: string,
         gate: "triage",
         userAgent: ua,
         ip,
-        sessionId: sessionIdFromRequest(req),
+        sessionId: sessionIdFromRequest(req), idInfo: idInfoFromRequest(req),
       });
       properties.cta = "triage";
       const send = captureGoEvents(id, properties).catch((e: unknown) => console.error("go: posthog capture failed", e));
