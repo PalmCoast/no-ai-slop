@@ -1,11 +1,38 @@
 import { DEMO_NOTE, PRICE_CENTS } from "../../shared/offer";
 import { generateDemoKey, isDemoLicense, isPlausibleLicense, isRecordToken, normalizeKey } from "../../shared/license";
 import { error, json, readJson } from "./http";
+import { isInternalCheckoutRequest, internalCheckoutResponse } from "./internal";
 import { signToken, verifyToken } from "./sign";
 
 function stripeSecret(): string | undefined {
   const value = process.env.STRIPE_SECRET_KEY;
   return value && value.trim() ? value.trim() : undefined;
+}
+
+type StripeLike = {
+  checkout: {
+    sessions: {
+      create: (params: unknown) => Promise<{ url?: string | null; id?: string }>;
+      retrieve: (id: string) => Promise<{
+        id: string;
+        metadata?: Record<string, string> | null;
+        payment_status?: string;
+      }>;
+    };
+  };
+};
+
+let stripeClientForTests: StripeLike | null = null;
+
+/** Test-only hook so unit tests never construct a live Stripe client. */
+export function setStripeClientForTests(client: StripeLike | null): void {
+  stripeClientForTests = client;
+}
+
+async function stripeClient(secret: string): Promise<StripeLike> {
+  if (stripeClientForTests) return stripeClientForTests;
+  const Stripe = (await import("stripe")).default;
+  return new Stripe(secret);
 }
 
 function siteUrl(req: Request): string {
@@ -18,6 +45,7 @@ function siteUrl(req: Request): string {
 }
 
 async function checkout(req: Request): Promise<Response> {
+  if (isInternalCheckoutRequest(req)) return internalCheckoutResponse();
   const secret = stripeSecret();
   if (!secret) {
     return json({
@@ -27,8 +55,7 @@ async function checkout(req: Request): Promise<Response> {
       message: DEMO_NOTE,
     });
   }
-  const Stripe = (await import("stripe")).default;
-  const stripe = new Stripe(secret);
+  const stripe = await stripeClient(secret);
   const base = siteUrl(req);
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
@@ -69,8 +96,7 @@ async function confirm(req: Request): Promise<Response> {
   const body = await readJson(req);
   const sessionId = typeof body?.sessionId === "string" ? body.sessionId : "";
   if (!sessionId.startsWith("cs_")) return error(400, "bad_session", "Missing Checkout session.");
-  const Stripe = (await import("stripe")).default;
-  const stripe = new Stripe(secret);
+  const stripe = await stripeClient(secret);
   const session = await stripe.checkout.sessions.retrieve(sessionId);
   if (session.metadata?.product !== "latch") return error(400, "bad_session", "That payment is not for Latch.");
   if (session.payment_status !== "paid" && session.payment_status !== "no_payment_required") {
