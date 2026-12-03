@@ -32,7 +32,7 @@ export function setStripeClientForTests(client: StripeLike | null): void {
 async function stripeClient(secret: string): Promise<StripeLike> {
   if (stripeClientForTests) return stripeClientForTests;
   const Stripe = (await import("stripe")).default;
-  return new Stripe(secret);
+  return new Stripe(secret) as unknown as StripeLike;
 }
 
 function siteUrl(req: Request): string {
