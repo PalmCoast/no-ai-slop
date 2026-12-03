@@ -129,5 +129,18 @@
         } catch (e) {}
       }, true);
     }
+    // 2026-12-03 Post-Quantum Readiness: the scoped-remediation "book a call" CTA (Calendly) and the quiet "Stay safe" entry links.
+    document.addEventListener("click", function (ev) {
+      try {
+        var a = ev.target && ev.target.closest ? ev.target.closest("a[data-ph-cta='pq-scope'], a[data-ph-cta='pq-entry']") : null;
+        if (!a) return;
+        posthog.capture(a.getAttribute("data-ph-cta") === "pq-scope" ? "pq_scope_click" : "pq_entry_click", {
+          cta: a.getAttribute("data-ph-cta"),
+          from: a.getAttribute("data-ph-from") || "",
+          page: location.pathname,
+          href: (a.href || "").split("?")[0]
+        }, { send_instantly: true, transport: "sendBeacon" });
+      } catch (e) {}
+    }, true);
   } catch (e) {}
 })();

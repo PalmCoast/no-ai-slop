@@ -34,6 +34,13 @@ export const GO_LINKS: Record<string, GoLink> = {
   // ainexus360.com offers. Buttons on that site should point here once approved.
   "ainexus-tier1": { url: "https://buy.stripe.com/dRm8wPgvif9pfTfaqm2ZO0S", kind: "stripe", label: "AI Nexus 360 — AI Readiness & Waste Audit (Tier 1)" },
   "ainexus-tier2": { url: "https://buy.stripe.com/fZueVd2EsbXd22p2XU2ZO0T", kind: "stripe", label: "AI Nexus 360 — Audit + 90-Day Execution Review (Tier 2) $6,500" },
+  // Post-Quantum Readiness (2026-12-03, Daniel approved). Live on Palm Coast AI (acct_1SqPSHFJWYd4pYux).
+  // Each link collects the domain(s) to scan and an ownership attestation at checkout. Checked with curl -sI only (no browser).
+  "pq-snapshot": { url: "https://buy.stripe.com/7sYcN54MAf9p7mJgOK2ZO1X", kind: "stripe", label: "Post-Quantum Readiness Snapshot — $149 once" },
+  "pq-plan": { url: "https://buy.stripe.com/14AfZh6UI3qH6iFfKG2ZO1Y", kind: "stripe", label: "Post-Quantum Readiness Plan — $1,500 once" },
+  "pq-monitor": { url: "https://buy.stripe.com/bJe9ATdj66CTfTf2XU2ZO21", kind: "stripe", label: "Post-Quantum Readiness Monitoring — $149/mo" },
+  "security-review": { url: "https://buy.stripe.com/4gM14n1Ao7GX7mJcyu2ZO1Z", kind: "stripe", label: "Security Readiness Review (ransomware + post-quantum) — $2,500 once" },
+  "pq-addon": { url: "https://buy.stripe.com/cNiaEXdj65yPgXjeGC2ZO20", kind: "stripe", label: "Post-Quantum add-on for ransomware audit clients — $750 once" },
 };
 
 export const cleanToken = (s: unknown, max = 40): string =>

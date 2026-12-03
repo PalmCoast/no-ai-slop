@@ -7,6 +7,7 @@ import Rankings from "./pages/Rankings";
 import Build from "./pages/Build";
 import Consult from "./pages/Consult";
 import SendYourBill from "./pages/SendYourBill";
+import PostQuantum from "./pages/PostQuantum";
 import Concierge from "./pages/Concierge";
 import VsHiring from "./pages/VsHiring";
 import Disclosure from "./pages/Disclosure";
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/consult" element={<Consult />} />
         <Route path="/send-your-bill" element={<SendYourBill />} />
         <Route path="/consult/ai-consultant-cost" element={<Navigate to="/consult" replace />} />
+        <Route path="/post-quantum" element={<PostQuantum />} />
         <Route path="/concierge" element={<Concierge />} />
         <Route path="/concierge/vs-hiring" element={<VsHiring />} />
         <Route path="/disclosure" element={<Disclosure />} />

@@ -204,6 +204,12 @@ export default function Home() {
               Phone <a href={`tel:${CONSULT_TEL}`}>{CONSULT_DISPLAY}</a>
             </p>
           </div>
+          <p className="fine pq-quiet" style={{ marginTop: 18, textAlign: "center" }}>
+            Stay safe: a calm look at the encryption on your domains.{" "}
+            <a href="/post-quantum" data-ph-cta="pq-entry" data-ph-from="home-quiet">
+              Post-quantum readiness, from $149
+            </a>
+          </p>
         </div>
       </section>
     </>

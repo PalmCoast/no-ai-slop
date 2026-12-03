@@ -114,6 +114,8 @@ writeFileSync(
     "/concierge/vs-hiring /concierge/vs-hiring/index.html 200!",
     "/concierge/vs-hiring/ /concierge/vs-hiring/index.html 200!",
     ...AEO_PAGES.flatMap((page) => [`${page.path} ${page.path}/index.html 200!`, `${page.path}/ ${page.path}/index.html 200!`]),
+    "/post-quantum /post-quantum/index.html 200!",
+    "/post-quantum/ /post-quantum/index.html 200!",
     "/disclosure /disclosure/index.html 200!",
     "/disclosure/ /disclosure/index.html 200!",
     // 2026-11-27: consumer RAM-deal guides and /picks moved to brooms.ai (AH stays B2B only).

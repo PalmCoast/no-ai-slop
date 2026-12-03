@@ -35,6 +35,7 @@ import {
   SPRINT_PRICE_AMOUNT,
 } from "./brand.ts";
 import { DANIEL_BIO, DANIEL_ID, DANIEL_JOB_TITLE, DANIEL_NAME, DANIEL_SAME_AS, DANIEL_URL } from "./author.ts";
+import { PQ_BUNDLES, PQ_DESCRIPTION, PQ_FAQS, PQ_H1, PQ_LASTMOD, PQ_NAME, PQ_OG_ALT, PQ_OG_IMAGE, PQ_PATH, PQ_PRERENDER_HTML, PQ_TIERS, PQ_TITLE, PQ_URL } from "./postQuantum.ts";
 import { CONCIERGE_NAME, CONCIERGE_PRICE, CONCIERGE_PRICE_AMOUNT, CONCIERGE_URL } from "./concierge.ts";
 import { CONCIERGE_FAQS, CONSULT_COST_FAQS, CONSULT_FAQS, HIRING_FAQS, HOME_FAQS } from "./faqs.ts";
 import { ORG_CREDENTIALS, PERSON_CREDENTIALS } from "./credentials.ts";
@@ -134,6 +135,16 @@ export const PAGE_SEO: SeoPage[] = [
       "Fractional AI ops, $3,500/mo: monitoring of agent spend and failures, a 1-business-day response time, a monthly report and async help. Teams of 30 to 200.",
     h1: "Someone watching your AI spend and failures, every business day.",
     bodyHtml: `<main id="route-concierge" class="section"><div class="container"><h1 class="display">Someone watching your AI spend and failures, every business day.</h1><p class="lede">For CTOs and COOs at funded teams of 30 to 200. Daniel Graham monitors your agents, routines and keys, answers within 1 business day, and sends a monthly report.</p><p>Included: active monitoring of agent spend and failures, a 1-business-day response time, a monthly spend and reliability report, and async help. ${CONCIERGE_NAME} is ${CONCIERGE_PRICE}, month to month after the first 3 months.</p><p>${FD_PRICE_LINE_HTML}</p><p><a href="${triageGoHref("concierge-prerender-retainer")}" data-ph-cta="triage" data-ph-from="concierge-prerender-retainer">${TRIAGE_CTA_LABEL}</a> · ${INVOICE_LINE} · <a href="${BOOK_HREF}" data-ph-cta="triage" data-ph-from="concierge-prerender">${BOOK_CTA_LABEL}</a> · <a href="tel:${CONSULT_TEL}">${PHONE_DISPLAY}</a></p></div></main>`,
+  },
+  {
+    path: PQ_PATH,
+    title: PQ_TITLE,
+    description: PQ_DESCRIPTION,
+    h1: PQ_H1,
+    bodyHtml: PQ_PRERENDER_HTML,
+    ogImage: PQ_OG_IMAGE,
+    ogImageAlt: PQ_OG_ALT,
+    lastmod: PQ_LASTMOD,
   },
   {
     path: "/concierge/vs-hiring",
@@ -443,6 +454,35 @@ export function jsonLdFor(page: SeoPage): object | null {
         homeService("sprint", SPRINT_NAME, "Fixed price, delivered in 5 business days: an inventory of every agent, routine, seat and API key, fixes for loops, drift and redundant runs, caps and alerts, and a before-and-after report. Invoiced after the free triage call.", { "@type": "Offer", price: SPRINT_PRICE_AMOUNT, priceCurrency: "USD", url: `${BRAND_URL}/consult` }),
         homeService("retainer", CONCIERGE_NAME, "Monthly monitoring of agent spend and failures, a 1-business-day response time, a monthly report and async help. Month to month after the first 3 months.", monthlyOffer(CONCIERGE_NAME, CONCIERGE_PRICE_AMOUNT, CONCIERGE_URL)),
         { ...faqPage(HOME_FAQS), "@id": `${BRAND_URL}/#faq` },
+      ],
+    };
+  }
+  if (page.path === PQ_PATH) {
+    const offers = [...PQ_TIERS, ...PQ_BUNDLES]
+      .filter((t) => t.slug || t.id === "remediation")
+      .map((t) =>
+        t.recurring
+          ? { ...monthlyOffer(t.name, t.amount, PQ_URL) }
+          : t.id === "remediation"
+            ? { "@type": "Offer", name: t.name, priceCurrency: "USD", url: PQ_URL, priceSpecification: { "@type": "PriceSpecification", minPrice: t.amount, priceCurrency: "USD" } }
+            : { "@type": "Offer", name: t.name, price: t.amount, priceCurrency: "USD", url: PQ_URL, availability: "https://schema.org/InStock" },
+      );
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        organizationNode(),
+        {
+          "@type": "Service",
+          "@id": `${PQ_URL}#service`,
+          name: `${PQ_NAME} by ${BRAND_NAME}`,
+          description: PQ_DESCRIPTION,
+          serviceType: "Post-quantum cryptography readiness review",
+          url: PQ_URL,
+          provider: { "@id": `${BRAND_URL}/#organization` },
+          areaServed: { "@type": "Country", name: "United States" },
+          offers,
+        },
+        faqPage(PQ_FAQS.map((f) => ({ q: f.q, a: f.a }))),
       ],
     };
   }

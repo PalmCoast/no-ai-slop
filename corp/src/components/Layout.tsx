@@ -43,6 +43,7 @@ const HIVE_LINKS = [
   { to: "/buzz", label: "The Buzz" },
   { to: "/rankings", label: "Rankings" },
   { to: "/about", label: "About" },
+  { to: "/post-quantum", label: "Stay safe: post-quantum" },
 ];
 
 /** Spend guides live on First Deploy AI. */

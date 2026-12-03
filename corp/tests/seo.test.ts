@@ -181,7 +181,7 @@ describe("per-route SEO", () => {
     expect(txt).toContain("IndexNow");
     expect(txt).toContain("funded teams of 30 to 200");
     expect(txt).toContain("70+ live AI apps in production");
-    expect(txt).not.toMatch(/\$75|\$150|\$2,000|10-hour pack|burn-audit/);
+    expect(txt).not.toMatch(/\$75(?![\d,])|\$150(?![\d,])|\$2,000|10-hour pack|burn-audit/);
     expect(txt).toContain("https://agenthiveinc.com/concierge");
     expect(txt).not.toMatch(/whop\.com/i);
     expect(txt).not.toMatch(/founding|first 5|\$250/i);

@@ -31,13 +31,19 @@
       concierge2000: "https://buy.stripe.com/6oUeVd7YM3qH0Ylbuq2ZO1u",
       freight2500: "https://buy.stripe.com/5kQaEX1Ao4uL22p9mi2ZO1U",
       ainexusTier1: "https://buy.stripe.com/dRm8wPgvif9pfTfaqm2ZO0S",
-      ainexusTier2: "https://buy.stripe.com/fZueVd2EsbXd22p2XU2ZO0T"
+      ainexusTier2: "https://buy.stripe.com/fZueVd2EsbXd22p2XU2ZO0T",
+      pqsnap149: "https://buy.stripe.com/7sYcN54MAf9p7mJgOK2ZO1X",
+      pqplan1500: "https://buy.stripe.com/14AfZh6UI3qH6iFfKG2ZO1Y",
+      pqmonitor149: "https://buy.stripe.com/bJe9ATdj66CTfTf2XU2ZO21",
+      secreview2500: "https://buy.stripe.com/4gM14n1Ao7GX7mJcyu2ZO1Z",
+      pqaddon750: "https://buy.stripe.com/cNiaEXdj65yPgXjeGC2ZO20"
     };
     var ALLOWED_SOURCE = { x: 1, li: 1, hn: 1, dir: 1, aisearch: 1, phone: 1, pin: 1 };
     var ALLOWED_MEDIUM = { post: 1, reply: 1, comment: 1, listing: 1, page: 1 };
     var ALLOWED_CAMPAIGN = {
       sprint2500: 1, retainer3500: 1, audit150: 1, pack1250: 1, deploy1250: 1, consult75: 1, freight2500: 1,
-      concierge2000: 1, ainexusTier1: 1, ainexusTier2: 1, bfmerch: 1, cardbutler: 1
+      concierge2000: 1, ainexusTier1: 1, ainexusTier2: 1, bfmerch: 1, cardbutler: 1,
+      pqsnap149: 1, pqplan1500: 1, pqmonitor149: 1, secreview2500: 1, pqaddon750: 1
     };
 
     function cleanId(s) {
@@ -128,6 +134,11 @@
       if (/5kQaEX1Ao4uL22p9mi2ZO1U/.test(href)) return "freight2500";
       if (/dRm8wPgvif9pfTfaqm2ZO0S/.test(href) || /\/go\/ainexus-tier1(\?|$)/.test(href)) return "ainexusTier1";
       if (/fZueVd2EsbXd22p2XU2ZO0T/.test(href) || /\/go\/ainexus-tier2(\?|$)/.test(href)) return "ainexusTier2";
+      if (/\/go\/pq-snapshot(\?|$)/.test(href)) return "pqsnap149";
+      if (/\/go\/pq-plan(\?|$)/.test(href)) return "pqplan1500";
+      if (/\/go\/pq-monitor(\?|$)/.test(href)) return "pqmonitor149";
+      if (/\/go\/security-review(\?|$)/.test(href)) return "secreview2500";
+      if (/\/go\/pq-addon(\?|$)/.test(href)) return "pqaddon750";
       return p || "unknown";
     }
 
