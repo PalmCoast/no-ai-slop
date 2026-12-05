@@ -52,13 +52,16 @@ export const cleanToken = (s: unknown, max = 40): string =>
     .slice(0, max);
 
 /** Build the redirect target for a /go click. `from` is already cleaned. */
-export function goTarget(name: string, from: string): string | null {
+export function goTarget(name: string, from: string, token?: string): string | null {
   const link = GO_LINKS[name];
   if (!link) return null;
   const dest = new URL(link.url);
   const src = from.startsWith("x") ? "x" : "agenthiveinc.com";
   if (link.kind === "stripe") {
-    dest.searchParams.set("client_reference_id", `ah_${from}_${name}`.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 200));
+    // 2026-12-05 paid-stitch: optional random click token suffix. The token is the only join key the
+    // Stripe webhook needs; person/session ids stay in Netlify Blobs, never in this URL.
+    const ref = token ? `ah_${from}_${name}_${token}` : `ah_${from}_${name}`;
+    dest.searchParams.set("client_reference_id", ref.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 200));
   }
   dest.searchParams.set("utm_source", src);
   dest.searchParams.set("utm_medium", "hub");

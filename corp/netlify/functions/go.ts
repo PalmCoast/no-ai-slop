@@ -1,6 +1,7 @@
 import type { Config, Context } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { cleanToken, goTarget, GO_LINKS } from "../../shared/go-links.ts";
+import { TOKEN_STORE, newClickToken, saveClick, type BlobLike } from "../../shared/paid-stitch.ts";
 import { TRIAGE_SCHEDULE_URL } from "../../shared/brand.ts";
 import {
   BOT_FORBIDDEN_BODY,
@@ -59,8 +60,8 @@ export default async (req: Request, context: Context) => {
     return triage(req, context, url, referer, from);
   }
 
-  const target = goTarget(name, from);
-  if (!target) {
+  const baseTarget = goTarget(name, from);
+  if (!baseTarget) {
     return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
   }
 
@@ -68,14 +69,18 @@ export default async (req: Request, context: Context) => {
   // 2026-12-01: same for every retired link that now points at one of our own pages (ads-sprint, consult-30,
   // concierge): no "Continue to checkout" interstitial for a plain page, and no bot 403.
   if (name === "ads-engine" || GO_LINKS[name]?.kind === "page") {
-    return new Response(null, { status: 301, headers: { ...noStore, location: target } });
+    return new Response(null, { status: 301, headers: { ...noStore, location: baseTarget } });
   }
 
   const ua = req.headers.get("user-agent") || "";
   const { test, bot, kind } = classifyUa(ua);
   const prefetch = isPrefetch(req);
-  const dest = new URL(target);
   const gate = bot ? null : resolveGoGate(req, url, name);
+  // 2026-12-05 paid-stitch: a person who is actually being sent to a Stripe link gets an opaque click token
+  // appended to client_reference_id. Bots and interstitial views keep the plain reference (no token minted).
+  const clickToken = gate && GO_LINKS[name]?.kind === "stripe" ? newClickToken() : "";
+  const target = clickToken ? goTarget(name, from, clickToken)! : baseTarget;
+  const dest = new URL(target);
 
   if (req.method === "GET" && !prefetch) {
     const ts = new Date().toISOString();
@@ -157,10 +162,29 @@ export default async (req: Request, context: Context) => {
     ip: clientIp(req, context),
     sessionId: sessionIdFromRequest(req), idInfo: idInfoFromRequest(req),
   });
-  if (kind === "human" && !isInternalTraffic(properties.$ip, ua)) {
+  const internal = kind !== "human" || isInternalTraffic(properties.$ip, ua);
+  if (!internal) {
     const send = captureGoEvents(id, properties).catch((e: unknown) => console.error("go: posthog capture failed", e));
     if (context.waitUntil) context.waitUntil(send);
     else await send;
+  }
+  if (clickToken) {
+    const utms: Record<string, string> = {};
+    for (const [k, v] of Object.entries(properties)) {
+      if (/^utm_[a-z0-9_]+$/.test(k) && typeof v === "string" && v) utms[k] = v;
+    }
+    const save = saveClick(getStore({ name: TOKEN_STORE, consistency: "strong" }) as unknown as BlobLike, {
+      token: clickToken,
+      distinct_id: id,
+      session_id: properties.$session_id ?? null,
+      slug: name,
+      from,
+      ts: new Date().toISOString(),
+      internal,
+      utms,
+    }).catch((e: unknown) => console.error("go: click token save failed", e));
+    if (context.waitUntil) context.waitUntil(save);
+    else await save;
   }
 
   return new Response(null, {

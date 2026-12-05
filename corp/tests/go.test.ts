@@ -38,6 +38,11 @@ const BROWSER_UA =
 const SITE_REFERER = "https://agenthiveinc.com/consult";
 const GO_OK_HEADER = `${GO_OK_COOKIE}=1`;
 
+// 2026-12-05 paid-stitch: a 302 to a Stripe link now carries a random 16-hex click token on client_reference_id.
+// These helpers drop it so the older assertions keep pinning slug / from / UTMs exactly as before.
+const noTok = (v: string | null): string | null => (v === null ? v : v.replace(/(client_reference_id=[A-Za-z0-9-]*(?:_[A-Za-z0-9-]+)*?)_[a-f0-9]{16}(?=&|$)/, "$1"));
+const noTokRef = (v: string | null): string | null => (v === null ? v : v.replace(/_[a-f0-9]{16}$/, ""));
+
 type WaitFn = (p: Promise<unknown>) => void;
 
 function context(name: string, waits?: Promise<unknown>[]): { params: { name: string }; geo: { country?: { code: string } }; waitUntil: WaitFn } {
@@ -274,7 +279,7 @@ describe("/go handler bot gate and human 302", () => {
     );
     await Promise.all(waits);
     expect(res.status).toBe(302);
-    expect(res.headers.get("location")).toBe(goTarget("deposit", "consult"));
+    expect(noTok(res.headers.get("location"))).toBe(goTarget("deposit", "consult"));
   });
 
   it("302s a browser UA with a same-site Referer to the same destination goTarget already builds", async () => {
@@ -287,7 +292,7 @@ describe("/go handler bot gate and human 302", () => {
     );
     await Promise.all(waits);
     expect(res.status).toBe(302);
-    expect(res.headers.get("location")).toBe(goTarget("burn-book", "consult"));
+    expect(noTok(res.headers.get("location"))).toBe(goTarget("burn-book", "consult"));
     expect(cookiesOf(res).some((c) => c.startsWith(`${GO_OK_COOKIE}=`))).toBe(true);
     expect(cookiesOf(res).some((c) => c.startsWith(`${ANON_COOKIE}=anon_`))).toBe(true);
   });
@@ -302,7 +307,7 @@ describe("/go handler bot gate and human 302", () => {
     );
     await Promise.all(waits);
     expect(res.status).toBe(302);
-    expect(res.headers.get("location")).toBe(goTarget("burn-book", "direct"));
+    expect(noTok(res.headers.get("location"))).toBe(goTarget("burn-book", "direct"));
   });
 
   it("302s a POST confirm from the interstitial and keeps query params", async () => {
@@ -315,7 +320,7 @@ describe("/go handler bot gate and human 302", () => {
     );
     await Promise.all(waits);
     expect(res.status).toBe(302);
-    expect(res.headers.get("location")).toBe(goTarget("deposit", "home"));
+    expect(noTok(res.headers.get("location"))).toBe(goTarget("deposit", "home"));
   });
 
   it("keeps from= query, referer-derived from, and every catalog slug's destination unchanged", async () => {
@@ -351,7 +356,7 @@ describe("/go handler bot gate and human 302", () => {
       await Promise.all(waits);
       // 2026-12-01: links to our own pages (kind "page") are a plain 301; checkout links stay 302.
       expect(res.status, c.path).toBe(GO_LINKS[c.name]?.kind === "page" ? 301 : 302);
-      expect(res.headers.get("location"), c.path).toBe(goTarget(c.name, c.from));
+      expect(noTok(res.headers.get("location")), c.path).toBe(goTarget(c.name, c.from));
     }
   });
 
@@ -385,7 +390,7 @@ describe("/go handler bot gate and human 302", () => {
       expect(ev.properties.distinct_id).toBe("ph-test-123");
       expect(ev.properties.slug).toBe("burn-book");
       expect(ev.properties.destination_host).toBe("buy.stripe.com");
-      expect(ev.properties.client_reference_id).toBe("ah_ads_burn-book");
+      expect(noTokRef(ev.properties.client_reference_id as string)).toBe("ah_ads_burn-book");
       expect(ev.properties.utm_campaign).toBe("burn-book");
       expect(ev.properties.utm_source).toBe("agenthiveinc.com");
       expect(ev.properties.utm_medium).toBe("hub");
@@ -488,7 +493,7 @@ describe("2026-11-27 traffic fixes", () => {
     const res = await handler(req("/go/sprint", { method: "POST", headers: { "user-agent": BROWSER_UA } }), context("sprint", waits) as never);
     await Promise.all(waits);
     expect(res.status).toBe(302);
-    expect(res.headers.get("location")).toBe(goTarget("sprint", "direct"));
+    expect(noTok(res.headers.get("location"))).toBe(goTarget("sprint", "direct"));
     expect(postedEvents(fetchMock)).toEqual(["buy_click"]);
   });
 
@@ -521,8 +526,8 @@ describe("2026-11-27 traffic fixes", () => {
     const url = new URL(`https://agenthiveinc.com${path}`);
     const referer = (extra as Record<string, string>).referer || "";
     const from = referer.includes("t.co") ? "x" : referer ? "ext-mail-google-com" : "direct";
-    expect(res.headers.get("location")).toBe(goTarget("sprint", from));
-    expect(loc.searchParams.get("client_reference_id")).toBe(`ah_${from}_sprint`);
+    expect(noTok(res.headers.get("location"))).toBe(goTarget("sprint", from));
+    expect(noTokRef(loc.searchParams.get("client_reference_id"))).toBe(`ah_${from}_sprint`);
     expect(url.pathname).toBe("/go/sprint");
     expect(postedEvents(fetchMock)).toEqual(["go_click"]);
   });
@@ -632,7 +637,7 @@ describe("2026-12-01 identity stitch and retired page links", () => {
     for (const name of ["ads-sprint", "consult-30", "concierge"]) {
       const res = await handler(req("/go/" + name, { headers: { "user-agent": "curl/8.5.0" } }), context(name) as never);
       expect(res.status).toBe(301);
-      expect(res.headers.get("location")).toBe(goTarget(name, "direct"));
+      expect(noTok(res.headers.get("location"))).toBe(goTarget(name, "direct"));
     }
   });
   it("never sends known scanner user agents to PostHog", () => {
