@@ -3,8 +3,8 @@
  * /workspace/b2b-invoice-swap-2026-11-27/scripts/round6_ah.py from COPY.md. Prices unchanged.
  */
 
-export const B2B_HERO_H1 = "Your agents are spending money while you sleep.";
-export const B2B_HERO_SUB = "We find the loops, repeat calls and drift in your Claude, Cursor or custom agent stack, then fix them in 5 days. Start with a free bill teardown.";
+export const B2B_HERO_H1 = "We build it first. You see it working before you pay.";
+export const B2B_HERO_SUB = "For owner-run businesses: a new website, an AI front desk that answers after-hours calls, and the follow-up that turns visitors into orders. Built on your real products and prices, shown to you live, then launched.";
 export const B2B_TRUST_LINE = "U.S. Army veteran. Former Top Secret clearance holder. SAFe 5.1 Agilist. 20+ years in enterprise IT and telecom. 70+ live AI apps in production. Builds with Cursor and AI agents every day.";
 export const B2B_CTA_PRIMARY = "Book a Free Triage";
 export const B2B_CTA_SECONDARY = "Send Your AI Bill";

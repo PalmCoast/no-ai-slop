@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HIVE_SITES } from "../shared/portfolio";
+import { HIVE_SITES, cardHref } from "../shared/portfolio";
 import { GO_LINKS } from "../shared/go-links";
 import { HIVE_BOTS } from "../shared/bots";
 import { BUZZ_SEED, scrubBuzzEdition, type BuzzEdition } from "../shared/buzz-seed";
@@ -27,6 +27,15 @@ describe("portfolio catalog", () => {
     expect(urls).toContain("https://hivebriefcase.netlify.app/");
     expect(urls).toContain("https://stateside-jobs.netlify.app/");
     expect(HIVE_SITES.filter((s) => s.host === "netlify").length).toBeGreaterThanOrEqual(10);
+  });
+
+  it("sends Bot Lock and Sonaris portfolio cards to on-site pages, not the Netlify subdomains", () => {
+    const botLock = HIVE_SITES.find((s) => s.slug === "bot-lock");
+    const sonaris = HIVE_SITES.find((s) => s.slug === "sonaris");
+    const flick = HIVE_SITES.find((s) => s.slug === "flick");
+    expect(cardHref(botLock!)).toBe("/bot-lock");
+    expect(cardHref(sonaris!)).toBe("/sonaris");
+    expect(cardHref(flick!)).toBe("https://flick.firstdeploy.ai/");
   });
 
   it("does not link the retired trade sites", () => {

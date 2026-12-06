@@ -12,14 +12,20 @@ import {
   triageGoLinkProps,
   FD_NAME,
   FD_URL,
+  HERO_EYEBROW,
   HERO_H1,
+  HERO_PAY_FINE,
+  HERO_PROOF,
+  HOW_IT_WORKS,
+  REBUILD_PROOF_H,
+  REBUILD_PROOF_P,
   HERO_WHAT,
   INDEXME_BLURB,
   INDEXME_NAME,
   INVOICE_LINE,
   TRIAGE_CTA_LABEL,
 } from "../../shared/brand";
-import { HIVE_SITES } from "../../shared/portfolio";
+import { HIVE_SITES, cardHref, cardIsExternal } from "../../shared/portfolio";
 
 const PROOF_SLUGS = ["flick", "indexme", "bot-lock", "sonaris"];
 
@@ -46,29 +52,57 @@ export default function Home() {
         </div>
         <div className="hero-copy">
           <div className="eyebrow">
-            <span className="dot" /> AI ops for funded teams of 30 to 200
+            <span className="dot" /> {HERO_EYEBROW}
           </div>
           <h1 className="display" style={{ fontSize: "clamp(1.85rem, 4.2vw, 3.1rem)", lineHeight: 1.12 }}>
             {HERO_H1}
           </h1>
           <p className="lede">{HERO_WHAT}</p>
           <div className="hero-actions">
-            <a
-              className="btn btn-primary"
-              href="/send-your-bill/?from=hero-primary"
-              data-ph-cta="send-bill"
-              data-ph-from="hero-primary"
-            >
-              Send your AI bill (NDA), get a written cost read in 48h
+            <a className="btn btn-primary" {...triageGoLinkProps("hero-primary")}>
+              Book a free 30-minute walkthrough
             </a>
           </div>
           <p className="hero-triage-link">
-            <a className="text-link" {...triageGoLinkProps("hero-secondary")}>
-              Book a free 30-minute Architecture & Spend Triage
+            <a className="text-link" href="#rebuild" data-ph-cta="see-rebuild" data-ph-from="hero-secondary">
+              See a real rebuild (anonymized)
             </a>
           </p>
+          <p className="fine">{HERO_PAY_FINE}</p>
+          <p className="fine">{HERO_PROOF}</p>
           <p className="fine">
             {B2B_TRUST_LINE}
+          </p>
+        </div>
+      </section>
+
+      <section className="section" id="how-it-works">
+        <div className="container">
+          <div className="section-head">
+            <h2>How it works</h2>
+          </div>
+          <div className="trust-grid cols-3">
+            {HOW_IT_WORKS.map((step, i) => (
+              <article key={step.h} className="trust card">
+                <h3>{i + 1}. {step.h}</h3>
+                <p className="muted">{step.p}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="rebuild">
+        <div className="container">
+          <div className="section-head">
+            <h2>{REBUILD_PROOF_H}</h2>
+            <p>{REBUILD_PROOF_P}</p>
+          </div>
+          <p className="muted">One fixed price per sprint, agreed after your free 30-minute walkthrough. No hourly meter.</p>
+          <p>
+            <a className="text-link" href="/send-your-bill/?from=home-rebuild" data-ph-cta="send-bill" data-ph-from="home-rebuild">
+              Send your AI bill (NDA), get a written cost read in 48h
+            </a>
           </p>
         </div>
       </section>
@@ -150,12 +184,21 @@ export default function Home() {
             <p>A few of the 70+ live AI apps we built and run. {INDEXME_NAME} is the {INDEXME_BLURB}. No client names.</p>
           </div>
           <div className="card-grid cols-2">
-            {proof.map((site) => (
-              <a key={site.slug} className="card" href={site.url} rel="noreferrer" target="_blank">
-                <h3>{site.name}</h3>
-                <p className="muted">{site.description}</p>
-              </a>
-            ))}
+            {proof.map((site) => {
+              const href = cardHref(site);
+              const external = cardIsExternal(site);
+              return (
+                <a
+                  key={site.slug}
+                  className="card"
+                  href={href}
+                  {...(external ? { rel: "noreferrer", target: "_blank" } : {})}
+                >
+                  <h3>{site.name}</h3>
+                  <p className="muted">{site.description}</p>
+                </a>
+              );
+            })}
           </div>
           <p className="fine" style={{ marginTop: 18 }}>
             Full public board on <a href="/rankings">Rankings</a>. Weekly briefing on <a href="/buzz">The Buzz</a>.
