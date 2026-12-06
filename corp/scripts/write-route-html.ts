@@ -118,6 +118,10 @@ writeFileSync(
     "/post-quantum/ /post-quantum/index.html 200!",
     "/disclosure /disclosure/index.html 200!",
     "/disclosure/ /disclosure/index.html 200!",
+    "/bot-lock /bot-lock/index.html 200!",
+    "/bot-lock/ /bot-lock/index.html 200!",
+    "/sonaris /sonaris/index.html 200!",
+    "/sonaris/ /sonaris/index.html 200!",
     // 2026-11-27: consumer RAM-deal guides and /picks moved to brooms.ai (AH stays B2B only).
     ...CONSUMER_MOVES.flatMap(([path, to]) => [`${path} ${to} 301!`, `${path}/ ${to} 301!`, `${path}/index.html ${to} 301!`]),
     "/shop https://brooms.ai/collections/black-friday 301!",

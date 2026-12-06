@@ -25,7 +25,7 @@ import {
   INVOICE_LINE,
   TRIAGE_CTA_LABEL,
 } from "../../shared/brand";
-import { HIVE_SITES } from "../../shared/portfolio";
+import { HIVE_SITES, cardHref, cardIsExternal } from "../../shared/portfolio";
 
 const PROOF_SLUGS = ["flick", "indexme", "bot-lock", "sonaris"];
 
@@ -184,12 +184,21 @@ export default function Home() {
             <p>A few of the 70+ live AI apps we built and run. {INDEXME_NAME} is the {INDEXME_BLURB}. No client names.</p>
           </div>
           <div className="card-grid cols-2">
-            {proof.map((site) => (
-              <a key={site.slug} className="card" href={site.url} rel="noreferrer" target="_blank">
-                <h3>{site.name}</h3>
-                <p className="muted">{site.description}</p>
-              </a>
-            ))}
+            {proof.map((site) => {
+              const href = cardHref(site);
+              const external = cardIsExternal(site);
+              return (
+                <a
+                  key={site.slug}
+                  className="card"
+                  href={href}
+                  {...(external ? { rel: "noreferrer", target: "_blank" } : {})}
+                >
+                  <h3>{site.name}</h3>
+                  <p className="muted">{site.description}</p>
+                </a>
+              );
+            })}
           </div>
           <p className="fine" style={{ marginTop: 18 }}>
             Full public board on <a href="/rankings">Rankings</a>. Weekly briefing on <a href="/buzz">The Buzz</a>.

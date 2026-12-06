@@ -15,6 +15,8 @@ Built and run by Daniel Graham, a U.S. Army veteran with 20+ years in operations
 - [The Buzz](https://agenthiveinc.com/buzz): Weekly AI and infrastructure briefing.
 - [Rankings](https://agenthiveinc.com/rankings): Live ranking of public AgentHive Inc apps.
 - [Disclosure](https://agenthiveinc.com/disclosure): We earn commissions only on tools we use ourselves. Partner and referral links are marked rel="sponsored".
+- [Bot Lock](https://agenthiveinc.com/bot-lock): Lock down agent and tool access. Policy, audit, and least privilege. Field Kit $49, Pro $149, one-time. Free Bot Lock Check.
+- [Sonaris](https://agenthiveinc.com/sonaris): Real-time voice layer for an AI assistant. Captions, turn-taking, persona voices, and a memory file.
 
 ## Offers on First Deploy AI (firstdeploy.ai, same company)
 - [First Deploy AI](https://firstdeploy.ai/): the same triage, sprint and retainer.

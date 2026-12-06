@@ -182,7 +182,25 @@ export const PAGE_SEO: SeoPage[] = [
     icon: ADS_ICON,
     bodyHtml: `<main id="route-adsthanks"><h1>${ADS_THANKS_H1}</h1><p>${ADS_THANKS_DESCRIPTION}</p><p>We reply by email, then the sprint starts once payment and intake are in. You get a download link within 72 hours. Files come in 9:16, 1:1 and 4:5. Any AI-generated person is labeled as AI. One round of revisions follows delivery.</p></main>`,
   },
-  ...AEO_PAGES.map((page) => ({
+  {
+    path: "/bot-lock",
+    title: "Bot Lock: lock down agent and tool access | AgentHive Inc",
+    description:
+      "Bot Lock is AgentHive Inc's control layer for agent and tool access: policy, audit, and least privilege. Field Kit $49, Pro $149, one-time. Free Bot Lock Check.",
+    h1: "Lock down what your bots can do.",
+    lastmod: "2026-12-06",
+    bodyHtml: `<main id="route-botlock" class="section"><div class="container"><h1 class="display">Lock down what your bots can do.</h1><p class="lede">Bot Lock is AgentHive Inc's control layer for agent and tool access: policy, audit, and least privilege, so a bot only does what you allowed.</p><p>The public site includes a free Bot Lock Check, a browser self-assessment, plus the Field Kit at $49 and Pro at $149, both one-time. The Field Kit and Pro include the Bot Lock Playbook and policy YAML templates.</p><p>There is also a free, MIT-licensed Bot Lock MCP server for local use: an Ed25519 agent identity, an AES-256-GCM vault, a signed hash-chained audit log, deny-by-default scope checks, and a kill switch.</p><p>Bot Lock does not have a custom domain yet, so this page is the listing on agenthiveinc.com. The live app is on our Netlify site.</p><p><a href="https://bot-lock.netlify.app/">Open the live Bot Lock app</a> · <a href="https://bot-lock.netlify.app/check">Free Bot Lock Check</a> · <a href="/consult">The $2,500 sprint</a> · <a href="/rankings">All public apps</a></p></div></main>`,
+  },
+  {
+    path: "/sonaris",
+    title: "Sonaris: speak freely, answer in any voice | AgentHive Inc",
+    description:
+      "Sonaris is AgentHive Inc's real-time voice layer for an AI assistant: captions, turn-taking, persona voices, and a memory file for every spoken exchange.",
+    h1: "Speak freely. Answer in any voice.",
+    lastmod: "2026-12-06",
+    bodyHtml: `<main id="route-sonaris" class="section"><div class="container"><h1 class="display">Speak freely. Answer in any voice.</h1><p class="lede">Sonaris is a real-time voice layer for an AI assistant. You talk, it waits until you finish, then answers out loud in a persona voice while captions and subtitles follow along.</p><p>The console shows a companion face that reacts as you speak. Your words appear in a bubble, the reply runs as subtitles, and every spoken exchange is written to a memory file. You can pick a persona voice, type instead of talk, and open the conversation sheet for the full history and memory downloads.</p><p>Sonaris does not have a custom domain yet, so this page is the listing on agenthiveinc.com. The live app is on our Netlify site.</p><p><a href="https://sonaris-voice.netlify.app/">Open the live Sonaris app</a> · <a href="/consult">The $2,500 sprint</a> · <a href="/rankings">All public apps</a></p></div></main>`,
+  },
+    ...AEO_PAGES.map((page) => ({
     path: page.path,
     title: page.title,
     description: page.description,

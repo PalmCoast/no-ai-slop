@@ -22,7 +22,19 @@ export type HiveSite = {
   host: SiteHost;
   statusHint: SiteStatusHint;
   featured?: boolean;
+  /** On-site page on agenthiveinc.com, used for portfolio cards when there is no custom domain. */
+  pagePath?: string;
 };
+
+/** Destination for homepage portfolio cards. Prefers an on-site page when one is set. */
+export function cardHref(site: HiveSite): string {
+  return site.pagePath ?? site.url;
+}
+
+export function cardIsExternal(site: HiveSite): boolean {
+  const href = cardHref(site);
+  return /^https?:\/\//i.test(href) && !href.startsWith("https://agenthiveinc.com");
+}
 
 export const HIVE_SITES: HiveSite[] = [
   {
@@ -145,6 +157,7 @@ export const HIVE_SITES: HiveSite[] = [
     host: "netlify",
     statusHint: "live",
     featured: true,
+    pagePath: "/bot-lock",
   },
   {
     slug: "hire-daniel",
@@ -204,6 +217,7 @@ export const HIVE_SITES: HiveSite[] = [
     category: "studio",
     host: "netlify",
     statusHint: "live",
+    pagePath: "/sonaris",
   },
   {
     slug: "catcher",

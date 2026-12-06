@@ -11,6 +11,8 @@ import PostQuantum from "./pages/PostQuantum";
 import Concierge from "./pages/Concierge";
 import VsHiring from "./pages/VsHiring";
 import Disclosure from "./pages/Disclosure";
+import BotLock from "./pages/BotLock";
+import Sonaris from "./pages/Sonaris";
 import NotFound from "./pages/NotFound";
 import Ads from "./pages/Ads";
 import AdsThanks from "./pages/AdsThanks";
@@ -33,6 +35,8 @@ export default function App() {
         <Route path="/concierge" element={<Concierge />} />
         <Route path="/concierge/vs-hiring" element={<VsHiring />} />
         <Route path="/disclosure" element={<Disclosure />} />
+        <Route path="/bot-lock" element={<BotLock />} />
+        <Route path="/sonaris" element={<Sonaris />} />
         <Route path="/hive" element={<Navigate to="/rankings" replace />} />
         <Route path="*" element={<NotFound />} />
       </Route>
