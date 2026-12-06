@@ -80,9 +80,10 @@ describe("AgentHive Inc brand facts", () => {
     expect(SEAT_CIRCUIT_URL).toBe("https://infrastructure.agenthiveinc.com/");
     expect(CONSULT_RATES).toBe("free 30-minute Architecture & Spend Triage · $2,500 sprint · $3,500/mo retainer");
     expect(`${FD_PRICE} ${FD_PRICE_LINE} ${CONSULT_RATES}`).not.toMatch(/\$75|\$150|\$1,250|\$2,000/);
-    expect(HERO_H1).toBe("Your agents are spending money while you sleep.");
-    expect(HERO_WHAT).toMatch(/Start with a free bill teardown\./);
-    expect(`${HERO_H1} ${HERO_WHAT}`).not.toMatch(/field|dirt|shop|crew|whiteboard|missed/i);
+    expect(HERO_H1).toBe("We build it first. You see it working before you pay.");
+    expect(HERO_WHAT).toMatch(/shown to you live, then launched\./);
+    // Build-first hero (2026-12-06): guard banned claims instead of the old CTO-only word list.
+    expect(`${HERO_H1} ${HERO_WHAT}`).not.toMatch(/70k|guarantee|refund|money-back|risk-free|Smith/i);
     expect(FOOTER_LINE).toBe("AgentHive Inc · Palm Coast, FL · firstdeploy.ai");
   });
 
@@ -101,7 +102,7 @@ describe("AgentHive Inc brand facts", () => {
     // B2B invoice swap 2026-11-27: no self-serve checkout on the homepage; buy CTAs book the triage.
     expect(home).not.toMatch(/SPRINT_GO_HREF|CONCIERGE_GO_HREF|data-product="(sprint2500|retainer3500)"/);
     expect(home).toMatch(/INVOICE_LINE/);
-    expect(home).toMatch(/href="\/send-your-bill\/\?from=hero-primary"/);
+    expect(home).toMatch(/href="\/send-your-bill\/\?from=home-rebuild"/);
     expect(home).toMatch(/Send your AI bill \(NDA\), get a written cost read in 48h/);
     expect(home).not.toMatch(/<BillForm/);
     expect(home).not.toMatch(/commercial earth mover|dirty physical businesses|field owners|crew|whiteboard/i);
@@ -114,7 +115,7 @@ describe("AgentHive Inc brand facts", () => {
     const primaryHrefs = [...home.matchAll(/className="btn btn-primary"[^>]*href=\{([^}]+)\}/g)].map((m) => m[1]);
     const primaryTriage = [...home.matchAll(/className="btn btn-primary"[^>]*\{\.\.\.triageGoLinkProps\("([^"]+)"\)\}/g)].map((m) => m[1]);
     expect(primaryHrefs).toEqual([]);
-    expect(new Set(primaryTriage)).toEqual(new Set(["home-offers", "ah-home-pricing-sprint", "home-contact"]));
+    expect(new Set(primaryTriage)).toEqual(new Set(["hero-primary", "home-offers", "ah-home-pricing-sprint", "home-contact"]));
   });
 
   it("About keeps Inc vs LLC, the shop line, and the 320 consult line", () => {

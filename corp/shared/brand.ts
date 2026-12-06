@@ -73,10 +73,21 @@ export const BOOK_CTA_LABEL = "Book the free 30-minute Architecture & Spend Tria
 export const FREE_30_LABEL = "Free triage";
 export const FD_CHECK_LABEL = "2-minute check";
 export const CONSULT_RATES = "free 30-minute Architecture & Spend Triage · $2,500 sprint · $3,500/mo retainer";
-export const HERO_H1 = "Your agents are spending money while you sleep.";
+export const HERO_H1 = "We build it first. You see it working before you pay.";
 export const HERO_WHAT =
-  "We find the loops, repeat calls and drift in your Claude, Cursor or custom agent stack, then fix them in 5 days. Start with a free bill teardown.";
+  "For owner-run businesses: a new website, an AI front desk that answers after-hours calls, and the follow-up that turns visitors into orders. Built on your real products and prices, shown to you live, then launched.";
 export const HERO_WHY = "";
+/** Build-first hero (CEO copy 2026-12-06, rule-checked by Marketing). Staged only; ships in a CEO batched deploy via Atlas. */
+export const HERO_EYEBROW = "For owner-run businesses";
+export const HERO_PROOF = "70+ live AI apps in production. 14 of them run daily at a commercial earth mover.";
+export const HERO_PAY_FINE = "The preview shows you the work up front. Once you approve it, the price is fixed and agreed in writing before launch work starts.";
+export const REBUILD_PROOF_H = "A local product company, rebuilt in a sprint.";
+export const REBUILD_PROOF_P = "We showed the owners a working preview of their new store before any money changed hands. After launch: a new theme on their real catalog, 8 new pages, a sizing quiz tested across 13,824 answer combinations, add-ons and install kits at checkout, and search basics on every key page. Paid in full on schedule.";
+export const HOW_IT_WORKS = [
+  { h: "Free 30-minute walkthrough.", p: "Tell us what's leaking: missed after-hours calls, a site that doesn't sell, whiteboard scheduling." },
+  { h: "We build a working preview of your new setup.", p: "It runs on your products and your prices, and you can click through it on your phone." },
+  { h: "You approve it, we launch it.", p: "Fixed price agreed before we start: 50% to begin, the rest as you see it go live. Ninety days of fixes after launch." },
+];
 export const FOOTER_LINE = "AgentHive Inc · Palm Coast, FL · firstdeploy.ai";
 export const INDEXME_NAME = "IndexMe.lol";
 export const INDEXME_URL = "https://indexme.lol/";
