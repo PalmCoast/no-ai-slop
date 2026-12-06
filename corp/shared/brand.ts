@@ -86,7 +86,7 @@ export const REBUILD_PROOF_P = "We showed the owners a working preview of their 
 export const HOW_IT_WORKS = [
   { h: "Free 30-minute walkthrough.", p: "Tell us what's leaking: missed after-hours calls, a site that doesn't sell, whiteboard scheduling." },
   { h: "We build a working preview of your new setup.", p: "It runs on your products and your prices, and you can click through it on your phone." },
-  { h: "You approve it, we launch it.", p: "Fixed price agreed before we start: 50% to begin, the rest as you see it go live. Ninety days of fixes after launch." },
+  { h: "You approve it, we launch it.", p: "Fixed price agreed before we start: 50% to begin, the rest as you see it go live." },
 ];
 export const FOOTER_LINE = "AgentHive Inc · Palm Coast, FL · firstdeploy.ai";
 export const INDEXME_NAME = "IndexMe.lol";
