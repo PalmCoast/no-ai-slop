@@ -40,6 +40,12 @@ export const GO_LINKS: Record<string, GoLink> = {
   "pq-plan": { url: "https://buy.stripe.com/14AfZh6UI3qH6iFfKG2ZO1Y", kind: "stripe", label: "Post-Quantum Readiness Plan — $1,500 once" },
   "pq-monitor": { url: "https://buy.stripe.com/bJe9ATdj66CTfTf2XU2ZO21", kind: "stripe", label: "Post-Quantum Readiness Monitoring — $149/mo" },
   "security-review": { url: "https://buy.stripe.com/4gM14n1Ao7GX7mJcyu2ZO1Z", kind: "stripe", label: "Security Readiness Review (ransomware + post-quantum) — $2,500 once" },
+  // Booking app + First Workflow (2026-12-07, exercise A). Links already live on Palm Coast AI (acct_1SqPSHFJWYd4pYux);
+  // book.firstdeploy.ai and firstdeploy.ai/workflow point here so buy_click, UTMs and client_reference_id are first-party.
+  // Checked with curl -sI only (no browser).
+  "booking-setup": { url: "https://buy.stripe.com/cNidR9baY5yPfTf7ea2ZO1E", kind: "stripe", label: "Booking app setup — $100 once" },
+  "booking-monthly": { url: "https://buy.stripe.com/6oUaEXcf2e5lePbfKG2ZO1F", kind: "stripe", label: "Booking app — $10/mo" },
+  "first-workflow": { url: "https://buy.stripe.com/9B66oH2Es4uL6iF5622ZO1C", kind: "stripe", label: "First Workflow — $97 once" },
   "pq-addon": { url: "https://buy.stripe.com/cNiaEXdj65yPgXjeGC2ZO20", kind: "stripe", label: "Post-Quantum add-on for ransomware audit clients — $750 once" },
 };
 
@@ -56,7 +62,8 @@ export function goTarget(name: string, from: string, token?: string): string | n
   const link = GO_LINKS[name];
   if (!link) return null;
   const dest = new URL(link.url);
-  const src = from.startsWith("x") ? "x" : "agenthiveinc.com";
+  // book-* / fd-* come from our own sister sites (book.firstdeploy.ai, firstdeploy.ai) so the UTM source says where the click really started.
+  const src = from.startsWith("x") ? "x" : from.startsWith("book-") ? "book.firstdeploy.ai" : from.startsWith("fd-") ? "firstdeploy.ai" : "agenthiveinc.com";
   if (link.kind === "stripe") {
     // 2026-12-05 paid-stitch: optional random click token suffix. The token is the only join key the
     // Stripe webhook needs; person/session ids stay in Netlify Blobs, never in this URL.

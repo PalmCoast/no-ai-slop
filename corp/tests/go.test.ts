@@ -141,6 +141,43 @@ describe("/go tracker", () => {
   });
 });
 
+describe("2026-12-07 booking app + First Workflow routes", () => {
+  it("adds stripe /go routes with client_reference_id and book/fd UTM sources", () => {
+    const cases: Array<[string, string, string, string]> = [
+      ["booking-setup", "https://buy.stripe.com/cNidR9baY5yPfTf7ea2ZO1E", "book-home", "book.firstdeploy.ai"],
+      ["booking-monthly", "https://buy.stripe.com/6oUaEXcf2e5lePbfKG2ZO1F", "book-city-orlando", "book.firstdeploy.ai"],
+      ["first-workflow", "https://buy.stripe.com/9B66oH2Es4uL6iF5622ZO1C", "fd-workflow-hero", "firstdeploy.ai"],
+    ];
+    for (const [name, url, from, src] of cases) {
+      expect(GO_LINKS[name].kind).toBe("stripe");
+      const u = new URL(goTarget(name, from)!);
+      expect(u.origin + u.pathname).toBe(new URL(url).origin + new URL(url).pathname);
+      expect(u.searchParams.get("client_reference_id")).toBe(`ah_${from}_${name}`);
+      expect(u.searchParams.get("utm_source")).toBe(src);
+      expect(u.searchParams.get("utm_campaign")).toBe(name);
+      expect(u.searchParams.get("utm_content")).toBe(from);
+    }
+  });
+
+  it("302s a browser coming from book.firstdeploy.ai, fires go_click, and still 403s bots", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+    const waits: Promise<unknown>[] = [];
+    const res = await handler(
+      req("/go/booking-setup?from=book-home", { headers: { "user-agent": BROWSER_UA, referer: "https://book.firstdeploy.ai/" } }),
+      context("booking-setup", waits) as never,
+    );
+    await Promise.all(waits);
+    expect(res.status).toBe(302);
+    expect(new URL(res.headers.get("location")!).searchParams.get("client_reference_id")).toMatch(/^ah_book-home_booking-setup/);
+    const bot = await handler(
+      req("/go/first-workflow", { headers: { "user-agent": "curl/8.5.0", referer: "https://firstdeploy.ai/workflow/" } }),
+      context("first-workflow") as never,
+    );
+    expect(bot.status).toBe(403);
+  });
+});
+
 describe("bot classification (mirrors firstdeploy.ai)", () => {
   it("treats empty UA, Googlebot, curl/, and python-requests as bots", () => {
     expect(classifyUa("").bot).toBe(true);
@@ -180,7 +217,12 @@ describe("same-site referer and ah_go_ok cookie", () => {
     expect(isSameSiteReferer("https://agenthiveinc.com/consult", preview)).toBe(true);
     expect(isSameSiteReferer("https://deploy-preview-140--dashing-cascaron-ddd950.netlify.app/", preview)).toBe(true);
     expect(isSameSiteReferer("https://ainexus360.com/", preview)).toBe(false);
-    expect(isSameSiteReferer("https://firstdeploy.ai/", preview)).toBe(false);
+    // 2026-12-07: our own sister sites count as first-party for the money /go routes.
+    expect(isSameSiteReferer("https://firstdeploy.ai/workflow/", preview)).toBe(true);
+    expect(isSameSiteReferer("https://book.firstdeploy.ai/", preview)).toBe(true);
+    expect(isSameSiteReferer("https://evil.firstdeploy.ai.example.com/", preview)).toBe(false);
+    expect(isSameSiteReferer("https://flick.firstdeploy.ai/", preview)).toBe(false);
+    expect(isSameSiteReferer("https://firstdeploy.ai/", new URL("https://ainexus360.com/go/x"))).toBe(false);
     expect(isSameSiteReferer("https://x.com/agenthive", preview)).toBe(false);
     expect(isSameSiteReferer("", preview)).toBe(false);
   });
