@@ -95,6 +95,9 @@ export function isHiveHost(hostname: string): boolean {
   return false;
 }
 
+/** Our own sister sites. A click from one of these counts as first-party (no interstitial); bots are still 403'd by UA. */
+const FIRST_PARTY_REFERER_HOSTS = new Set(["firstdeploy.ai", "www.firstdeploy.ai", "book.firstdeploy.ai"]);
+
 export function isSameSiteReferer(referer: string, requestUrl: URL): boolean {
   if (!referer) return false;
   try {
@@ -103,7 +106,8 @@ export function isSameSiteReferer(referer: string, requestUrl: URL): boolean {
     const rh = r.hostname.toLowerCase().replace(/\.$/, "");
     const hh = requestUrl.hostname.toLowerCase().replace(/\.$/, "");
     if (rh === hh) return true;
-    return isHiveHost(rh) && isHiveHost(hh);
+    if (isHiveHost(rh) && isHiveHost(hh)) return true;
+    return FIRST_PARTY_REFERER_HOSTS.has(rh) && isHiveHost(hh);
   } catch {
     return false;
   }
