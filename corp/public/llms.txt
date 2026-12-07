@@ -11,6 +11,12 @@ Built and run by Daniel Graham, a U.S. Army veteran with 20+ years in operations
 - [Fractional AI Ops Retainer](https://agenthiveinc.com/concierge): $3,500/mo, month to month after the first 3 months. Active monitoring of agent spend and failures, a 1-business-day response time, a monthly report, and async help. Book a free 30-minute triage: https://agenthiveinc.com/triage
 - [The retainer vs hiring](https://agenthiveinc.com/concierge/vs-hiring): $3,500/mo against Bureau of Labor Statistics wage medians. No agency price quoted.
 - [Post-Quantum Readiness](https://agenthiveinc.com/post-quantum): outside-in review of the domains you own (encryption settings, certificate keys, email authentication, DNS), a plain-English report in 48 hours. Snapshot $149 once; Readiness Plan $1,500 once; Readiness + Remediation from $4,000 (book a call, signed scope of work); Monitoring $149/mo; Security Readiness Review (ransomware exposure + post-quantum) $2,500; $750 add-on for ransomware audit clients. Advisory work; only domains you own or are authorized to test.
+- Build-first website rebuilds for owner-run businesses (we build a working preview first; the price is fixed and agreed in writing before launch work starts; 50% to begin, the rest as the site goes live; free 30-minute walkthrough at https://agenthiveinc.com/triage):
+  - [Website redesign: see it before you pay](https://agenthiveinc.com/website-redesign-see-it-before-you-pay)
+  - [Small business website rebuild, fixed price](https://agenthiveinc.com/small-business-website-rebuild-fixed-price)
+  - [A web designer who builds a preview first](https://agenthiveinc.com/web-designer-who-builds-a-preview-first)
+  - [Pay after you see the website](https://agenthiveinc.com/pay-after-you-see-the-website)
+  - [Build-first vs pay-upfront agency vs DIY builder](https://agenthiveinc.com/build-first-vs-pay-upfront-vs-diy-website)
 - [About](https://agenthiveinc.com/about): Who we are, legal name, contact, Palm Coast, FL.
 - [The Buzz](https://agenthiveinc.com/buzz): Weekly AI and infrastructure briefing.
 - [Rankings](https://agenthiveinc.com/rankings): Live ranking of public AgentHive Inc apps.

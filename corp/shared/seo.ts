@@ -44,6 +44,7 @@ import { BILL_CLOSE_BODY, BILL_CLOSE_H, BILL_FAQ, BILL_FAQ_HTML, BILL_FORM_TITLE
 import { CONSULT_COMPARE_CHECKED_ISO, consultComparePageFor } from "./consultCompare.ts";
 import { AFFILIATE_TOOLS, DISCLOSURE_LINE, DISCLOSURE_UPDATED } from "./disclosure.ts";
 import { AEO_LASTMOD, AEO_PAGES, aeoBodyHtml, aeoPageFor } from "./aeo.ts";
+import { BUILD_FIRST_LASTMOD, BUILD_FIRST_PAGES, buildFirstBodyHtml, buildFirstPageFor } from "./buildFirst.ts";
 import {
   ADS_DESCRIPTION,
   ADS_FAQS,
@@ -79,7 +80,7 @@ export const PAGE_SEO: SeoPage[] = [
     description:
       "Send your AI bill under NDA for a written cost read in 48h. Free 30-minute triage, $2,500 5-day sprint, $3,500/mo AI ops. Palm Coast, FL.",
     h1: HERO_H1,
-    bodyHtml: `<main id="route-home" class="section"><div class="container"><h1 class="display">${HERO_H1}</h1><p class="lede">${HERO_WHAT}</p><p>${FD_PRICE_LINE_HTML}</p><p>70+ live AI apps in production, built and run by Daniel Graham, a U.S. Army veteran with 20+ years in operations.</p><h2>Where the money goes</h2><ul><li>Loops and runaway retries.</li><li>Drift and redundant scheduled runs.</li><li>The wrong model on the wrong job, with no caching.</li><li>Seats and API keys with no caps and no owner.</li></ul><p><a href="${triageGoHref("home-prerender")}" data-ph-cta="triage" data-ph-from="home-prerender">${BOOK_CTA_LABEL}</a> · <a href="/consult">The $2,500 sprint</a> · <a href="/concierge">The $3,500/mo retainer</a> · Phone ${CONSULT_DISPLAY}</p><p>Also from ${BRAND_NAME}: the <a href="https://firstdeploy.ai/consult">$2,500 sprint</a> and the <a href="https://firstdeploy.ai/freight-ops-ai-agent/">Freight Ops AI Agent</a> proof. ${INDEXME_NAME} is the ${INDEXME_BLURB} at indexme.lol.</p></div></main>`,
+    bodyHtml: `<main id="route-home" class="section"><div class="container"><h1 class="display">${HERO_H1}</h1><p class="lede">${HERO_WHAT}</p><p>${FD_PRICE_LINE_HTML}</p><p>70+ live AI apps in production, built and run by Daniel Graham, a U.S. Army veteran with 20+ years in operations.</p><p>Rebuilding your website? <a href="/website-redesign-see-it-before-you-pay">See it before you pay</a> · <a href="/small-business-website-rebuild-fixed-price">Fixed-price rebuild</a> · <a href="/web-designer-who-builds-a-preview-first">A designer who builds a preview first</a> · <a href="/pay-after-you-see-the-website">Pay after you see the website</a> · <a href="/build-first-vs-pay-upfront-vs-diy-website">Build-first vs agency vs DIY</a></p><h2>Where the money goes</h2><ul><li>Loops and runaway retries.</li><li>Drift and redundant scheduled runs.</li><li>The wrong model on the wrong job, with no caching.</li><li>Seats and API keys with no caps and no owner.</li></ul><p><a href="${triageGoHref("home-prerender")}" data-ph-cta="triage" data-ph-from="home-prerender">${BOOK_CTA_LABEL}</a> · <a href="/consult">The $2,500 sprint</a> · <a href="/concierge">The $3,500/mo retainer</a> · Phone ${CONSULT_DISPLAY}</p><p>Also from ${BRAND_NAME}: the <a href="https://firstdeploy.ai/consult">$2,500 sprint</a> and the <a href="https://firstdeploy.ai/freight-ops-ai-agent/">Freight Ops AI Agent</a> proof. ${INDEXME_NAME} is the ${INDEXME_BLURB} at indexme.lol.</p></div></main>`,
   },
   {
     path: "/about",
@@ -215,6 +216,15 @@ export const PAGE_SEO: SeoPage[] = [
     h1: page.h1,
     lastmod: AEO_LASTMOD,
     bodyHtml: aeoBodyHtml(page),
+  })),
+  // MAR-9 (2026-12-07): build-first search pages for owner-run local businesses.
+  ...BUILD_FIRST_PAGES.map((page) => ({
+    path: page.path,
+    title: page.title,
+    description: page.description,
+    h1: page.h1,
+    lastmod: BUILD_FIRST_LASTMOD,
+    bodyHtml: buildFirstBodyHtml(page),
   })),
 ];
 
@@ -434,6 +444,48 @@ function homeService(slug: string, name: string, description: string, offer: Rec
 
 export function jsonLdFor(page: SeoPage): object | null {
   if (page.noindex) return null;
+  const buildFirst = buildFirstPageFor(page.path);
+  if (buildFirst) {
+    const url = canonicalFor(buildFirst.path);
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        organizationNode(),
+        danielPerson(),
+        {
+          "@type": buildFirst.article ? "Article" : "WebPage",
+          "@id": `${url}#page`,
+          headline: buildFirst.h1,
+          name: buildFirst.title,
+          description: buildFirst.description,
+          url,
+          author: { "@id": DANIEL_ID },
+          publisher: { "@id": `${BRAND_URL}/#organization` },
+          datePublished: BUILD_FIRST_LASTMOD,
+          dateModified: BUILD_FIRST_LASTMOD,
+          mainEntityOfPage: url,
+        },
+        {
+          "@type": "Service",
+          name: "Website rebuild with growth setup, built first",
+          serviceType: "Website rebuild and growth setup for owner-run businesses",
+          url,
+          provider: { "@id": `${BRAND_URL}/#organization` },
+          areaServed: { "@type": "Country", name: "United States" },
+          description:
+            "A working preview of your new website is built first on your real services and prices. After you approve it, the price is fixed and agreed in writing before launch work starts: 50% to begin, the rest as the site goes live.",
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "AgentHive Inc", item: `${BRAND_URL}/` },
+            { "@type": "ListItem", position: 2, name: buildFirst.crumb, item: url },
+          ],
+        },
+        faqPage(buildFirst.faqs),
+      ],
+    };
+  }
   const aeo = aeoPageFor(page.path);
   if (aeo) {
     const parentIsConcierge = aeo.path.startsWith("/concierge/");

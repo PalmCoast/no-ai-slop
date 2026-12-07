@@ -8,6 +8,7 @@ import { installSourcemapsSupport } from "vite-node/source-map";
 import { ViteNodeServer } from "vite-node/server";
 import { applyRouteHtml, NOT_FOUND_SEO, PAGE_SEO, sitemapIndexXml, sitemapXml } from "../shared/seo.ts";
 import { AEO_PAGES, RETIRED_AEO_PAGES } from "../shared/aeo.ts";
+import { BUILD_FIRST_PAGES } from "../shared/buildFirst.ts";
 import { CONSULT_COMPARE_PAGES, RETIRED_CONSULT_PATHS } from "../shared/consultCompare.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -116,6 +117,7 @@ writeFileSync(
     ...AEO_PAGES.flatMap((page) => [`${page.path} ${page.path}/index.html 200!`, `${page.path}/ ${page.path}/index.html 200!`]),
     "/post-quantum /post-quantum/index.html 200!",
     "/post-quantum/ /post-quantum/index.html 200!",
+    ...BUILD_FIRST_PAGES.flatMap((page) => [`${page.path} ${page.path}/index.html 200!`, `${page.path}/ ${page.path}/index.html 200!`]),
     "/disclosure /disclosure/index.html 200!",
     "/disclosure/ /disclosure/index.html 200!",
     "/bot-lock /bot-lock/index.html 200!",

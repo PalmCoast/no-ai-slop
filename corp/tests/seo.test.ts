@@ -199,7 +199,7 @@ describe("per-route SEO", () => {
     expect(xml).toContain("https://agenthiveinc.com/about");
     expect(xml).toContain("https://agenthiveinc.com/buzz");
     expect(xml).not.toContain("https://agenthiveinc.com/rankings");
-    expect(xml).not.toContain("https://agenthiveinc.com/build");
+    expect(xml).not.toContain("https://agenthiveinc.com/build</loc>");
     expect(xml).toContain("https://agenthiveinc.com/consult");
     expect(xml).toContain("https://agenthiveinc.com/concierge");
     expect(xml).toContain("https://agenthiveinc.com/concierge/vs-hiring");
