@@ -338,6 +338,9 @@ export function goClickProperties(opts: {
     $raw_user_agent: (opts.userAgent || "").slice(0, 400),
     $ip: opts.ip ?? null,
     $session_id: opts.sessionId ?? null,
+    // 2026-12-07: go_click / triage_click without a valid ph_stitch cookie (no browser session behind it) are tagged bot=true.
+    // The redirect itself is unchanged. The confirm POST (buy_click) is not tagged: the stitch cookie is gone by then.
+    ...(opts.gate === "confirm" ? {} : { bot: !opts.idInfo?.stitched }),
     // Destination UTMs (what we stamp on the 302) win; incoming utm_* still pass through if unset.
     ...reqUtms,
     ...destUtms,

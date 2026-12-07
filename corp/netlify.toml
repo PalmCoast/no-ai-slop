@@ -221,17 +221,18 @@
   to = "/consult"
   status = 301
 
-# 2026-11-25: same 30-minute Architecture & Spend Triage booking as firstdeploy.ai/triage.
+# 2026-12-07: /triage is now the prototype step-1 page (draws step 1 and the Calendly step 2 via /assets/proto.js).
+# The tracked booking hop stays at /go/triage (302 to the Google appointment page).
 [[redirects]]
   from = "/triage"
-  to = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ08PSsZYPUrigPxN1Ax27CJh01QY8fjWo1mGYVhlX5vh0QUTqBzXF4NSNwDyLw487B8fNegD8JV"
-  status = 302
+  to = "/triage/index.html"
+  status = 200
   force = true
 
 [[redirects]]
   from = "/triage/"
-  to = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ08PSsZYPUrigPxN1Ax27CJh01QY8fjWo1mGYVhlX5vh0QUTqBzXF4NSNwDyLw487B8fNegD8JV"
-  status = 302
+  to = "/triage/index.html"
+  status = 200
   force = true
 
 # 2026-11-26: send exact AH /questions and /freight-ops-ai-agent 404s to the live First Deploy pages.
@@ -276,7 +277,7 @@
     # HSTS: every live subdomain was checked (infrastructure, latch, mall, www) and serves valid HTTPS. No preload.
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     # Report-Only first: review the browser console for violations before switching to Content-Security-Policy.
-    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com https://us.i.posthog.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.shopify.com https://fazier.com https://launchaf.com https://agenthiveinc.com https://firstdeploy.ai https://us.i.posthog.com; connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://ingesteer.services-prod.nsvcs.net; frame-src 'self' https://js.stripe.com https://checkout.stripe.com https://calendar.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com https://us.i.posthog.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.shopify.com https://fazier.com https://launchaf.com https://agenthiveinc.com https://firstdeploy.ai https://us.i.posthog.com; connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://ingesteer.services-prod.nsvcs.net; frame-src 'self' https://js.stripe.com https://checkout.stripe.com https://calendar.google.com https://calendly.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
 [[headers]]
   for = "/assets/*"

@@ -120,6 +120,14 @@ export const PAGE_SEO: SeoPage[] = [
     bodyHtml: `<main id="route-consult" class="section"><div class="container"><h1 class="display">Cut agent spend and stop the loops. $2,500, 5 business days.</h1><p class="lede">A fixed-price sprint for CTOs and COOs whose AI bill keeps climbing. Daniel Graham audits your agents, routines and seats, fixes what is burning money in your accounts, and hands back a before-and-after report.</p><p>Day 1: access and inventory. Days 2 to 4: fixes, caps and alerts, with your approval on production changes. Day 5: the written report.</p><p>${FD_PRICE_LINE_HTML}</p><p><a href="${triageGoHref("consult-prerender-sprint")}" data-ph-cta="triage" data-ph-from="consult-prerender-sprint">${TRIAGE_CTA_LABEL}</a> · ${INVOICE_LINE} · <a href="${BOOK_HREF}" data-ph-cta="triage" data-ph-from="consult-prerender">${BOOK_CTA_LABEL}</a> · <a href="${CONCIERGE_URL}">${CONCIERGE_NAME}</a>, ${CONCIERGE_PRICE} · Phone ${CONSULT_DISPLAY}</p></div></main>`,
   },
   {
+    path: "/triage",
+    title: "Get your free prototype | AgentHive Inc",
+    description: "Tell us what to build first. We build a working prototype before you pay.",
+    h1: "What should we build first?",
+    noindex: true,
+    bodyHtml: `<main id="route-triage" class="section"><div class="container"><h1 class="display">What should we build first?</h1><p class="lede">Tell us the manual workflow slowing your team down. We build a live, working prototype first and walk you through it, with no commitment.</p></div></main>`,
+  },
+  {
     path: "/send-your-bill",
     title: "Send Your AI Bill: Free 48-Hour Teardown | AgentHive Inc",
     description:

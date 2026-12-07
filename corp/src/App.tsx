@@ -6,6 +6,7 @@ import Buzz from "./pages/Buzz";
 import Rankings from "./pages/Rankings";
 import Build from "./pages/Build";
 import Consult from "./pages/Consult";
+import Triage from "./pages/Triage";
 import SendYourBill from "./pages/SendYourBill";
 import PostQuantum from "./pages/PostQuantum";
 import Concierge from "./pages/Concierge";
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="/build" element={<Build />} />
         <Route path="/consult" element={<Consult />} />
         <Route path="/send-your-bill" element={<SendYourBill />} />
+        <Route path="/triage" element={<Triage />} />
         <Route path="/consult/ai-consultant-cost" element={<Navigate to="/consult" replace />} />
         <Route path="/post-quantum" element={<PostQuantum />} />
         <Route path="/concierge" element={<Concierge />} />

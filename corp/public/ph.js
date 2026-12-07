@@ -58,25 +58,43 @@
     });
     posthog.register({ site: location.hostname, project: "598301" });
 
+    // 2026-12-07: generic cta_click, same shape as firstdeploy.ai: checkout (/go/*, buy.stripe.com), booking (calendly.com, mailto:),
+    // call (tel:), nav and any link with data-ph-cta. Replaces the removed ads and post-quantum click handlers.
+    var kindOf = function (href) {
+      if (/\/go\//.test(href) || /buy\.stripe\.com/.test(href)) return "checkout";
+      if (/calendly\.com/.test(href) || /^mailto:/i.test(href)) return "booking";
+      return "";
+    };
     document.addEventListener(
       "click",
       function (ev) {
-        var node = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
-        if (!node) return;
-        var href = node.getAttribute("href") || "";
-        var monthly = href.indexOf("/go/ads-engine") !== -1;
-        var sprint = href.indexOf("/go/ads-sprint") !== -1;
-        if (!monthly && !sprint) return;
-        posthog.capture(
-          "ads_cta_click",
-          {
-            cta: monthly ? "ads-engine" : "ads-sprint",
-            label: (node.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80),
-            href: href,
-            page: location.pathname,
-          },
-          { send_instantly: true, transport: "sendBeacon" },
-        );
+        try {
+          var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+          if (!a) return;
+          var href = a.href || "";
+          var cta = a.getAttribute("data-ph-cta") || "";
+          var kind = /^tel:/i.test(href) ? "call" : cta ? (/-nav$/.test(cta) ? "nav" : "checkout") : kindOf(href);
+          if (!kind) return;
+          var u = new URL(href, location.href);
+          var m = u.pathname.match(/\/go\/([a-z0-9-]+)/i);
+          posthog.capture(
+            "cta_click",
+            {
+              kind: kind,
+              cta: cta || (m ? m[1] : kind === "booking" ? (/^mailto:/i.test(href) ? "email" : "calendly") : kind === "call" ? "phone" : "stripe"),
+              from: a.getAttribute("data-ph-from") || u.searchParams.get("from") || "",
+              label: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80),
+              href: u.protocol === "mailto:" || u.protocol === "tel:" ? u.protocol + u.pathname : u.origin + u.pathname + u.hash,
+              page: location.pathname,
+              utm_source: u.searchParams.get("utm_source") || "",
+              utm_medium: u.searchParams.get("utm_medium") || "",
+              utm_campaign: u.searchParams.get("utm_campaign") || "",
+              utm_content: u.searchParams.get("utm_content") || "",
+              source: "client",
+            },
+            { send_instantly: true, transport: "sendBeacon" },
+          );
+        } catch (e) {}
       },
       true,
     );
@@ -129,18 +147,5 @@
         } catch (e) {}
       }, true);
     }
-    // 2026-12-03 Post-Quantum Readiness: the scoped-remediation "book a call" CTA (Calendly) and the quiet "Stay safe" entry links.
-    document.addEventListener("click", function (ev) {
-      try {
-        var a = ev.target && ev.target.closest ? ev.target.closest("a[data-ph-cta='pq-scope'], a[data-ph-cta='pq-entry']") : null;
-        if (!a) return;
-        posthog.capture(a.getAttribute("data-ph-cta") === "pq-scope" ? "pq_scope_click" : "pq_entry_click", {
-          cta: a.getAttribute("data-ph-cta"),
-          from: a.getAttribute("data-ph-from") || "",
-          page: location.pathname,
-          href: (a.href || "").split("?")[0]
-        }, { send_instantly: true, transport: "sendBeacon" });
-      } catch (e) {}
-    }, true);
   } catch (e) {}
 })();
