@@ -73,7 +73,7 @@
           if (!a) return;
           var href = a.href || "";
           var cta = a.getAttribute("data-ph-cta") || "";
-          var kind = /^tel:/i.test(href) ? "call" : cta ? (/-nav$/.test(cta) ? "nav" : "checkout") : kindOf(href);
+          var kind = /^tel:/i.test(href) ? "call" : cta === "prototype" ? "prototype" : cta ? (/-nav$/.test(cta) ? "nav" : "checkout") : kindOf(href);
           if (!kind) return;
           var u = new URL(href, location.href);
           var m = u.pathname.match(/\/go\/([a-z0-9-]+)/i);
@@ -116,7 +116,8 @@
           if (!a || !window.posthog || !posthog.__loaded) return;
           var u = new URL(a.href, location.href);
           if (u.host !== location.host) return;
-          if (/^\/triage\/?$/.test(u.pathname)) u.pathname = "/go/triage";
+          // 2026-12-07: /triage is now the prototype page. Only the old plain-triage links hop through /go/triage; prototype CTAs go straight to the page.
+          if (/^\/triage\/?$/.test(u.pathname) && a.getAttribute("data-ph-cta") !== "prototype" && !/^\/triage\/?$/.test(location.pathname)) u.pathname = "/go/triage";
           var go = u.pathname.match(/^\/go\/([a-z0-9-]+)\/?$/i);
           var bill = /^\/send-your-bill\/?$/.test(u.pathname) && !/^\/send-your-bill\/?$/.test(location.pathname);
           if (!go && !bill) return;

@@ -104,7 +104,7 @@
     }
     if (msg) msg.textContent = "";
     if (btn) btn.disabled = true;
-    var go = function () { location.assign("/triage?email=" + encodeURIComponent(email) + "&from=hero"); };
+    var go = function () { location.assign("/triage?email=" + encodeURIComponent(email) + "&from=" + encodeURIComponent(form.getAttribute("data-from") || "hero")); };
     // Honeypot: a bot that fills website_confirm is dropped silently (the server stores nothing). It still "succeeds".
     if (hp && hp.value) { setTimeout(go, 400); return; }
     var q = qs();
