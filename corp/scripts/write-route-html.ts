@@ -8,6 +8,7 @@ import { installSourcemapsSupport } from "vite-node/source-map";
 import { ViteNodeServer } from "vite-node/server";
 import { applyRouteHtml, NOT_FOUND_SEO, PAGE_SEO, sitemapIndexXml, sitemapXml } from "../shared/seo.ts";
 import { AEO_PAGES, RETIRED_AEO_PAGES } from "../shared/aeo.ts";
+import { BUILD_FIRST_PAGES } from "../shared/buildFirst.ts";
 import { CONSULT_COMPARE_PAGES, RETIRED_CONSULT_PATHS } from "../shared/consultCompare.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -116,6 +117,7 @@ writeFileSync(
     ...AEO_PAGES.flatMap((page) => [`${page.path} ${page.path}/index.html 200!`, `${page.path}/ ${page.path}/index.html 200!`]),
     "/post-quantum /post-quantum/index.html 200!",
     "/post-quantum/ /post-quantum/index.html 200!",
+    ...BUILD_FIRST_PAGES.flatMap((page) => [`${page.path} ${page.path}/index.html 200!`, `${page.path}/ ${page.path}/index.html 200!`]),
     "/disclosure /disclosure/index.html 200!",
     "/disclosure/ /disclosure/index.html 200!",
     "/bot-lock /bot-lock/index.html 200!",
@@ -139,8 +141,8 @@ writeFileSync(
     "/consult/north-star-ai-consultation-alternative/ /consult 301!",
     "/audit /consult 301!",
     "/audit/ /consult 301!",
-    "/triage https://calendar.google.com/calendar/appointments/schedules/AcZssZ08PSsZYPUrigPxN1Ax27CJh01QY8fjWo1mGYVhlX5vh0QUTqBzXF4NSNwDyLw487B8fNegD8JV 302!",
-    "/triage/ https://calendar.google.com/calendar/appointments/schedules/AcZssZ08PSsZYPUrigPxN1Ax27CJh01QY8fjWo1mGYVhlX5vh0QUTqBzXF4NSNwDyLw487B8fNegD8JV 302!",
+    "/triage /triage/index.html 200!",
+    "/triage/ /triage/index.html 200!",
     // 2026-11-26: exact /questions and freight paths only. Retired /questions/* slugs above stay 301 to /consult.
     "/questions https://firstdeploy.ai/questions/ 301!",
     "/questions/ https://firstdeploy.ai/questions/ 301!",

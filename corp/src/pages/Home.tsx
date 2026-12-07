@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import FdPath from "../components/FdPath";
 import AskAiBar from "../components/AskAiBar";
 import Certifications from "../components/Certifications";
@@ -13,6 +14,8 @@ import {
   FD_NAME,
   FD_URL,
   HERO_EYEBROW,
+  HERO_FORM_BUTTON,
+  HERO_FORM_MICRO,
   HERO_H1,
   HERO_PAY_FINE,
   HERO_PROOF,
@@ -25,6 +28,7 @@ import {
   INVOICE_LINE,
   TRIAGE_CTA_LABEL,
 } from "../../shared/brand";
+import { BUILD_FIRST_HOME_LINKS } from "../../shared/buildFirst";
 import { HIVE_SITES, cardHref, cardIsExternal } from "../../shared/portfolio";
 
 const PROOF_SLUGS = ["flick", "indexme", "bot-lock", "sonaris"];
@@ -58,10 +62,16 @@ export default function Home() {
             {HERO_H1}
           </h1>
           <p className="lede">{HERO_WHAT}</p>
-          <div className="hero-actions">
-            <a className="btn btn-primary" {...triageGoLinkProps("hero-primary")}>
-              Book a free 30-minute walkthrough
-            </a>
+          <div className="proto-hero">
+            <form className="proto-form" data-proto-hero data-from="hero-primary" action="/triage" method="get" noValidate>
+              <input type="email" name="email" required autoComplete="email" placeholder="Work email" aria-label="Work email" />
+              <input type="text" name="website_confirm" className="proto-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              <button type="submit" className="btn btn-primary">
+                {HERO_FORM_BUTTON}
+              </button>
+            </form>
+            <p className="proto-msg" role="alert" />
+            <p className="proto-micro">{HERO_FORM_MICRO}</p>
           </div>
           <p className="hero-triage-link">
             <a className="text-link" href="#rebuild" data-ph-cta="see-rebuild" data-ph-from="hero-secondary">
@@ -207,6 +217,21 @@ export default function Home() {
       </section>
 
       <Certifications />
+
+      <section className="section" id="rebuild-guides">
+        <div className="container">
+          <div className="section-head">
+            <h2>Rebuilding your website? Read this first</h2>
+          </div>
+          <ul>
+            {BUILD_FIRST_HOME_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link to={link.href}>{link.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="section" id="faq">
         <div className="container">

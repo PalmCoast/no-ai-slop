@@ -6,6 +6,7 @@ import Buzz from "./pages/Buzz";
 import Rankings from "./pages/Rankings";
 import Build from "./pages/Build";
 import Consult from "./pages/Consult";
+import Triage from "./pages/Triage";
 import SendYourBill from "./pages/SendYourBill";
 import PostQuantum from "./pages/PostQuantum";
 import Concierge from "./pages/Concierge";
@@ -16,6 +17,8 @@ import Sonaris from "./pages/Sonaris";
 import NotFound from "./pages/NotFound";
 import Ads from "./pages/Ads";
 import AdsThanks from "./pages/AdsThanks";
+import BuildFirstPage from "./pages/BuildFirstPage";
+import { BUILD_FIRST_PAGES } from "../shared/buildFirst";
 
 export default function App() {
   return (
@@ -30,10 +33,14 @@ export default function App() {
         <Route path="/build" element={<Build />} />
         <Route path="/consult" element={<Consult />} />
         <Route path="/send-your-bill" element={<SendYourBill />} />
+        <Route path="/triage" element={<Triage />} />
         <Route path="/consult/ai-consultant-cost" element={<Navigate to="/consult" replace />} />
         <Route path="/post-quantum" element={<PostQuantum />} />
         <Route path="/concierge" element={<Concierge />} />
         <Route path="/concierge/vs-hiring" element={<VsHiring />} />
+        {BUILD_FIRST_PAGES.map((page) => (
+          <Route key={page.path} path={page.path} element={<BuildFirstPage />} />
+        ))}
         <Route path="/disclosure" element={<Disclosure />} />
         <Route path="/bot-lock" element={<BotLock />} />
         <Route path="/sonaris" element={<Sonaris />} />

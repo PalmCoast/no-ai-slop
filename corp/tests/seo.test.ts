@@ -199,7 +199,7 @@ describe("per-route SEO", () => {
     expect(xml).toContain("https://agenthiveinc.com/about");
     expect(xml).toContain("https://agenthiveinc.com/buzz");
     expect(xml).not.toContain("https://agenthiveinc.com/rankings");
-    expect(xml).not.toContain("https://agenthiveinc.com/build");
+    expect(xml).not.toContain("https://agenthiveinc.com/build</loc>");
     expect(xml).toContain("https://agenthiveinc.com/consult");
     expect(xml).toContain("https://agenthiveinc.com/concierge");
     expect(xml).toContain("https://agenthiveinc.com/concierge/vs-hiring");
@@ -299,7 +299,8 @@ describe("per-route SEO", () => {
     expect(redirects).toContain('from = "/audit"');
     expect(redirects).toContain('to = "/consult"');
     expect(redirects).toContain('from = "/triage"');
-    expect(redirects).toContain("/triage https://calendar.google.com/calendar/appointments/schedules/AcZssZ08PSsZYPUrigPxN1Ax27CJh01QY8fjWo1mGYVhlX5vh0QUTqBzXF4NSNwDyLw487B8fNegD8JV 302!");
+    // 2026-12-07: /triage is the prototype page now; /go/triage keeps the 302 to the calendar.
+    expect(redirects).toContain("/triage /triage/index.html 200!");
     expect(redirects).toContain("/questions https://firstdeploy.ai/questions/ 301!");
     expect(redirects).toContain("/freight-ops-ai-agent https://firstdeploy.ai/freight-ops-ai-agent/ 301!");
     expect(redirects).toContain('from = "/questions"');

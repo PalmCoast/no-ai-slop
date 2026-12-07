@@ -73,11 +73,13 @@ export const BOOK_CTA_LABEL = "Book the free 30-minute Architecture & Spend Tria
 export const FREE_30_LABEL = "Free triage";
 export const FD_CHECK_LABEL = "2-minute check";
 export const CONSULT_RATES = "free 30-minute Architecture & Spend Triage · $2,500 sprint · $3,500/mo retainer";
-export const HERO_H1 = "We build it first. You see it working before you pay.";
+export const HERO_H1 = "We build your working AI prototype before you pay a dime.";
 export const HERO_WHAT =
-  "For owner-run businesses: a new website, an AI front desk that answers after-hours calls, and the follow-up that turns visitors into orders. Built on your real products and prices, shown to you live, then launched.";
+  "Tell us the manual workflow slowing your team down. We'll build a live, functional proof-of-concept in 48 hours and walk you through it—zero commitment.";
 export const HERO_WHY = "";
 /** Build-first hero (CEO copy 2026-12-06, rule-checked by Marketing). Staged only; ships in a CEO batched deploy via Atlas. */
+export const HERO_FORM_BUTTON = "Get My Free Prototype →";
+export const HERO_FORM_MICRO = "Takes 30 seconds. No credit card or sales call required to start.";
 export const HERO_EYEBROW = "For owner-run businesses";
 export const HERO_PROOF = "70+ live AI apps in production. 14 of them run daily at a commercial earth mover.";
 export const HERO_PAY_FINE = "The preview shows you the work up front. Once you approve it, the price is fixed and agreed in writing before launch work starts.";
