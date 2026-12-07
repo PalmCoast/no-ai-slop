@@ -5,7 +5,7 @@
 export const PROTO_ALERT_TO = "daniel@agenthiveinc.com";
 export const PROTO_FROM_INBOX = "hivesales@agentmail.to";
 /** The only internal-looking address that may receive the fallback email (an AgentMail inbox we can read). */
-export const PROTO_TEST_INBOX = "proto-qa@agentmail.to";
+export const PROTO_TEST_INBOX = "forwardhive@agentmail.to";
 export const FALLBACK_AFTER_MS = 15 * 60 * 1000;
 /** Never send a fallback to a lead older than this (e.g. after the mail key is first set). */
 export const FALLBACK_MAX_AGE_MS = 6 * 60 * 60 * 1000;

@@ -47,7 +47,7 @@
     return u;
   }
   function isQa(email) {
-    return /\+(qa|test)\b|^(qa|test)[-_.]|^proto-qa@/i.test(email || "");
+    return /\+(qa|test)\b|^(qa|test)[-_.]|^forwardhive@agentmail\.to$/i.test(email || "");
   }
   function ph() { return window.posthog && typeof window.posthog.capture === "function" ? window.posthog : null; }
   function distinct() { try { var p = ph(); return p && p.get_distinct_id ? p.get_distinct_id() : ""; } catch (e) { return ""; } }
@@ -55,7 +55,7 @@
     try {
       var p = ph();
       if (!p) return;
-      var props = { source: "client", site: HOST, page: location.pathname, qa: isQa(email) };
+      var props = { source: "client", site: HOST, page: location.pathname, qa: isQa(email), audit: isQa(email) };
       Object.keys(extra || {}).forEach(function (k) { props[k] = extra[k]; });
       p.capture(name, props, { send_instantly: true, transport: "sendBeacon" });
     } catch (e) {}
