@@ -17,7 +17,7 @@ import {
   BROOMS_URL,
   PRODUCT_FOOTER_LINKS,
   triageFrom,
-  triageGoLinkProps,
+  triageDirectLinkProps,
   triageLinkProps,
 } from "../../shared/brand";
 import { AFFILIATE_TOOLS, DISCLOSURE_LINE, DISCLOSURE_PATH } from "../../shared/disclosure";
@@ -69,9 +69,9 @@ const ARROW = (
   </svg>
 );
 
-/** 2026-11-27: on the homepage, triage CTAs route through /go/triage (tracked); elsewhere they keep /triage. */
+/** 2026-11-27: on the homepage, triage CTAs route through /go/triage (tracked); elsewhere they keep /triage. 2026-12-08: home links open /triage?from= directly. */
 function homeTriageProps(from: string) {
-  return from.startsWith("home-") ? triageGoLinkProps(from) : triageLinkProps(from);
+  return from.startsWith("home-") ? triageDirectLinkProps(from) : triageLinkProps(from);
 }
 
 export default function Layout() {

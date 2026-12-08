@@ -10,7 +10,7 @@ import {
   CONSULT_TEL,
   FD_CONSULT_URL,
   FD_FREIGHT_URL,
-  triageGoLinkProps,
+  triageDirectLinkProps,
   FD_NAME,
   FD_URL,
   HERO_EYEBROW,
@@ -148,7 +148,7 @@ export default function Home() {
               <h3>Architecture &amp; Spend Triage</h3>
               <p className="muted">30 minutes. Bring last month’s bill. We tell you where the waste most likely is and whether the sprint pays for itself.</p>
               <p style={{ marginTop: 12 }}>
-                <a className="btn btn-primary" {...triageGoLinkProps("home-offers")}>
+                <a className="btn btn-primary" {...triageDirectLinkProps("home-offers")}>
                   Book the triage
                 </a>
               </p>
@@ -158,7 +158,7 @@ export default function Home() {
               <h3>Agent Audit &amp; Stabilization Sprint</h3>
               <p className="muted">Delivered in 5 business days. We inventory every agent, routine and key, fix the loops, drift and redundant runs in your accounts, set caps, and hand back before-and-after numbers.</p>
               <p style={{ marginTop: 12 }}>
-                <a className="btn btn-primary" {...triageGoLinkProps("ah-home-pricing-sprint")}>
+                <a className="btn btn-primary" {...triageDirectLinkProps("ah-home-pricing-sprint")}>
                   {TRIAGE_CTA_LABEL}
                 </a>
               </p>
@@ -168,7 +168,7 @@ export default function Home() {
               <h3>Fractional AI Ops Retainer</h3>
               <p className="muted">Active monitoring of agent spend and failures, a 1-business-day response time, a monthly report, and async help. Month to month.</p>
               <p style={{ marginTop: 12 }}>
-                <a className="btn btn-outline" {...triageGoLinkProps("ah-home-pricing-retainer")}>
+                <a className="btn btn-outline" {...triageDirectLinkProps("ah-home-pricing-retainer")}>
                   {TRIAGE_CTA_LABEL}
                 </a>
               </p>
@@ -261,7 +261,7 @@ export default function Home() {
             <h2>Bring last month’s AI bill</h2>
             <p>30 minutes, free. You leave knowing where the money most likely goes and whether the sprint is worth it.</p>
             <div className="hero-actions" style={{ justifyContent: "center", marginTop: 18, marginBottom: 0 }}>
-              <a className="btn btn-primary" {...triageGoLinkProps("home-contact")}>
+              <a className="btn btn-primary" {...triageDirectLinkProps("home-contact")}>
                 {BOOK_CTA_LABEL}
               </a>
               <a className="btn btn-outline" href="/consult">

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import AuthorCard from "../components/AuthorCard";
 import FaqList from "../components/FaqList";
 import { CONCIERGE_FAQS } from "../../shared/faqs";
-import { triageLinkProps, triageGoLinkProps, TRIAGE_CTA_LABEL, INVOICE_LINE, CONSULT_TEL, PHONE_DISPLAY, FD_NAME, FD_URL, HIVE_CONSULT_PATH } from "../../shared/brand";
+import { triageLinkProps, triageDirectLinkProps, TRIAGE_CTA_LABEL, INVOICE_LINE, CONSULT_TEL, PHONE_DISPLAY, FD_NAME, FD_URL, HIVE_CONSULT_PATH } from "../../shared/brand";
 import { CONCIERGE_BOOK_LABEL, CONCIERGE_NAME, CONCIERGE_PRICE } from "../../shared/concierge";
 
 const STEPS = [
@@ -35,7 +35,7 @@ const NOT_A_FIT = [
 
 function StartButton({ from }: { from: string; label?: string }) {
   return (
-    <a className="btn btn-primary" {...triageGoLinkProps(from)}>
+    <a className="btn btn-primary" {...triageDirectLinkProps(from)}>
       {TRIAGE_CTA_LABEL}
     </a>
   );
