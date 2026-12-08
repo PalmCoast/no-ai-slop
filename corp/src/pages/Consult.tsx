@@ -5,7 +5,7 @@ import Certifications from "../components/Certifications";
 import { CONSULT_FAQS } from "../../shared/faqs";
 import {
   BOOK_CTA_LABEL,
-  triageGoLinkProps,
+  triageDirectLinkProps,
   triageLinkProps,
   CONSULT_DISPLAY,
   CONSULT_TEL,
@@ -68,7 +68,7 @@ export default function Consult() {
             and seats, fixes what is burning money in your accounts, and hands back a before-and-after report.
           </p>
           <div className="hero-actions">
-            <a className="btn btn-primary" {...triageGoLinkProps("consult-hero")}>
+            <a className="btn btn-primary" {...triageDirectLinkProps("consult-hero")}>
               {TRIAGE_CTA_LABEL}
             </a>
           </div>
@@ -142,7 +142,7 @@ export default function Consult() {
                   <small className="muted"> Inventory, fixes in your accounts, caps and alerts, before-and-after report.</small>
                 </span>
                 <strong>$2,500</strong>
-                <a className="btn btn-primary" {...triageGoLinkProps("ah-consult-pricing-sprint")}>
+                <a className="btn btn-primary" {...triageDirectLinkProps("ah-consult-pricing-sprint")}>
                   {TRIAGE_CTA_LABEL}
                 </a>
               </li>
@@ -152,7 +152,7 @@ export default function Consult() {
                   <small className="muted"> Monitoring of spend and failures, 1-business-day response, monthly report, async help.</small>
                 </span>
                 <strong>{CONCIERGE_PRICE}</strong>
-                <a className="btn btn-outline" {...triageGoLinkProps("ah-consult-pricing-retainer")}>
+                <a className="btn btn-outline" {...triageDirectLinkProps("ah-consult-pricing-retainer")}>
                   {TRIAGE_CTA_LABEL}
                 </a>
               </li>

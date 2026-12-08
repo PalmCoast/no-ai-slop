@@ -70,7 +70,7 @@ describe("per-route SEO", () => {
     expect(consult).toContain('rel="canonical" href="https://agenthiveinc.com/consult"');
     expect(consult).toContain("<h1 class=\"display\">Cut agent spend and stop the loops. $2,500, 5 business days.</h1>");
     expect(consult).not.toContain("/go/sprint");
-    expect(consult).toContain("/go/triage?from=consult-prerender-sprint");
+    expect(consult).toContain("/triage?from=consult-prerender-sprint");
     expect(consult).toContain("invoiced after the call");
     expect(consult).not.toMatch(/\$75|\$150|\$1,250/);
     expect(consult).toContain("https://agenthiveinc.com/concierge");
@@ -80,7 +80,7 @@ describe("per-route SEO", () => {
     expect(concierge).toContain('property="og:url" content="https://agenthiveinc.com/concierge"');
     expect(concierge).toContain('property="og:title" content="Fractional AI Ops Retainer, $3,500/mo | AgentHive Inc"');
     expect(concierge).not.toContain("/go/retainer");
-    expect(concierge).toContain("/go/triage?from=concierge-prerender-retainer");
+    expect(concierge).toContain("/triage?from=concierge-prerender-retainer");
     expect(concierge).not.toContain("https://buy.stripe.com/6oUeVd7YM3qH0Ylbuq2ZO1u");
     expect(concierge).toContain("$3,500/mo");
     expect(concierge).not.toContain("$2,000");
@@ -309,8 +309,9 @@ describe("per-route SEO", () => {
     for (const href of [
       "/triage",
       "tel:+13203356186",
-      "/go/triage",
     ]) expect(consult).toContain(href);
+    // 2026-12-08: /consult triage CTAs open /triage directly; the /go/triage route itself stays.
+    expect(consult).not.toContain("/go/triage");
     expect(consult).not.toMatch(/\/go\/(sprint|retainer)/);
     expect(consult).toContain('data-ph-cta="triage"');
     expect(consult).not.toContain("https://calendar.google.com/calendar/appointments/");

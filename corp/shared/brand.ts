@@ -36,7 +36,14 @@ export const TRIAGE_GO_HREF = "/go/triage";
 export function triageGoHref(from: string): string {
   return `${TRIAGE_GO_HREF}?from=${encodeURIComponent(from)}`;
 }
-/** Homepage triage buttons route through /go/triage. Other pages keep /triage. */
+/** 2026-12-08: home, /consult and /concierge triage buttons open the on-site /triage page directly, keeping ?from= for lead attribution. */
+export function triageDirectHref(from: string): string {
+  return `${BOOK_HREF}?from=${encodeURIComponent(from)}`;
+}
+export function triageDirectLinkProps(from: string) {
+  return { href: triageDirectHref(from), "data-ph-cta": "triage" as const, "data-ph-from": from };
+}
+/** Tracked /go/triage hop (still used by a few pages; the /go/triage route itself stays). */
 export function triageGoLinkProps(from: string) {
   return { href: triageGoHref(from), "data-ph-cta": "triage" as const, "data-ph-from": from };
 }
