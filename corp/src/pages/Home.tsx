@@ -111,7 +111,7 @@ export default function Home() {
           <p className="muted">One fixed price per sprint, agreed after your free 30-minute walkthrough. No hourly meter.</p>
           <p>
             <a className="text-link" href="/send-your-bill/?from=home-rebuild" data-ph-cta="send-bill" data-ph-from="home-rebuild">
-              Send your AI bill (NDA), get a written cost read in 48h
+              Send your AI bill (NDA), get a written cost read
             </a>
           </p>
         </div>

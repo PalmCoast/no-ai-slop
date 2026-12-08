@@ -112,7 +112,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: "How do we start?",
-    a: "Send your AI bill under a mutual NDA and get a written cost read in 48 hours, or book the free 30-minute Architecture & Spend Triage.",
+    a: "Send your AI bill under a mutual NDA and get a written cost read, or book the free 30-minute Architecture & Spend Triage.",
   },
   {
     q: "What does the sprint cost?",
