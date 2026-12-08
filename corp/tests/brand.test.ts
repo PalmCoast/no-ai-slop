@@ -81,7 +81,7 @@ describe("AgentHive Inc brand facts", () => {
     expect(CONSULT_RATES).toBe("free 30-minute Architecture & Spend Triage · $2,500 sprint · $3,500/mo retainer");
     expect(`${FD_PRICE} ${FD_PRICE_LINE} ${CONSULT_RATES}`).not.toMatch(/\$75|\$150|\$1,250|\$2,000/);
     expect(HERO_H1).toBe("We build your working AI prototype before you pay a dime.");
-    expect(HERO_WHAT).toMatch(/live, functional proof-of-concept in 48 hours/);
+    expect(HERO_WHAT).toMatch(/live, functional proof-of-concept and walk you through it/);
     // Build-first hero (2026-12-06): guard banned claims instead of the old CTO-only word list.
     expect(`${HERO_H1} ${HERO_WHAT}`).not.toMatch(/70k|guarantee|refund|money-back|risk-free|Smith/i);
     expect(FOOTER_LINE).toBe("AgentHive Inc · Palm Coast, FL · firstdeploy.ai");
@@ -103,7 +103,7 @@ describe("AgentHive Inc brand facts", () => {
     expect(home).not.toMatch(/SPRINT_GO_HREF|CONCIERGE_GO_HREF|data-product="(sprint2500|retainer3500)"/);
     expect(home).toMatch(/INVOICE_LINE/);
     expect(home).toMatch(/href="\/send-your-bill\/\?from=home-rebuild"/);
-    expect(home).toMatch(/Send your AI bill \(NDA\), get a written cost read in 48h/);
+    expect(home).toMatch(/Send your AI bill \(NDA\), get a written cost read/);
     expect(home).not.toMatch(/<BillForm/);
     expect(home).not.toMatch(/commercial earth mover|dirty physical businesses|field owners|crew|whiteboard/i);
     expect(home).toMatch(/AskAiBar/);

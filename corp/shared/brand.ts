@@ -43,9 +43,9 @@ export function triageDirectHref(from: string): string {
 export function triageDirectLinkProps(from: string) {
   return { href: triageDirectHref(from), "data-ph-cta": "triage" as const, "data-ph-from": from };
 }
-/** Tracked /go/triage hop (still used by a few pages; the /go/triage route itself stays). */
+/** 2026-12-08: no page links the /go/triage hop any more; this helper now opens /triage?from= directly. The /go/triage route itself stays. */
 export function triageGoLinkProps(from: string) {
-  return { href: triageGoHref(from), "data-ph-cta": "triage" as const, "data-ph-from": from };
+  return triageDirectLinkProps(from);
 }
 /** Stripe Payment Link for the $2,500 Agent Audit & Stabilization Sprint. Destination of /go/sprint. */
 export const SPRINT_STRIPE_URL = "https://buy.stripe.com/6oU14n2Es6CTfTf7ea2ZO1V";
@@ -82,7 +82,7 @@ export const FD_CHECK_LABEL = "2-minute check";
 export const CONSULT_RATES = "free 30-minute Architecture & Spend Triage · $2,500 sprint · $3,500/mo retainer";
 export const HERO_H1 = "We build your working AI prototype before you pay a dime.";
 export const HERO_WHAT =
-  "Tell us the manual workflow slowing your team down. We'll build a live, functional proof-of-concept in 48 hours and walk you through it—zero commitment.";
+  "Tell us the manual workflow slowing your team down. We'll build a live, functional proof-of-concept and walk you through it—zero commitment.";
 export const HERO_WHY = "";
 /** Build-first hero (CEO copy 2026-12-06, rule-checked by Marketing). Staged only; ships in a CEO batched deploy via Atlas. */
 export const HERO_FORM_BUTTON = "Get My Free Prototype →";

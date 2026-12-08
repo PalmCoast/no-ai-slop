@@ -6,7 +6,7 @@ export const CONSULT_STRIPE_RATES = [
     amount: "$2,500",
     note: "Fixed price, delivered in 5 business days.",
     cta: "Book a free 30-minute triage →",
-    href: "/go/triage?from=consult-rates-sprint",
+    href: "/triage?from=consult-rates-sprint",
   },
   {
     slug: "retainer",
@@ -14,7 +14,7 @@ export const CONSULT_STRIPE_RATES = [
     amount: "$3,500/mo",
     note: "Monitoring, 1-business-day response, monthly report.",
     cta: "Book a free 30-minute triage →",
-    href: "/go/triage?from=consult-rates-retainer",
+    href: "/triage?from=consult-rates-retainer",
   },
 ] as const;
 

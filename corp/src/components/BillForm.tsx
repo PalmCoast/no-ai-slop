@@ -59,9 +59,9 @@ export default function BillForm({ from }: { from: string }) {
     return (
       <div className="billform" id="bill" data-ph-from={source}>
         <p className="bf-ok" role="status">
-          Got it. Your teardown video and savings estimate will arrive at {sentTo || "your email"} within 48 hours. If we need
+          Got it. Your teardown video and savings estimate will arrive at {sentTo || "your email"} once we have been through your bill. If we need
           anything else, we will ask within one business day. Want to talk it through?{" "}
-          <a href="/go/triage?from=bill-confirm" data-ph-cta="triage" data-ph-from="bill-confirm">
+          <a href="/triage?from=bill-confirm" data-ph-cta="triage" data-ph-from="bill-confirm">
             Book a Free Triage
           </a>
         </p>

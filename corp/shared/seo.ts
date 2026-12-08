@@ -78,7 +78,7 @@ export const PAGE_SEO: SeoPage[] = [
     path: "/",
     title: "AgentHive Inc: cut AI agent spend and stop the loops in 5 business days",
     description:
-      "Send your AI bill under NDA for a written cost read in 48h. Free 30-minute triage, $2,500 5-day sprint, $3,500/mo AI ops. Palm Coast, FL.",
+      "Send your AI bill under NDA for a written cost read. Free 30-minute triage, $2,500 5-day sprint, $3,500/mo AI ops. Palm Coast, FL.",
     h1: HERO_H1,
     bodyHtml: `<main id="route-home" class="section"><div class="container"><h1 class="display">${HERO_H1}</h1><p class="lede">${HERO_WHAT}</p><p>${FD_PRICE_LINE_HTML}</p><p>70+ live AI apps in production, built and run by Daniel Graham, a U.S. Army veteran with 20+ years in operations.</p><p>Rebuilding your website? <a href="/website-redesign-see-it-before-you-pay">See it before you pay</a> · <a href="/small-business-website-rebuild-fixed-price">Fixed-price rebuild</a> · <a href="/web-designer-who-builds-a-preview-first">A designer who builds a preview first</a> · <a href="/pay-after-you-see-the-website">Pay after you see the website</a> · <a href="/build-first-vs-pay-upfront-vs-diy-website">Build-first vs agency vs DIY</a></p><h2>Where the money goes</h2><ul><li>Loops and runaway retries.</li><li>Drift and redundant scheduled runs.</li><li>The wrong model on the wrong job, with no caching.</li><li>Seats and API keys with no caps and no owner.</li></ul><p><a href="${triageDirectHref("home-prerender")}" data-ph-cta="triage" data-ph-from="home-prerender">${BOOK_CTA_LABEL}</a> · <a href="/consult">The $2,500 sprint</a> · <a href="/concierge">The $3,500/mo retainer</a> · Phone ${CONSULT_DISPLAY}</p><p>Also from ${BRAND_NAME}: the <a href="https://firstdeploy.ai/consult">$2,500 sprint</a> and the <a href="https://firstdeploy.ai/freight-ops-ai-agent/">Freight Ops AI Agent</a> proof. ${INDEXME_NAME} is the ${INDEXME_BLURB} at indexme.lol.</p></div></main>`,
   },
@@ -130,9 +130,9 @@ export const PAGE_SEO: SeoPage[] = [
   },
   {
     path: "/send-your-bill",
-    title: "Send Your AI Bill: Free 48-Hour Teardown | AgentHive Inc",
+    title: "Send Your AI Bill: Free Teardown | AgentHive Inc",
     description:
-      "Send a redacted AI bill. Get back a teardown video and a dollar figure in 48 hours. Mutual NDA in one click. Deleted within 7 days of delivery.",
+      "Send a redacted AI bill. Get back a teardown video and a dollar figure. Mutual NDA in one click. Deleted within 7 days of delivery.",
     h1: BILL_H1,
     lastmod: "2026-11-27",
     bodyHtml: `<main id="route-send-your-bill" class="section"><div class="container"><h1 class="display">${BILL_H1}</h1><p class="lede">${BILL_SUB}</p><p>${BILL_SMALL}</p>${BILL_TOP_HTML.join("")}<h2>${BILL_FORM_TITLE}</h2><p><strong>${BILL_NDA_LABEL}</strong> ${BILL_NDA_CLAUSE}</p>${BILL_RETENTION_HTML}${BILL_REDACT_HTML}${BILL_FAQ_HTML}<h2>${BILL_CLOSE_H}</h2><p>${BILL_CLOSE_BODY}</p></div></main>`,
