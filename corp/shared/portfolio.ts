@@ -169,17 +169,6 @@ export const HIVE_SITES: HiveSite[] = [
     statusHint: "live",
   },
   {
-    slug: "writehive",
-    name: "WriteHive",
-    url: "https://writehive.netlify.app/",
-    description: "AI word processor with RAID-0 document pooling across laptops on your Wi-Fi.",
-    price: "$44.99 one-time",
-    category: "saas",
-    host: "netlify",
-    statusHint: "live",
-    featured: true,
-  },
-  {
     slug: "hivebriefcase",
     name: "HiveBriefcase",
     url: "https://hivebriefcase.netlify.app/",
