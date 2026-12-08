@@ -22,11 +22,12 @@ describe("portfolio catalog", () => {
     expect(HIVE_SITES.find((s) => s.slug === "first-deploy")?.price).toBe("a free 30-minute Architecture & Spend Triage, then a $2,500 sprint delivered in 5 business days, then a $3,500/mo retainer");
     expect(HIVE_SITES.find((s) => s.slug === "first-deploy")?.name).toBe("First Deploy AI");
     expect(urls).toContain("https://flick.firstdeploy.ai/");
-    expect(urls).toContain("https://writehive.netlify.app/");
+    // writehive.netlify.app was taken down (404 since 2026-12-08), so it is no longer listed.
+    expect(urls).not.toContain("https://writehive.netlify.app/");
     expect(urls).toContain("https://bot-lock.netlify.app/");
     expect(urls).toContain("https://hivebriefcase.netlify.app/");
     expect(urls).toContain("https://stateside-jobs.netlify.app/");
-    expect(HIVE_SITES.filter((s) => s.host === "netlify").length).toBeGreaterThanOrEqual(10);
+    expect(HIVE_SITES.filter((s) => s.host === "netlify").length).toBeGreaterThanOrEqual(9);
   });
 
   it("sends Bot Lock and Sonaris portfolio cards to on-site pages, not the Netlify subdomains", () => {
