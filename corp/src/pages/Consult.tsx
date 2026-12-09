@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import FaqList from "../components/FaqList";
 import BillForm from "../components/BillForm";
 import Certifications from "../components/Certifications";
+import FixedPriceOffers from "../components/FixedPriceOffers";
 import { CONSULT_FAQS } from "../../shared/faqs";
 import {
   BOOK_CTA_LABEL,
@@ -170,6 +171,8 @@ export default function Consult() {
           </div>
         </div>
       </section>
+
+      <FixedPriceOffers from="consult" />
 
       <section className="section" id="ladder">
         <div className="container cx">

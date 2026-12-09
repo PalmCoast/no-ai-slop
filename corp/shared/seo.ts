@@ -76,6 +76,7 @@ export type SeoPage = {
 export const PAGE_SEO: SeoPage[] = [
   {
     path: "/",
+    lastmod: "2026-12-09",
     title: "AgentHive Inc: cut AI agent spend and stop the loops in 5 business days",
     description:
       "Send your AI bill under NDA for a written cost read. Free 30-minute triage, $2,500 5-day sprint, $3,500/mo AI ops. Palm Coast, FL.",
@@ -114,6 +115,7 @@ export const PAGE_SEO: SeoPage[] = [
   },
   {
     path: "/consult",
+    lastmod: "2026-12-09",
     title: "Agent Audit & Stabilization Sprint: $2,500, 5 business days | AgentHive Inc",
     description:
       "A $2,500 fixed-price sprint: we cut AI agent spend and stop loops, drift and redundant runs in 5 business days. Free 30-minute Architecture & Spend Triage first.",
