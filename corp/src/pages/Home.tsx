@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import FdPath from "../components/FdPath";
 import AskAiBar from "../components/AskAiBar";
 import Certifications from "../components/Certifications";
+import FixedPriceOffers from "../components/FixedPriceOffers";
 import { B2B_TRUST_LINE, CASE_STUDY_HTML } from "../../shared/b2bCopy";
 import { HOME_FAQS } from "../../shared/faqs";
 import {
@@ -180,6 +181,8 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      <FixedPriceOffers from="home" />
 
       <AskAiBar />
 
