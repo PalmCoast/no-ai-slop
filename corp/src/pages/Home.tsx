@@ -283,6 +283,25 @@ export default function Home() {
           </p>
         </div>
       </section>
+      {/* Own-network free tools strip (Marketing own-tools push, 2026-12-10). utm_medium=crosslink so the agreed session SQL counts it. */}
+      <aside
+        className="fd-free-tools"
+        aria-label="Free tools from First Deploy AI"
+        style={{ maxWidth: 720, width: "calc(100% - 40px)", margin: "32px auto", padding: "16px 18px", border: "1px solid rgba(127,127,127,.45)", borderRadius: 12, lineHeight: 1.5, boxSizing: "border-box" }}
+      >
+        <p style={{ margin: "0 0 4px", fontSize: ".8em", letterSpacing: ".06em", textTransform: "uppercase", opacity: 0.8 }}>Free tools from First Deploy AI</p>
+        <ul style={{ margin: 0, paddingLeft: "1.2em" }}>
+          <li style={{ margin: "0 0 6px" }}>
+            <a href="https://firstdeploy.ai/burn-check/?utm_source=xlink-ah&utm_medium=crosslink&utm_campaign=traffic-1208&utm_content=free-tools-strip" style={{ color: "inherit", fontWeight: 700, textDecoration: "underline" }}>AI Burn Check</a>: what your AI agents cost per month and per run.
+          </li>
+          <li style={{ margin: "0 0 6px" }}>
+            <a href="https://firstdeploy.ai/after-hours-lead-loss-calculator/?utm_source=xlink-ah&utm_medium=crosslink&utm_campaign=traffic-1208&utm_content=free-tools-strip" style={{ color: "inherit", fontWeight: 700, textDecoration: "underline" }}>After-hours lead loss calculator</a>: what missed after-hours calls cost a service business.
+          </li>
+          <li style={{ margin: 0 }}>
+            <a href="https://firstdeploy.ai/burn-check/embed/?utm_source=xlink-ah&utm_medium=crosslink&utm_campaign=traffic-1208&utm_content=free-tools-strip" style={{ color: "inherit", fontWeight: 700, textDecoration: "underline" }}>Embed the burn check</a> on your own site, free.
+          </li>
+        </ul>
+      </aside>
     </>
   );
 }

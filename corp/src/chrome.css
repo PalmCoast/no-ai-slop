@@ -503,4 +503,6 @@ html.ah-lock body { overflow: hidden; }
   .ah-foot-top { padding: 4rem 0 2.5rem; }
   .ah-foot-act { width: 100%; }
   .ah-foot-act a { flex: 1 1 100%; justify-content: center; }
+  /* 390px fix (2026-12-10): the long footer CTA label was nowrap and ran ~50px past the viewport (clipped by .ah-foot overflow:hidden). Let it wrap. */
+  .ah-foot-act .ah-cta { white-space: normal; text-align: center; min-width: 0; padding-top: 0.7rem; padding-bottom: 0.7rem; line-height: 1.3; }
 }
