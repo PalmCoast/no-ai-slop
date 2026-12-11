@@ -47,6 +47,10 @@ export const GO_LINKS: Record<string, GoLink> = {
   "booking-monthly": { url: "https://buy.stripe.com/6oUaEXcf2e5lePbfKG2ZO1F", kind: "stripe", label: "Booking app — $10/mo" },
   "first-workflow": { url: "https://buy.stripe.com/9B66oH2Es4uL6iF5622ZO1C", kind: "stripe", label: "First Workflow — $97 once" },
   "pq-addon": { url: "https://buy.stripe.com/cNiaEXdj65yPgXjeGC2ZO20", kind: "stripe", label: "Post-Quantum add-on for ransomware audit clients — $750 once" },
+  // Breach & Outage Readiness Test (2026-12-11). The Authorized Test from $3,500 has no Stripe link; it goes to Calendly.
+  // Checked with curl -sI only (no browser).
+  "readiness-check": { url: "https://buy.stripe.com/8x24gz5QE3qH0Yl5622ZO23", kind: "stripe", label: "Breach & Outage Readiness Check — $249 once" },
+  "readiness-tabletop": { url: "https://buy.stripe.com/00weVdenaaT936t0PM2ZO24", kind: "stripe", label: "Breach & Outage Tabletop Test — $1,500 once" },
 };
 
 export const cleanToken = (s: unknown, max = 40): string =>

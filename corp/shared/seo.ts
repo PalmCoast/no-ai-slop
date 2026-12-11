@@ -36,6 +36,7 @@ import {
 } from "./brand.ts";
 import { DANIEL_BIO, DANIEL_ID, DANIEL_JOB_TITLE, DANIEL_NAME, DANIEL_SAME_AS, DANIEL_URL } from "./author.ts";
 import { PQ_BUNDLES, PQ_DESCRIPTION, PQ_FAQS, PQ_H1, PQ_LASTMOD, PQ_NAME, PQ_OG_ALT, PQ_OG_IMAGE, PQ_PATH, PQ_PRERENDER_HTML, PQ_TIERS, PQ_TITLE, PQ_URL } from "./postQuantum.ts";
+import { RD_DESCRIPTION, RD_FAQS, RD_H1, RD_LASTMOD, RD_NAME, RD_OG_ALT, RD_OG_IMAGE, RD_PATH, RD_PRERENDER_HTML, RD_TIERS, RD_TITLE, RD_URL } from "./readiness.ts";
 import { CONCIERGE_NAME, CONCIERGE_PRICE, CONCIERGE_PRICE_AMOUNT, CONCIERGE_URL } from "./concierge.ts";
 import { CONCIERGE_FAQS, CONSULT_COST_FAQS, CONSULT_FAQS, HIRING_FAQS, HOME_FAQS } from "./faqs.ts";
 import { ORG_CREDENTIALS, PERSON_CREDENTIALS } from "./credentials.ts";
@@ -156,6 +157,16 @@ export const PAGE_SEO: SeoPage[] = [
     ogImage: PQ_OG_IMAGE,
     ogImageAlt: PQ_OG_ALT,
     lastmod: PQ_LASTMOD,
+  },
+  {
+    path: RD_PATH,
+    title: RD_TITLE,
+    description: RD_DESCRIPTION,
+    h1: RD_H1,
+    bodyHtml: RD_PRERENDER_HTML,
+    ogImage: RD_OG_IMAGE,
+    ogImageAlt: RD_OG_ALT,
+    lastmod: RD_LASTMOD,
   },
   {
     path: "/concierge/vs-hiring",
@@ -563,6 +574,31 @@ export function jsonLdFor(page: SeoPage): object | null {
           offers,
         },
         faqPage(PQ_FAQS.map((f) => ({ q: f.q, a: f.a }))),
+      ],
+    };
+  }
+  if (page.path === RD_PATH) {
+    const offers = RD_TIERS.filter((t) => t.slug || t.id === "authorized").map((t) =>
+      t.id === "authorized"
+        ? { "@type": "Offer", name: t.name, priceCurrency: "USD", url: RD_URL, priceSpecification: { "@type": "PriceSpecification", minPrice: t.amount, priceCurrency: "USD" } }
+        : { "@type": "Offer", name: t.name, price: t.amount, priceCurrency: "USD", url: RD_URL, availability: "https://schema.org/InStock" },
+    );
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        organizationNode(),
+        {
+          "@type": "Service",
+          "@id": `${RD_URL}#service`,
+          name: `${RD_NAME} by ${BRAND_NAME}`,
+          description: RD_DESCRIPTION,
+          serviceType: "Breach and outage readiness review",
+          url: RD_URL,
+          provider: { "@id": `${BRAND_URL}/#organization` },
+          areaServed: { "@type": "Country", name: "United States" },
+          offers,
+        },
+        faqPage(RD_FAQS.map((f) => ({ q: f.q, a: f.a }))),
       ],
     };
   }

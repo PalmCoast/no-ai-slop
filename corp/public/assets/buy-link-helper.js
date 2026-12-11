@@ -36,14 +36,17 @@
       pqplan1500: "https://buy.stripe.com/14AfZh6UI3qH6iFfKG2ZO1Y",
       pqmonitor149: "https://buy.stripe.com/bJe9ATdj66CTfTf2XU2ZO21",
       secreview2500: "https://buy.stripe.com/4gM14n1Ao7GX7mJcyu2ZO1Z",
-      pqaddon750: "https://buy.stripe.com/cNiaEXdj65yPgXjeGC2ZO20"
+      pqaddon750: "https://buy.stripe.com/cNiaEXdj65yPgXjeGC2ZO20",
+      readinesscheck249: "https://buy.stripe.com/8x24gz5QE3qH0Yl5622ZO23",
+      readinesstabletop1500: "https://buy.stripe.com/00weVdenaaT936t0PM2ZO24"
     };
     var ALLOWED_SOURCE = { x: 1, li: 1, hn: 1, dir: 1, aisearch: 1, phone: 1, pin: 1 };
     var ALLOWED_MEDIUM = { post: 1, reply: 1, comment: 1, listing: 1, page: 1 };
     var ALLOWED_CAMPAIGN = {
       sprint2500: 1, retainer3500: 1, audit150: 1, pack1250: 1, deploy1250: 1, consult75: 1, freight2500: 1,
       concierge2000: 1, ainexusTier1: 1, ainexusTier2: 1, bfmerch: 1, cardbutler: 1,
-      pqsnap149: 1, pqplan1500: 1, pqmonitor149: 1, secreview2500: 1, pqaddon750: 1
+      pqsnap149: 1, pqplan1500: 1, pqmonitor149: 1, secreview2500: 1, pqaddon750: 1,
+      readinesscheck249: 1, readinesstabletop1500: 1
     };
 
     function cleanId(s) {
@@ -139,6 +142,8 @@
       if (/\/go\/pq-monitor(\?|$)/.test(href)) return "pqmonitor149";
       if (/\/go\/security-review(\?|$)/.test(href)) return "secreview2500";
       if (/\/go\/pq-addon(\?|$)/.test(href)) return "pqaddon750";
+      if (/\/go\/readiness-check(\?|$)/.test(href)) return "readinesscheck249";
+      if (/\/go\/readiness-tabletop(\?|$)/.test(href)) return "readinesstabletop1500";
       return p || "unknown";
     }
 

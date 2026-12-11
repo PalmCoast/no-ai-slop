@@ -117,6 +117,8 @@ writeFileSync(
     ...AEO_PAGES.flatMap((page) => [`${page.path} ${page.path}/index.html 200!`, `${page.path}/ ${page.path}/index.html 200!`]),
     "/post-quantum /post-quantum/index.html 200!",
     "/post-quantum/ /post-quantum/index.html 200!",
+    "/readiness /readiness/index.html 200!",
+    "/readiness/ /readiness/index.html 200!",
     ...BUILD_FIRST_PAGES.flatMap((page) => [`${page.path} ${page.path}/index.html 200!`, `${page.path}/ ${page.path}/index.html 200!`]),
     "/disclosure /disclosure/index.html 200!",
     "/disclosure/ /disclosure/index.html 200!",

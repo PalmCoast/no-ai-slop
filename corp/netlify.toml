@@ -141,6 +141,18 @@
   force = true
 
 [[redirects]]
+  from = "/readiness"
+  to = "/readiness/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/readiness/"
+  to = "/readiness/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/disclosure"
   to = "/disclosure/index.html"
   status = 200
