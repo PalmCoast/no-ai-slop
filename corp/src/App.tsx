@@ -9,6 +9,7 @@ import Consult from "./pages/Consult";
 import Triage from "./pages/Triage";
 import SendYourBill from "./pages/SendYourBill";
 import PostQuantum from "./pages/PostQuantum";
+import Readiness from "./pages/Readiness";
 import Concierge from "./pages/Concierge";
 import VsHiring from "./pages/VsHiring";
 import Disclosure from "./pages/Disclosure";
@@ -36,6 +37,7 @@ export default function App() {
         <Route path="/triage" element={<Triage />} />
         <Route path="/consult/ai-consultant-cost" element={<Navigate to="/consult" replace />} />
         <Route path="/post-quantum" element={<PostQuantum />} />
+        <Route path="/readiness" element={<Readiness />} />
         <Route path="/concierge" element={<Concierge />} />
         <Route path="/concierge/vs-hiring" element={<VsHiring />} />
         {BUILD_FIRST_PAGES.map((page) => (
