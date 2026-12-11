@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { GO_LINKS, goTarget } from "../shared/go-links";
-import { RD_FAQS, RD_INCIDENTS, RD_TIERS } from "../shared/readiness";
+import { RD_FAQS, RD_FOR, RD_GET, RD_INCIDENTS, RD_LIMITS, RD_PROOF, RD_SCENARIOS, RD_TIERS } from "../shared/readiness";
 import { applyRouteHtml, jsonLdFor, PAGE_SEO, sitemapXml } from "../shared/seo";
 import { render } from "../src/entry-server";
 
@@ -115,6 +115,52 @@ describe("breach & outage readiness page", () => {
     expect(toml).toContain('from = "/readiness"');
     expect(toml).toContain('to = "/readiness/index.html"');
     expect(toml).toContain('from = "/readiness/"');
+  });
+  it("matches the Design layout: map hero, proof strip, featured middle tier, get/scenarios, who, limits, sticky bar", () => {
+    const pageText = html.replaceAll("&amp;", "&").replaceAll("<!-- -->", "").replaceAll("&#x27;", "'");
+    for (const marker of ["rdy-hero", "rdy-map", "rdy-strip", "rdy-tiers", "rdy-get", "rdy-scen", "rdy-steps", "rdy-for", "rdy-limits", "rdy-faq", "rdy-final", "rdy-sticky"]) {
+      expect(html).toContain(marker);
+    }
+    expect(html).toContain("Vendor-dependency map");
+    expect(html).toContain("Your vendor-dependency map: for each one, what breaks and the workaround.");
+    for (const fact of RD_PROOF) expect(pageText).toContain(fact);
+    expect(html).toContain('rdy-tier rdy-tier--featured" id="tier-card-1500"');
+    expect(html).toContain("Includes a live drill");
+    for (const item of RD_GET) {
+      expect(pageText).toContain(item.title);
+      expect(pageText).toContain(item.body);
+    }
+    for (const scenario of RD_SCENARIOS) expect(pageText).toContain(scenario);
+    expect(pageText).toContain("The five scenarios in the Tabletop Test");
+    for (const card of RD_FOR) {
+      expect(pageText).toContain(card.title);
+      expect(pageText).toContain(card.body);
+    }
+    for (const limit of RD_LIMITS) expect(pageText).toContain(limit);
+    expect(pageText).toContain("What this is, and what it is not.");
+    // Sticky mobile CTA: hidden until scrolled past the hero, carries the /go buy link.
+    expect(html).toContain('id="rdy-sticky"');
+    expect(html).toContain("/go/readiness-check?from=readiness-sticky");
+    expect(pageText).toContain("Readiness Check, $249");
+    expect(pageText).toContain("Written report in 48 hours");
+    expect(pageText).toContain(">Get it<");
+    // Design placeholder hrefs are replaced with the real /go and Calendly hrefs.
+    const src =
+      readFileSync(join(root, "shared/readiness.ts"), "utf8") + readFileSync(join(root, "src/pages/Readiness.tsx"), "utf8");
+    for (const text of [html, src]) {
+      expect(text).not.toContain("#tier-249");
+      expect(text).not.toContain("#tier-1500");
+      expect(text).not.toContain("#tier-3500");
+    }
+  });
+  it("scopes the solid-gold primary button to /readiness only", () => {
+    const css = readFileSync(join(root, "src/styles.css"), "utf8");
+    expect(css).toContain(".rdy-page .btn-primary { background: linear-gradient(180deg, var(--gold-bright), var(--gold))");
+    // The shared button is unchanged for every other page.
+    expect(css).toContain("background: linear-gradient(180deg, var(--gold-bright), var(--amber));");
+    const scoped = css.slice(css.indexOf("Breach & Outage Readiness page"));
+    expect(scoped).not.toContain("var(--amber)");
+    expect(scoped).not.toMatch(/240,\s*165/);
   });
   it("keeps forbidden words out of the page and source", () => {
     const src = readFileSync(join(root, "shared/readiness.ts"), "utf8") + readFileSync(join(root, "src/pages/Readiness.tsx"), "utf8");

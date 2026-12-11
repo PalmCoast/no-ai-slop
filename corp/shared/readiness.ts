@@ -170,8 +170,71 @@ export const RD_FAQS = [
   },
 ] as const;
 
+/** Proof strip under the hero (Design layout, Marketing facts). */
+export const RD_PROOF = [
+  "Passive external scan of your own domains",
+  "Written report in 48 hours",
+  "Guided drill, fix list and playbook",
+  "Active testing only after a signed scope",
+] as const;
+
+/** What-you-get deliverable cards (Design layout). */
+export const RD_GET = [
+  {
+    tag: "Readiness Check",
+    title: "A written report",
+    body: "Findings from the passive scan of your domains, delivered in 48 hours.",
+  },
+  {
+    tag: "Readiness Check",
+    title: "Your vendor-dependency map",
+    body: "Cloud, Microsoft 365 or Google, payroll, payments and POS, bank, password manager and key SaaS: what breaks and the workaround for each.",
+  },
+  {
+    tag: "Tabletop Test",
+    title: "A written fix list",
+    body: "What to change after the drill, written down.",
+  },
+  {
+    tag: "Tabletop Test",
+    title: "A one-page incident playbook",
+    body: "One page you can find fast when it counts.",
+  },
+];
+
+/** The five Tabletop scenarios, in the Tabletop Test copy order. */
+export const RD_SCENARIOS = [
+  "A Microsoft/AWS outage",
+  "Payroll down on payday",
+  "A payment processor down",
+  "A password manager breach",
+  "A ransomware hit",
+] as const;
+
+export const RD_FOR = [
+  {
+    title: "You run on cloud and SaaS",
+    body: "Microsoft 365 or Google, AWS or another cloud, and a few apps the team can't work without.",
+  },
+  {
+    title: "Money moves through a few vendors",
+    body: "Payroll, a payment processor or POS, and your bank. If one pauses, you want the workaround ready.",
+  },
+  {
+    title: "You want a plan on paper",
+    body: "A fix list and a one-page playbook, written before the stressful day, not during it.",
+  },
+];
+
+export const RD_LIMITS = [
+  "We scan only domains you own or are authorized to test, and the checkout asks you to confirm that for each one.",
+  "The Readiness Check is a passive external scan plus a vendor map from your intake form. It does not log in to anything.",
+  "The Authorized Test requires a signed scope of work and written authorization before any active testing.",
+  "This is a practical readiness review and a written plan. It isn't a certification, an audit or legal advice.",
+];
+
 export const RD_CLOSE_HEADLINE = "Put your plan on paper before you need it.";
 export const RD_CLOSE_BODY =
   "Start with the $249 Readiness Check, or book a free 30-minute call and we'll help you pick the right tier.";
 
-export const RD_PRERENDER_HTML = `<main id="route-readiness" class="section"><div class="container"><h1 class="display">${RD_H1}</h1><p class="lede">${RD_SUBHEAD}</p><p><a href="/go/readiness-check?from=readiness-prerender" data-product="readinesscheck249" data-utm-source="dir" data-utm-medium="page" data-utm-content="readiness-prerender-check">${RD_TIERS[0].cta}</a> · <a href="${RD_SCOPE_URL}" data-ph-cta="readiness-scope" data-ph-from="readiness-prerender">${RD_CALL_LABEL}</a></p><h2>Why this matters</h2><p>${RD_WHY_INTRO}</p><ul>${RD_INCIDENTS.map((i) => `<li>${i.date}: ${i.text} <a href="${i.url}">${i.source}</a></li>`).join("")}</ul><p>${RD_WHY_CLOSE}</p><h2>What the test covers</h2><ul>${RD_COVERS.map((c) => `<li><strong>${c.title}</strong> ${c.body}</li>`).join("")}</ul><h2>Three ways to test your plan</h2><ul>${RD_TIERS.map((t) => `<li><strong>${t.name}</strong>, ${t.price} (${t.priceNote}). ${t.blurb}${t.slug ? ` <a href="/go/${t.slug}?from=readiness-prerender" data-product="${t.product}" data-utm-source="dir" data-utm-medium="page" data-utm-content="readiness-prerender-${t.id}">${t.cta}</a>` : ` <a href="${RD_SCOPE_URL}" data-ph-cta="readiness-scope" data-ph-from="readiness-prerender">${t.cta}</a>`}</li>`).join("")}</ul><h2>How it works</h2><ol>${RD_STEPS.map((s, i) => `<li>${i + 1}. ${s.title}. ${s.body}</li>`).join("")}</ol><h2>FAQ</h2>${RD_FAQS.map((f) => `<p><strong>${f.q}</strong> ${f.a}</p>`).join("")}<h2>${RD_CLOSE_HEADLINE}</h2><p>${RD_CLOSE_BODY}</p><p>Questions? Call (320) 335-6186.</p></div></main>`;
+export const RD_PRERENDER_HTML = `<main id="route-readiness" class="section"><div class="container"><h1 class="display">${RD_H1}</h1><p class="lede">${RD_SUBHEAD}</p><p><a href="/go/readiness-check?from=readiness-prerender" data-product="readinesscheck249" data-utm-source="dir" data-utm-medium="page" data-utm-content="readiness-prerender-check">${RD_TIERS[0].cta}</a> · <a href="${RD_SCOPE_URL}" data-ph-cta="readiness-scope" data-ph-from="readiness-prerender">${RD_CALL_LABEL}</a></p><h2>Why this matters</h2><p>${RD_WHY_INTRO}</p><ul>${RD_INCIDENTS.map((i) => `<li>${i.date}: ${i.text} <a href="${i.url}">${i.source}</a></li>`).join("")}</ul><p>${RD_WHY_CLOSE}</p><ul>${RD_PROOF.map((p) => `<li>${p}</li>`).join("")}</ul><h2>Three ways to test your plan</h2><ul>${RD_TIERS.map((t) => `<li><strong>${t.name}</strong>, ${t.price} (${t.priceNote}). ${t.blurb}${t.slug ? ` <a href="/go/${t.slug}?from=readiness-prerender" data-product="${t.product}" data-utm-source="dir" data-utm-medium="page" data-utm-content="readiness-prerender-${t.id}">${t.cta}</a>` : ` <a href="${RD_SCOPE_URL}" data-ph-cta="readiness-scope" data-ph-from="readiness-prerender">${t.cta}</a>`}</li>`).join("")}</ul><h2>What the test covers</h2><ul>${RD_COVERS.map((c) => `<li>${c.title} ${c.body}</li>`).join("")}</ul><ul>${RD_GET.map((g) => `<li><strong>${g.title}</strong> ${g.body}</li>`).join("")}</ul><h3>The five scenarios in the Tabletop Test</h3><ol>${RD_SCENARIOS.map((s) => `<li>${s}</li>`).join("")}</ol><h2>How it works</h2><ol>${RD_STEPS.map((s, i) => `<li>${i + 1}. ${s.title}. ${s.body}</li>`).join("")}</ol><h2>Who it's for</h2><ul>${RD_FOR.map((f) => `<li><strong>${f.title}</strong> ${f.body}</li>`).join("")}</ul><h2>What this is, and what it is not</h2><ul>${RD_LIMITS.map((l) => `<li>${l}</li>`).join("")}</ul><h2>FAQ</h2>${RD_FAQS.map((f) => `<p><strong>${f.q}</strong> ${f.a}</p>`).join("")}<h2>${RD_CLOSE_HEADLINE}</h2><p>${RD_CLOSE_BODY}</p><p>Questions? Call (320) 335-6186.</p></div></main>`;
