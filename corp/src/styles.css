@@ -633,7 +633,9 @@ button, input, textarea { font: inherit; }
 .bill-intake .billform { max-width: none; }
 .cx-page :is(#bill, #bill-section, #mutual-nda, #redact) { scroll-margin-top: 85px; }
 @media (max-width: 760px) {
+  .bill-intake { padding-block: 2rem; }
   .bill-intake-grid { grid-template-columns: 1fr; }
+  .bill-intake .lede { font-size: 1rem; margin-bottom: .85rem; }
 }
 
 /* COPY.md sections (ladder, case study, AI bill page) 2026-11-27 */
