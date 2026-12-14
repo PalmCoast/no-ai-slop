@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Illustrative AI Spend &amp; Reliability Assessment | AgentHive Inc</title>
+  <style>
+    body { font: 1rem/1.6 system-ui, sans-serif; color: #24211d; background: #fffaf0; margin: 0; }
+    main { max-width: 46rem; margin: auto; padding: 2rem 1rem 3rem; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); margin-block: .6rem; }
+    h2 { margin-top: 2rem; }
+    .label { font-weight: 700; border-left: .25rem solid #946119; padding-left: .75rem; }
+    dt { font-weight: 700; margin-top: .6rem; }
+    dd { margin-left: 0; }
+    th, td { padding: .5rem; border: 1px solid #a68e69; text-align: left; vertical-align: top; }
+    table { border-collapse: collapse; width: 100%; }
+    caption { font-weight: 700; padding-block: .5rem; text-align: left; }
+    thead { background: #f2e7d3; }
+    @media print { body, thead { background: white; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>AgentHive Inc · Sample deliverable</p>
+      <h1>AI Spend &amp; Reliability Assessment</h1>
+      <p class="label">Illustrative sample. All data is synthetic. This is not a client result or a forecast for your account.</p>
+    </header>
+
+    <h2>Decision summary</h2>
+    <p>
+      Test a smaller model for routine support-ticket summaries and cap repeated calls.
+      Keep the original route for sensitive, ambiguous, or escalated tickets. Request approval
+      for a limited production rollout only after the staging checks pass.
+    </p>
+
+    <h2>Scope and data</h2>
+    <dl>
+      <dt>In scope</dt>
+      <dd>One ticket-summary workflow. Read-only cost export and aggregate run counts; synthetic tickets for the replay.</dd>
+      <dt>Out of scope</dt>
+      <dd>Seat licensing, unrelated queues, raw customer messages, and production write access during assessment.</dd>
+      <dt>Owners</dt>
+      <dd>Support Platform owns the workflow; Finance validates cost; the change owner controls release and rollback.</dd>
+    </dl>
+
+    <h2>Baseline and modeled impact</h2>
+    <table>
+      <caption>Example cost comparison for eligible tickets only</caption>
+      <thead>
+        <tr><th scope="col">Scenario</th><th scope="col">Completed tickets</th><th scope="col">Model cost</th><th scope="col">Cost per ticket</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">30-day baseline</th><td>12,000</td><td>$1,200</td><td>$0.10</td></tr>
+        <tr><th scope="row">7-day replay sample</th><td>1,200</td><td>$84</td><td>$0.07</td></tr>
+        <tr><th scope="row">Modeled month at baseline volume</th><td>12,000</td><td>$840</td><td>$0.07</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Model cost includes calls and retries within the workflow, divided by completed tickets.
+      At the same volume and ticket mix, 12,000 × $0.07 = $840, or $360 less than the baseline.
+      This is a modeled difference, not a measured reduction in a monthly bill. It excludes seats,
+      credits, taxes, and engineering time. Volume, traffic mix, or provider rates may change.
+    </p>
+
+    <h2>Findings and recommended changes</h2>
+    <ol>
+      <li><strong>Repeated calls:</strong> Cap retries at two after the initial call and send exhausted runs to the existing manual queue. Verify that failure alerts go to the workflow owner.</li>
+      <li><strong>Model choice:</strong> Use the smaller model only for the eligible routine queue. Keep the existing route for anything outside that queue. Evaluate the combined change without adding separate savings estimates that can overlap.</li>
+    </ol>
+
+    <h2>Validation and approval</h2>
+    <p>
+      Score both routes against the same 100 synthetic tickets using the same factual accuracy,
+      completeness, and escalation rubric. In this example, both routes pass 96 of 100 tickets with
+      no missed critical escalation. This small, synthetic sample cannot establish quality on live traffic.
+    </p>
+    <p>
+      <strong>Production status: not approved in this example.</strong> The workflow owner would sign the
+      change record, choose the rollout window and eligible traffic share, and agree to the stop conditions.
+      Check cost per completed ticket, failed completions, latency, and escalation quality before expanding.
+    </p>
+
+    <h2>Rollback and handoff</h2>
+    <p>
+      For this example, stop the pilot after any missed critical escalation, or if failed completions
+      rise by more than one percentage point above baseline after at least 200 tickets.
+      The release owner disables the pilot flag to restore the previous route, confirms the old route
+      is receiving new tickets and the manual queue is still covered, and records the reason for rollback.
+    </p>
+    <ul>
+      <li><strong>Support Platform:</strong> owns the route flag, rollback instructions, and alert destination.</li>
+      <li><strong>Finance:</strong> compares the next full bill with the baseline and reports volume-adjusted cost separately from actual billed cost.</li>
+      <li><strong>Engagement owner:</strong> hands over the change record and report, reviews temporary access, and confirms the agreed disposition of review materials.</li>
+    </ul>
+  </main>
+</body>
+</html>

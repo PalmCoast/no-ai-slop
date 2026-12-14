@@ -298,8 +298,14 @@
   gap: 0.75rem;
   margin-top: 1.75rem;
 }
-.ah-menu-foot .ah-cta,
-.ah-menu-foot .ah-call { width: 100%; justify-content: center; }
+.ah-menu-foot .ah-cta {
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  padding-block: 0.6rem;
+}
+.ah-menu-foot .ah-cta svg { flex: none; }
 .ah-call--lg { min-height: 52px; }
 html.ah-lock,
 html.ah-lock body { overflow: hidden; }
@@ -312,13 +318,14 @@ html.ah-lock body { overflow: hidden; }
   .ah-call--bar { display: none; }
 }
 @media (max-width: 480px) {
-  .ah-bar { gap: 0.5rem; }
+  .ah-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
   .ah-word { font-size: 1.05rem; }
   .ah-brand { min-width: 0; gap: 0.5rem; }
   .ah-brand img { width: 30px; height: 30px; }
   .ah-place { font-size: 0.6rem; }
+  .ah-place span:first-child { display: none; }
   .ah-cta { padding: 0 1rem; font-size: 0.85rem; }
-  .ah-menu-foot .ah-cta { font-size: 1rem; }
+  .ah-menu-foot .ah-cta { font-size: 1rem; padding-inline: 0.75rem; }
   .ah-burger { padding: 0 0.75rem; }
   .ah-burger-l {
     position: absolute;
@@ -329,7 +336,7 @@ html.ah-lock body { overflow: hidden; }
     white-space: nowrap;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 410px) {
   .ah-actions > .ah-cta { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

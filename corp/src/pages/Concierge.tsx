@@ -2,8 +2,9 @@ import { Link } from "react-router-dom";
 import AuthorCard from "../components/AuthorCard";
 import FaqList from "../components/FaqList";
 import { CONCIERGE_FAQS } from "../../shared/faqs";
-import { triageLinkProps, triageDirectLinkProps, TRIAGE_CTA_LABEL, INVOICE_LINE, CONSULT_TEL, PHONE_DISPLAY, FD_NAME, FD_URL, HIVE_CONSULT_PATH } from "../../shared/brand";
-import { CONCIERGE_BOOK_LABEL, CONCIERGE_NAME, CONCIERGE_PRICE } from "../../shared/concierge";
+import { HIVE_CONSULT_PATH, TRIAGE_SCHEDULE_URL } from "../../shared/brand";
+import { CONCIERGE_NAME, CONCIERGE_PRICE } from "../../shared/concierge";
+import { RETAINER_TERMS } from "../../shared/commercial";
 
 const STEPS = [
   { title: "Free triage", body: "30 minutes. We look at your bill and your stack and tell you whether to start with the sprint or go straight to the retainer." },
@@ -33,10 +34,10 @@ const NOT_A_FIT = [
   "You only want a one-time clean-up. The $2,500 sprint is the right buy.",
 ];
 
-function StartButton({ from }: { from: string; label?: string }) {
+function StartButton({ from }: { from: string }) {
   return (
-    <a className="btn btn-primary" {...triageDirectLinkProps(from)}>
-      {TRIAGE_CTA_LABEL}
+    <a className="btn btn-primary" href={`/assessment?from=${encodeURIComponent(from)}`} data-ph-cta="retainer-inquiry" data-ph-from={from}>
+      Discuss the retainer
     </a>
   );
 }
@@ -55,17 +56,15 @@ export default function Concierge() {
           <h1 className="display" style={{ fontSize: "clamp(1.85rem, 4.2vw, 3.1rem)", lineHeight: 1.12 }}>Someone watching your AI spend and failures, every business day.</h1>
           <p className="lede">
             For CTOs and COOs at funded teams of 30 to 200. Daniel Graham monitors your agents, routines and keys, answers
-            within 1 business day, and sends a monthly report. Fractional AI ops for less than a part-time hire.
+            within 1 business day, and sends a monthly report.
           </p>
           <div className="hero-actions">
-            <StartButton from="ah-retainer-hero" label={`Start the retainer, ${CONCIERGE_PRICE}`} />
-            <a className="btn btn-outline" {...triageLinkProps("concierge-hero")}>
-              {CONCIERGE_BOOK_LABEL}
+            <StartButton from="ah-retainer-hero" />
+            <a className="btn btn-outline" href={TRIAGE_SCHEDULE_URL} data-ph-cta="triage" data-ph-from="concierge-hero">
+              Book a consultation
             </a>
           </div>
-          <p className="fine">
-            70+ live AI apps in production. Month to month. Demo line <a href={`tel:${CONSULT_TEL}`}>{PHONE_DISPLAY}</a>.
-          </p>
+          <p className="fine">{RETAINER_TERMS}</p>
         </div>
       </section>
 
@@ -112,19 +111,19 @@ export default function Concierge() {
             <h2 className="display" style={{ fontSize: "clamp(2.2rem, 5vw, 3.6rem)" }}>
               {CONCIERGE_PRICE}.
               <br />
-              <em>Month to month.</em>
+              <em>Ongoing AI operations.</em>
             </h2>
             <p className="lede">
               You’re not buying hours. You’re buying an operator who owns the bill and the failures, with a response time in
               writing.
             </p>
             <div className="hero-actions">
-              <StartButton from="ah-retainer-price" label={`Start the retainer, ${CONCIERGE_PRICE}`} />
+              <StartButton from="ah-retainer-price" />
               <Link className="btn btn-outline" to={HIVE_CONSULT_PATH}>
                 Start with the $2,500 sprint
               </Link>
             </div>
-            <p className="fine">{INVOICE_LINE} Cancel any month.</p>
+            <p className="fine">{RETAINER_TERMS}</p>
           </div>
           <article className="rate-card">
             <p className="eyebrow">Who it’s for</p>
@@ -159,8 +158,7 @@ export default function Concierge() {
             </article>
           </div>
           <p className="fine" style={{ marginTop: 18 }}>
-            Weighing it against a full-time hire? See <Link to="/concierge/vs-hiring">the retainer vs hiring</Link>. The same
-            ladder runs on <a href={FD_URL}>{FD_NAME}</a>.
+            Weighing it against a full-time hire? See <Link to="/concierge/vs-hiring">the retainer vs hiring</Link>.
           </p>
         </div>
       </section>

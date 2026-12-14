@@ -1,0 +1,101 @@
+.review-page .section {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.review-page .section[id],
+.review-page h2[id] {
+  scroll-margin-top: 6rem;
+}
+
+.review-page .review-hero .display {
+  max-width: 22ch;
+  margin-block: 0.6rem 1rem;
+  font-size: clamp(2.3rem, 6vw, 4.4rem);
+}
+
+.review-page .hero-actions {
+  margin-block: 1.5rem 0;
+}
+
+.review-page h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+}
+
+.review-page .review-intro {
+  max-width: 70ch;
+  margin-bottom: 1rem;
+}
+
+.review-page .review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+
+.review-page .review-card {
+  max-width: 50rem;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--card);
+  overflow-wrap: anywhere;
+}
+
+.review-page .review-card > * + * {
+  margin-top: 0.65rem;
+}
+
+.review-page .review-label {
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.review-page .review-note {
+  color: var(--muted);
+}
+
+.review-page a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.review-page a:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+.review-page .review-links {
+  list-style: none;
+}
+
+.review-page .review-links a {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
+.review-page dl {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: 0.65rem 1rem;
+}
+
+.review-page dt {
+  font-weight: 700;
+}
+
+.review-page .review-providers {
+  max-width: 46rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 480px) {
+  .review-page dl {
+    display: block;
+  }
+
+  .review-page dd + dt {
+    margin-top: 0.65rem;
+  }
+}

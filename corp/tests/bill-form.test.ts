@@ -22,11 +22,11 @@ describe("AI-bill form (B2B invoice swap 2026-11-27)", () => {
     expect(src).toContain('data.set("form-name", "ai-bill-test")');
     expect(src).toContain('"bill_form_submit"');
   });
-  it("keeps the visible form on /consult and /send-your-bill, and the home hero points at the bill page", () => {
+  it("keeps the bill form on its dedicated route, separate from the assessment", () => {
     expect(read("src/pages/Home.tsx")).not.toContain("<BillForm");
-    expect(read("src/pages/Home.tsx")).toContain('href="/send-your-bill/?from=home-hero"');
-    expect(read("src/pages/Home.tsx")).toContain("Get a free bill review");
-    expect(read("src/pages/Consult.tsx")).toContain('<BillForm from="consult-hero" />');
+    expect(read("src/pages/Home.tsx")).toContain('href="/send-your-bill/?from=home-close"');
+    expect(read("src/pages/Home.tsx")).toContain('assessmentLinkProps("home-hero")');
+    expect(read("src/pages/Consult.tsx")).not.toContain("<BillForm");
     const billPage = read("src/pages/SendYourBill.tsx");
     expect(billPage).toContain('<BillForm from="bill-page" />');
     expect(billPage).toMatch(/className="container bill-intake-grid"[\s\S]+?<BillForm from="bill-page" \/>[\s\S]+?BILL_TOP_HTML\.map/);

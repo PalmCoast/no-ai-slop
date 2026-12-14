@@ -485,6 +485,7 @@ button, input, textarea { font: inherit; }
   gap: 1rem 1.5rem;
 }
 .continuity-bridge p { color: var(--muted); max-width: 42rem; }
+.continuity-bridge p a { text-decoration: underline; text-underline-offset: 0.18em; }
 .bridge-grid { grid-template-columns: repeat(2, 1fr); }
 .rate-amt {
   font-family: Cinzel, "Times New Roman", serif;

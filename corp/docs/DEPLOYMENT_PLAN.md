@@ -1,0 +1,12 @@
+# Deployment plan
+
+Status: review branches only. Production requires explicit owner approval; merging to configured production branches can deploy immediately.
+
+1. Review the corporate diff and First Deploy upstream diff independently. Confirm the production branch and last good deploy in each Netlify dashboard: corporate `dashing-cascaron-ddd950`, First Deploy `first-deploy-ai`. Record the current deploy IDs before any promotion. Do not rely on the local monorepo's `firstdeploy/` indexing stub.
+2. Verify a nonproduction corporate build: `cd corp && npm ci && npm test && npm run build`. Netlify publishes `corp/dist` with the checked-in config. Confirm canonical HTTP 200 on the corporate routes and static files, a real 404 for nonexistent pages, and correct redirects for `/triage`, `/go/triage`, and `/go/sprint`. Do not follow a live payment through purchase.
+3. Use a scoped preview/test context to check `ai-spend-assessment` form detection, success page, owner receipt and access permissions with synthetic data. Confirm retention, deletion and notification settings before adding the CTA to production. Verify existing `ai-bill` and `ai-bill-test` registrations without injecting sensitive files.
+4. Verify the $2,500 one-time checkout and signed paid webhook in Stripe sandbox only, with distinct credentials and telemetry. Keep the existing live Payment Link and webhook configuration. Reconcile one sandbox checkout with one `paid` event. If sandbox is unavailable, record that limitation and obtain an explicit release decision.
+5. After approval, release corporate first, then First Deploy upstream (checkout config builds and publishes `site/`; `npm test` and `node scripts/check-deploy-jsonld.mjs`). First Deploy uses existing calendar booking and does not rely on the new assessment route. Only switch a cross-domain link to the assessment after corporate verification.
+6. Smoke-test public navigation, native form presentation, read-only checkout redirect/price, sample downloads, portfolio and legacy conversion links. Inspect production function errors and approved operational telemetry. Do not create real test leads or purchases. Check the [rollback plan](ROLLBACK_PLAN.md) if a primary path regresses.
+
+Before any contractual copy goes live, resolve the [owner decisions](OWNER_REVIEW.md). Do not publish either disputed retainer term until the authoritative agreement is confirmed. Confirm that assessment and legacy bill privacy language match actual handling.

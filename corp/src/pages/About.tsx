@@ -1,12 +1,10 @@
-import AskAiBar from "../components/AskAiBar";
 import AuthorCard from "../components/AuthorCard";
 import { DANIEL_BIO } from "../../shared/author";
+import { ASSESSMENT_LABEL, POSITIONING, assessmentLinkProps } from "../../shared/commercial";
 import {
   BRAND_NAME,
   BRAND_PLACE,
   BRAND_URL,
-  BOOK_CTA_LABEL,
-  triageLinkProps,
   CONSULT_DISPLAY,
   CONSULT_TEL,
   FD_NAME,
@@ -37,8 +35,8 @@ export default function About() {
             </h1>
             <p className="lede">{DANIEL_BIO}</p>
             <p className="muted">
-              {BRAND_NAME} is a done-for-you AI operator based in Palm Coast. {FD_NAME} is the product. Consulting is how you buy time
-              in the room. The portrait is a brand illustration, not a photograph of Daniel Graham.
+              {BRAND_NAME} provides {POSITIONING}. Daniel leads the work from reviewing spend and run logs to implementing
+              approved changes and handing back a runbook your team can use.
             </p>
             <p className="muted">
               Public brand {BRAND_NAME}. Legal name {LEGAL_NAME}. Site{" "}
@@ -48,19 +46,17 @@ export default function About() {
         </div>
       </section>
 
-      <AskAiBar />
-
       <section className="section section-alt" id="contact">
         <div className="container">
           <div className="section-head">
             <h2>Contact</h2>
-            <p>Call the shop line. The number is on this page.</p>
+            <p>Talk to us about a production workload, a stabilization sprint, or ongoing operational support.</p>
           </div>
           <div className="trust-grid">
             <article className="trust">
-              <h3>Book the free 30-minute Architecture & Spend Triage</h3>
+              <h3>Free AI Spend Assessment</h3>
               <p className="muted">
-                <a {...triageLinkProps("about-body")}>{BOOK_CTA_LABEL}</a>
+                <a {...assessmentLinkProps("about-body")}>{ASSESSMENT_LABEL}</a>
               </p>
             </article>
             <article className="trust">
@@ -79,8 +75,8 @@ export default function About() {
             </article>
           </div>
           <div className="hero-actions" style={{ marginTop: 22 }}>
-            <a className="btn btn-primary" {...triageLinkProps("about-hero")}>
-              {BOOK_CTA_LABEL}
+            <a className="btn btn-primary" {...assessmentLinkProps("about-hero")}>
+              {ASSESSMENT_LABEL}
             </a>
             <a className="btn btn-outline" href={`tel:${CONSULT_TEL}`}>
               {CONSULT_DISPLAY}
@@ -89,45 +85,20 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="trust-grid">
-            {[
-              ["Live", "Shipped to production"],
-              ["2025", "Founded"],
-              ["FL", BRAND_PLACE],
-              ["25yr", "Enterprise IT behind it"],
-            ].map(([k, v]) => (
-              <article key={k} className="trust">
-                <h2 style={{ color: "var(--gold)" }}>{k}</h2>
-                <p className="muted">{v}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="section section-alt">
         <div className="container cta-split">
           <AuthorCard />
           <article className="panel">
-            <h2>The desk</h2>
+            <h2>How Daniel works with your team</h2>
             <p className="muted" style={{ margin: "0.6rem 0 1rem" }}>
-              Daniel signs every contract. Named inboxes stay on {BRAND_URL.replace("https://", "")}. AgentHive voice is
-              the shop line, not the {FD_NAME} consult line.
+              You work directly with the person who reviews your infrastructure, proposes changes, and writes the handoff.
             </p>
             <ul className="takeaways">
               <li>
                 Call — <a href={`tel:${CONSULT_TEL}`}>{CONSULT_DISPLAY}</a>
               </li>
-              <li>
-                Daniel Graham
-              </li>
-              <li>
-                Consult — {FD_NAME} <a href={`tel:${CONSULT_TEL}`}>{CONSULT_DISPLAY}</a>
-              </li>
-              <li>Alder, CEO</li>
-              <li>Sol, CPO/CTO</li>
+              <li><a href="/trust">Review access and approval practices</a></li>
+              <li><a href="/evidence">Inspect sample deliverables</a></li>
             </ul>
           </article>
         </div>
@@ -136,17 +107,17 @@ export default function About() {
       <section className="section">
         <div className="container cta-split">
           <div>
-            <h2>The hive, off the money page</h2>
+            <h2>First Deploy AI and the application portfolio</h2>
             <p className="muted" style={{ margin: "0.8rem 0 1rem" }}>
-              The Buzz and the live-app board stay here, off the homepage a buyer uses to decide. {FD_NAME} is
-              the cash product. HiveBriefcase and Bot Lock are infra, listed on Rankings.
+              {FD_NAME} is our implementation service brand. The application portfolio catalogs separately maintained products
+              and experiments.
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary" href={FD_URL}>
                 {FD_NAME}
               </a>
-              <a className="btn btn-outline" href="/rankings">
-                Open Rankings
+              <a className="btn btn-outline" href="/labs">
+                Explore the portfolio
               </a>
             </div>
           </div>

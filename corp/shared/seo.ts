@@ -5,14 +5,10 @@ import {
   ADDRESS_REGION,
   BRAND_NAME,
   BRAND_URL,
-  BOOK_CTA_LABEL,
-  BOOK_HREF,
-  triageDirectHref,
   TRIAGE_URL,
   FD_PRICE_LINE_HTML,
   CONSULT_DISPLAY,
   CONSULT_TEL,
-  PHONE_DISPLAY,
   FD_NAME,
   FD_PRICE,
   FD_PROMISE,
@@ -26,31 +22,28 @@ import {
   ORG_SAME_AS,
   CONSULT_DISPLAY_SEO,
   CONTENT_LASTMOD,
-  PRODUCT_FOOTER_LINKS,
   PICKS_URL,
-  TRIAGE_CTA_LABEL,
   HIVE_CONSULT_PATH,
-  INVOICE_LINE,
   SPRINT_BUY_LABEL,
   SPRINT_GO_HREF,
   SPRINT_NAME,
   SPRINT_NEXT_STEP,
   SPRINT_PRICE_AMOUNT,
-  TRIAGE_SCHEDULE_URL,
   sprintCheckoutProps,
 } from "./brand.ts";
-import { DANIEL_BIO, DANIEL_ID, DANIEL_JOB_TITLE, DANIEL_NAME, DANIEL_SAME_AS, DANIEL_URL } from "./author.ts";
+import { DANIEL_BIO, DANIEL_ID, DANIEL_JOB_TITLE, DANIEL_NAME, DANIEL_SAME_AS, DANIEL_URL, DANIEL_VERIFIED_TRAINING } from "./author.ts";
 import { PQ_BUNDLES, PQ_DESCRIPTION, PQ_FAQS, PQ_H1, PQ_LASTMOD, PQ_NAME, PQ_OG_ALT, PQ_OG_IMAGE, PQ_PATH, PQ_PRERENDER_HTML, PQ_TIERS, PQ_TITLE, PQ_URL } from "./postQuantum.ts";
 import { RD_DESCRIPTION, RD_FAQS, RD_H1, RD_LASTMOD, RD_NAME, RD_OG_ALT, RD_OG_IMAGE, RD_PATH, RD_PRERENDER_HTML, RD_TIERS, RD_TITLE, RD_URL } from "./readiness.ts";
 import { CONCIERGE_NAME, CONCIERGE_PRICE, CONCIERGE_PRICE_AMOUNT, CONCIERGE_URL } from "./concierge.ts";
 import { CONCIERGE_FAQS, CONSULT_COST_FAQS, CONSULT_FAQS, HIRING_FAQS, HOME_FAQS } from "./faqs.ts";
-import { ORG_CREDENTIALS, PERSON_CREDENTIALS } from "./credentials.ts";
 import { CONSULT_COST_CHECKED_ISO, CONSULT_COST_URL } from "./consult.ts";
 import { BILL_CLOSE_BODY, BILL_CLOSE_H, BILL_FAQ, BILL_FAQ_HTML, BILL_FORM_TITLE, BILL_H1, BILL_NDA_CLAUSE, BILL_NDA_LABEL, BILL_REDACT_HTML, BILL_RETENTION_HTML, BILL_SMALL, BILL_SUB, BILL_TOP_HTML } from "./b2bCopy.ts";
 import { CONSULT_COMPARE_CHECKED_ISO, consultComparePageFor } from "./consultCompare.ts";
 import { AFFILIATE_TOOLS, DISCLOSURE_LINE, DISCLOSURE_UPDATED } from "./disclosure.ts";
 import { AEO_LASTMOD, AEO_PAGES, aeoBodyHtml, aeoPageFor } from "./aeo.ts";
 import { BUILD_FIRST_LASTMOD, BUILD_FIRST_PAGES, buildFirstBodyHtml, buildFirstPageFor } from "./buildFirst.ts";
+import { ASSESSMENT_PATH, POSITIONING, RETAINER_TERMS, SERVICES } from "./commercial.ts";
+import { ENTERPRISE_TOPICS } from "./enterpriseTopics.ts";
 import {
   ADS_DESCRIPTION,
   ADS_FAQS,
@@ -79,15 +72,32 @@ export type SeoPage = {
   lastmod?: string;
 };
 
+const ENTERPRISE_ROUTE_DETAILS = [
+  { path: ASSESSMENT_PATH, h1: "Free AI Spend Assessment", title: "Free AI Spend Assessment", description: SERVICES.assessment.summary },
+  { path: `${ASSESSMENT_PATH}/thanks`, h1: "Thanks for requesting an assessment", title: "Assessment request received", description: "We received your AI Spend Assessment request.", noindex: true },
+  { path: "/trust", h1: "You decide what we can access", title: "Trust & Security", description: "How AgentHive handles assessment data, scoped access, production approvals, rollback, and responsible disclosure." },
+  { path: "/evidence", h1: "Work you can inspect", title: "Evidence & Sample Deliverables", description: "Download illustrative AI expenditure assessment and stabilization reports and see how AgentHive verifies results." },
+  { path: "/labs", h1: "Labs and products", title: "Application Portfolio", description: "Explore AgentHive’s separately maintained developer tools, automation, productivity, and experimental applications." },
+] as const;
+
+export const ENTERPRISE_PAGE_SEO: SeoPage[] = [
+  ...ENTERPRISE_ROUTE_DETAILS.map((page) => ({ ...page, title: `${page.title} | AgentHive Inc` })),
+  ...ENTERPRISE_TOPICS.map(({ path, title, description, h1 }) => ({ path, title, description, h1 })),
+].map((page) => ({
+  ...page,
+  bodyHtml: `<main id="route-${page.path.slice(1).replaceAll("/", "-")}" class="section"><div class="container"><h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.description)}</p></div></main>`,
+}));
+
 export const PAGE_SEO: SeoPage[] = [
   {
     path: "/",
     lastmod: "2026-12-14",
-    title: "AI Agent Audit & Stabilization Sprint — $2,500 | AgentHive Inc",
+    title: `${POSITIONING} | AgentHive Inc`,
     description: HOME_DESCRIPTION,
     h1: HOME_H1,
-    bodyHtml: `<main id="route-home" class="section"><div class="container"><p>AI operations for funded teams of 30–200</p><h1 class="display">${HOME_H1}</h1><p class="lede">${HOME_LEDE}</p><p>${HOME_DESCRIPTION}</p><p><a href="${sprintCheckoutProps("home-prerender").href}">${SPRINT_BUY_LABEL}</a> · <a href="/send-your-bill/?from=home-prerender">Get a free bill review</a></p><p>${SPRINT_NEXT_STEP}</p><p>70+ live AI apps in production. <a href="/consult">Read the full sprint scope</a>.</p></div></main>`,
+    bodyHtml: `<main id="route-home" class="section"><div class="container"><p>${POSITIONING}</p><h1 class="display">${HOME_H1}</h1><p class="lede">${HOME_LEDE}</p><p><a href="${ASSESSMENT_PATH}">Get your free AI spend assessment</a> · <a href="${sprintCheckoutProps("home-prerender").href}">${SPRINT_BUY_LABEL}</a></p><p><a href="/consult">Read the full sprint scope</a>.</p></div></main>`,
   },
+  ...ENTERPRISE_PAGE_SEO,
   {
     path: "/about",
     title: "About AgentHive Inc — AGENTHIVEINCCOM LLC, Palm Coast",
@@ -123,9 +133,9 @@ export const PAGE_SEO: SeoPage[] = [
     lastmod: "2026-12-14",
     title: "Agent Audit & Stabilization Sprint: $2,500, 5 business days | AgentHive Inc",
     description:
-      "A $2,500 fixed-price sprint: we cut AI agent spend and stop loops, drift and redundant runs in 5 business days from kickoff. Buy online or book a free triage.",
+      "A $2,500 fixed-price sprint for AI agent spend, retries and redundant runs. Five business days from kickoff. Buy online or start with a free assessment.",
     h1: "Cut agent spend and stop the loops. $2,500, 5 business days.",
-    bodyHtml: `<main id="route-consult" class="section"><div class="container"><h1 class="display">Cut agent spend and stop the loops. $2,500, 5 business days.</h1><p class="lede">A fixed-price sprint for CTOs and COOs whose AI bill keeps climbing. Daniel Graham audits your agents, routines and seats, fixes what is burning money in your accounts, and hands back a before-and-after report.</p><p>Day 1: access and inventory. Days 2 to 4: fixes, caps and alerts, with your approval on production changes. Day 5: the written report.</p><p><a href="${sprintCheckoutProps("consult-prerender").href}">${SPRINT_BUY_LABEL}</a> · <a href="${TRIAGE_SCHEDULE_URL}" data-ph-cta="triage" data-ph-from="consult-prerender">${BOOK_CTA_LABEL}</a> · <a href="${CONCIERGE_URL}">${CONCIERGE_NAME}</a>, ${CONCIERGE_PRICE}</p><p>${SPRINT_NEXT_STEP}</p></div></main>`,
+    bodyHtml: `<main id="route-consult" class="section"><div class="container"><h1 class="display">Cut agent spend and stop the loops. $2,500, 5 business days.</h1><p class="lede">${SERVICES.sprint.summary}</p><p><a href="${sprintCheckoutProps("consult-prerender").href}">${SPRINT_BUY_LABEL}</a> · <a href="${ASSESSMENT_PATH}">Get your free assessment</a> · <a href="${CONCIERGE_URL}">${CONCIERGE_NAME}</a>, ${CONCIERGE_PRICE}</p><p>${SPRINT_NEXT_STEP}</p></div></main>`,
   },
   {
     path: "/triage",
@@ -146,11 +156,11 @@ export const PAGE_SEO: SeoPage[] = [
   },
   {
     path: "/concierge",
-    title: `Fractional AI Ops Retainer, ${CONCIERGE_PRICE} | AgentHive Inc`,
+    title: `${CONCIERGE_NAME}, ${CONCIERGE_PRICE} | AgentHive Inc`,
     description:
       "Fractional AI ops, $3,500/mo: monitoring of agent spend and failures, a 1-business-day response time, a monthly report and async help. Teams of 30 to 200.",
     h1: "Someone watching your AI spend and failures, every business day.",
-    bodyHtml: `<main id="route-concierge" class="section"><div class="container"><h1 class="display">Someone watching your AI spend and failures, every business day.</h1><p class="lede">For CTOs and COOs at funded teams of 30 to 200. Daniel Graham monitors your agents, routines and keys, answers within 1 business day, and sends a monthly report.</p><p>Included: active monitoring of agent spend and failures, a 1-business-day response time, a monthly spend and reliability report, and async help. ${CONCIERGE_NAME} is ${CONCIERGE_PRICE}, month to month after the first 3 months.</p><p>${FD_PRICE_LINE_HTML}</p><p><a href="${triageDirectHref("concierge-prerender-retainer")}" data-ph-cta="triage" data-ph-from="concierge-prerender-retainer">${TRIAGE_CTA_LABEL}</a> · ${INVOICE_LINE} · <a href="${BOOK_HREF}" data-ph-cta="triage" data-ph-from="concierge-prerender">${BOOK_CTA_LABEL}</a> · <a href="tel:${CONSULT_TEL}">${PHONE_DISPLAY}</a></p></div></main>`,
+    bodyHtml: `<main id="route-concierge" class="section"><div class="container"><h1 class="display">Someone watching your AI spend and failures, every business day.</h1><p class="lede">${SERVICES.retainer.summary}</p><p>${CONCIERGE_NAME} is ${CONCIERGE_PRICE}. ${RETAINER_TERMS}</p><p><a href="${ASSESSMENT_PATH}">Discuss the retainer</a></p></div></main>`,
   },
   {
     path: PQ_PATH,
@@ -405,7 +415,7 @@ function danielPerson() {
     },
     sameAs: [...DANIEL_SAME_AS],
     worksFor: { "@id": `${BRAND_URL}/#organization` },
-    hasCredential: PERSON_CREDENTIALS,
+    hasCredential: { "@type": "EducationalOccupationalCredential", ...DANIEL_VERIFIED_TRAINING },
   };
 }
 
@@ -531,10 +541,9 @@ export function jsonLdFor(page: SeoPage): object | null {
         {
           ...org,
           alternateName: ["AgentHive", "agenthiveinc.com"],
-          description: `${BRAND_NAME} (agenthiveinc.com, Palm Coast, Florida) is AI ops for funded teams of 30 to 200. ${FD_NAME} (firstdeploy.ai) is its offer site.`,
+          description: `${BRAND_NAME} provides ${POSITIONING}. ${FD_NAME} is its implementation service brand.`,
           founder: { "@id": DANIEL_ID },
           brand: { "@type": "Brand", name: FD_NAME, url: FD_URL },
-          hasCredential: ORG_CREDENTIALS,
         },
         local,
         danielPerson(),
@@ -605,7 +614,7 @@ export function jsonLdFor(page: SeoPage): object | null {
     };
   }
   if (page.path === "/about") {
-    return { "@context": "https://schema.org", "@graph": [{ ...organizationNode(), hasCredential: ORG_CREDENTIALS }, danielPerson()] };
+    return { "@context": "https://schema.org", "@graph": [organizationNode(), danielPerson()] };
   }
   if (page.path === "/send-your-bill") {
     return {
@@ -722,7 +731,7 @@ export function jsonLdFor(page: SeoPage): object | null {
           provider: { "@id": `${BRAND_URL}/#organization` },
           areaServed: { "@type": "Country", name: "United States" },
           description:
-            "Fractional AI ops for funded teams of 30 to 200: active monitoring of agent spend and failures, a 1-business-day response time, a monthly report and async help. Month to month.",
+            SERVICES.retainer.summary,
           offers: {
             ...monthlyOffer(CONCIERGE_NAME, CONCIERGE_PRICE_AMOUNT, CONCIERGE_URL),
             seller: { "@type": "Organization", name: BRAND_NAME, "@id": `${BRAND_URL}/#organization` },
@@ -826,17 +835,12 @@ export function applyRouteHtml(html: string, page: SeoPage, renderedBody?: strin
   } else if (existing.test(next)) {
     next = next.replace(existing, "");
   }
-  const body = renderedBody ?? `${page.bodyHtml}${productFooterHtml()}`;
+  const body = renderedBody ?? page.bodyHtml;
   if (!/<div id="root">\s*<\/div>/.test(next)) {
     throw new Error("SEO apply failed: missing empty #root");
   }
   next = next.replace(/<div id="root">\s*<\/div>/, `<div id="root">${body}</div>`);
   return next;
-}
-
-function productFooterHtml(): string {
-  const links = PRODUCT_FOOTER_LINKS.map((link) => `<a href="${link.href}">${escapeHtml(link.label)}</a>`).join(" · ");
-  return `<p class="footer-products">Products: ${links}</p>`;
 }
 
 function escapeHtml(value: string): string {

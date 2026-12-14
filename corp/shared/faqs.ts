@@ -1,4 +1,5 @@
 import { SPRINT_NEXT_STEP } from "./brand.ts";
+import { RETAINER_TERMS } from "./commercial.ts";
 import { CONCIERGE_NAME, CONCIERGE_PRICE } from "./concierge.ts";
 
 export type Faq = { q: string; a: string };
@@ -50,7 +51,7 @@ export const CONCIERGE_FAQS: Faq[] = [
   },
   {
     q: "What does it cost?",
-    a: `${CONCIERGE_PRICE}, billed monthly on Stripe. Month to month.`,
+    a: `${CONCIERGE_PRICE}. ${RETAINER_TERMS}`,
   },
   {
     q: "Do I need the sprint first?",
@@ -66,7 +67,7 @@ export const CONCIERGE_FAQS: Faq[] = [
   },
   {
     q: "How do I start?",
-    a: "Book the free 30-minute Architecture & Spend Triage, or start the subscription and we send intake the same business day.",
+    a: "Request an assessment or book a consultation to discuss your stack, coverage, and written agreement.",
   },
 ];
 
@@ -85,7 +86,7 @@ const year = CONCIERGE_TWELVE_MONTHS.toLocaleString("en-US");
 export const HIRING_FAQS: Faq[] = [
   {
     q: "How much does the retainer cost for a year?",
-    a: `The ${CONCIERGE_NAME} is ${CONCIERGE_PRICE}. Twelve months at that rate is $${year}. It is month to month.`,
+    a: `The ${CONCIERGE_NAME} is ${CONCIERGE_PRICE}. Twelve months at that rate is $${year}. This comparison is not a commitment term.`,
   },
   {
     q: "What wage does the Bureau of Labor Statistics publish for a software developer?",

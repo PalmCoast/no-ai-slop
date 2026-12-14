@@ -19,7 +19,15 @@ import NotFound from "./pages/NotFound";
 import Ads from "./pages/Ads";
 import AdsThanks from "./pages/AdsThanks";
 import BuildFirstPage from "./pages/BuildFirstPage";
+import Assessment from "./pages/Assessment";
+import AssessmentThanks from "./pages/AssessmentThanks";
+import EnterpriseTopic from "./pages/EnterpriseTopic";
+import Evidence from "./pages/Evidence";
+import Labs from "./pages/Labs";
+import Trust from "./pages/Trust";
 import { BUILD_FIRST_PAGES } from "../shared/buildFirst";
+import { ENTERPRISE_TOPICS } from "../shared/enterpriseTopics";
+import { ASSESSMENT_PATH } from "../shared/commercial";
 
 export default function App() {
   return (
@@ -33,6 +41,14 @@ export default function App() {
         <Route path="/rankings" element={<Rankings />} />
         <Route path="/build" element={<Build />} />
         <Route path="/consult" element={<Consult />} />
+        <Route path={ASSESSMENT_PATH} element={<Assessment />} />
+        <Route path={`${ASSESSMENT_PATH}/thanks`} element={<AssessmentThanks />} />
+        <Route path="/trust" element={<Trust />} />
+        <Route path="/evidence" element={<Evidence />} />
+        <Route path="/labs" element={<Labs />} />
+        {ENTERPRISE_TOPICS.map((topic) => (
+          <Route key={topic.path} path={topic.path} element={<EnterpriseTopic />} />
+        ))}
         <Route path="/send-your-bill" element={<SendYourBill />} />
         <Route path="/triage" element={<Triage />} />
         <Route path="/consult/ai-consultant-cost" element={<Navigate to="/consult" replace />} />

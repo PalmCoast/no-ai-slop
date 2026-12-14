@@ -1,14 +1,6 @@
 import { Link } from "react-router-dom";
-import { DANIEL_BIO, DANIEL_JOB_TITLE, DANIEL_NAME } from "../../shared/author";
-import { CONSULT_DISPLAY, CONSULT_TEL, FD_NAME, FD_URL, FLICK_URL, INDEXME_URL } from "../../shared/brand";
-
-const PRODUCTS = [
-  { href: "/consult", label: "Agent Audit & Stabilization Sprint" },
-  { href: "/concierge", label: "Fractional AI Ops Retainer" },
-  { href: FD_URL, label: FD_NAME },
-  { href: INDEXME_URL, label: "IndexMe" },
-  { href: FLICK_URL, label: "Flick" },
-];
+import { DANIEL_BIO, DANIEL_JOB_TITLE, DANIEL_NAME, DANIEL_VERIFIED_TRAINING } from "../../shared/author";
+import { CONSULT_DISPLAY, CONSULT_TEL } from "../../shared/brand";
 
 export default function AuthorCard({ linked = false }: { linked?: boolean }) {
   return (
@@ -20,14 +12,9 @@ export default function AuthorCard({ linked = false }: { linked?: boolean }) {
       <p className="muted" style={{ marginTop: 12 }}>
         <a href={`tel:${CONSULT_TEL}`}>{CONSULT_DISPLAY}</a>
       </p>
-      <p style={{ marginTop: 12 }}>Live products:</p>
-      <ul className="takeaways">
-        {PRODUCTS.map((product) => (
-          <li key={product.href}>
-            <a href={product.href}>{product.label}</a>
-          </li>
-        ))}
-      </ul>
+      <p style={{ marginTop: 12 }}>
+        <a href={DANIEL_VERIFIED_TRAINING.url}>Verify: {DANIEL_VERIFIED_TRAINING.name}</a>
+      </p>
       {linked ? (
         <p style={{ marginTop: 12 }}>
           <Link to="/about">About Daniel Graham</Link>

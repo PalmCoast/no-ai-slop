@@ -60,7 +60,7 @@ export default function VsHiring() {
               </tr>
               <tr>
                 <th>What the number is</th>
-                <td>Our retainer, month to month.</td>
+                <td>Our retainer rate, annualized for comparison.</td>
                 <td>BLS wage only. Not a fully loaded cost.</td>
                 <td>BLS wage only. Not a fully loaded cost.</td>
                 <td>We did not copy a number from an agency site.</td>
@@ -90,7 +90,7 @@ export default function VsHiring() {
         </p>
         <p>
           The {CONCIERGE_NAME} is {CONCIERGE_PRICE} for monitoring of agent spend and failures, a 1-business-day
-          response time, a monthly report and async help. Month to month. The offer is{" "}
+          response time, a monthly report and async help. The offer is{" "}
           <Link to={CONCIERGE_PATH}>on the retainer page</Link>.
         </p>
 

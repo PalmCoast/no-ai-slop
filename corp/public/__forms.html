@@ -20,5 +20,16 @@
       <input type="checkbox" name="nda" value="yes" />
       <input name="bot-field" />
     </form>
+    <form name="ai-spend-assessment" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="ai-spend-assessment" />
+      <input name="bot-field" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="company" />
+      <select name="monthly_spend"></select>
+      <select name="providers[]" multiple></select>
+      <select name="primary_challenge"></select>
+      <textarea name="billing_summary"></textarea>
+    </form>
   </body>
 </html>

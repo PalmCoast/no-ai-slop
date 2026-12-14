@@ -1,7 +1,7 @@
 import BillForm from "../components/BillForm";
+import { ASSESSMENT_LABEL, assessmentLinkProps } from "../../shared/commercial";
 import {
   BILL_CLOSE_BODY,
-  BILL_CLOSE_CTAS_HTML,
   BILL_CLOSE_H,
   BILL_CONTACT_HTML,
   BILL_FAQ_HTML,
@@ -65,7 +65,10 @@ export default function SendYourBill() {
         <div className="container cx">
           <h2>{BILL_CLOSE_H}</h2>
           <p className="lede">{BILL_CLOSE_BODY}</p>
-          <div dangerouslySetInnerHTML={{ __html: BILL_CLOSE_CTAS_HTML }} />
+          <div className="hero-actions">
+            <a className="btn btn-primary" href="#bill-section">Submit a redacted AI bill</a>
+            <a className="btn btn-outline" {...assessmentLinkProps("bill-close")}>{ASSESSMENT_LABEL}</a>
+          </div>
           <p dangerouslySetInnerHTML={{ __html: BILL_CONTACT_HTML }} />
           <p className="fine">{BILL_FOOTER}</p>
         </div>
