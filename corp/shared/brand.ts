@@ -53,12 +53,25 @@ export const SPRINT_GO_HREF = "/go/sprint";
 export const SPRINT_NAME = "Agent Audit & Stabilization Sprint";
 export const SPRINT_PRICE = "$2,500";
 export const SPRINT_PRICE_AMOUNT = "2500.00";
+export const SPRINT_BUY_LABEL = `Buy the sprint — ${SPRINT_PRICE}`;
+export const SPRINT_NEXT_STEP = "After checkout, we’ll email you to arrange kickoff. The five business days start at kickoff.";
+export function sprintCheckoutProps(from: string) {
+  return {
+    href: `${SPRINT_GO_HREF}?from=${encodeURIComponent(from)}`,
+    "data-product": "sprint2500",
+    "data-utm-source": "dir",
+    "data-utm-medium": "page",
+    "data-utm-content": from,
+  };
+}
+export const HOME_H1 = "Stop paying for AI runs you don’t need.";
+export const HOME_LEDE = "We find where your agents waste money, fix the highest-impact problems in your accounts, and show you what changed.";
+export const HOME_DESCRIPTION = "Buy a $2,500 fixed-price sprint for teams already running AI agents. In five business days from kickoff, get approved fixes, spend controls, and a before-and-after report.";
 /** Legacy names kept so older imports compile; they now point at the sprint. */
 export const FD_AUDIT_STRIPE_URL = SPRINT_STRIPE_URL;
 export const FD_AUDIT_URL = HIVE_CONSULT_PATH;
-/** B2B invoice swap 2026-11-27: no self-serve checkout; every buy CTA books the free triage. */
 export const TRIAGE_CTA_LABEL = "Book a free 30-minute triage";
-export const INVOICE_LINE = "The sprint and retainer are invoiced after the call.";
+export const INVOICE_LINE = "Buy the sprint online or request an invoice after triage. The retainer is invoiced after the call.";
 /** $625 deposit link for the Deploy Agent go-live sprint (Deploy Agent keeps its own price). */
 export const FD_PACK_URL = "https://buy.stripe.com/7sY9ATenabXd7mJ7ea2ZO1i";
 export const FD_CONCIERGE_URL = "https://agenthiveinc.com/concierge";

@@ -28,6 +28,7 @@ import {
   FREE_30_LABEL,
   HERO_H1,
   HERO_WHAT,
+  HOME_H1,
   INDEXME_BLURB,
   INDEXME_NAME,
   INDEXME_URL,
@@ -37,6 +38,7 @@ import {
   SEAT_CIRCUIT_NAME,
   SEAT_CIRCUIT_URL,
 } from "../shared/brand";
+import { render } from "../src/entry-server";
 
 function walk(dir: string, acc: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
@@ -87,35 +89,20 @@ describe("AgentHive Inc brand facts", () => {
     expect(FOOTER_LINE).toBe("AgentHive Inc · Palm Coast, FL · firstdeploy.ai");
   });
 
-  it("homepage teaches the consultant shop, not the 12-bot swarm", () => {
-    const home = readFileSync(join(fileURLToPath(new URL("../src/pages/Home.tsx", import.meta.url))), "utf8");
-    expect(home).toMatch(/B2B_TRUST_LINE/);
+  it("prerenders one buyable sprint with a free bill review as the secondary path", () => {
+    const home = render("/");
+    const main = home.match(/<main>([\s\S]+?)<\/main>/)?.[1];
+    expect(main).toBeDefined();
     expect(B2B_TRUST_LINE).toMatch(/70\+ live AI apps in production/);
-    expect(B2B_TRUST_LINE).toMatch(/20\+ years in enterprise IT and telecom/);
-    expect(home).not.toMatch(/PICKS_PATH|Shop Picks|Ad Sprint|\/ads"|ram-deals|\$297|\$997|\$75|\$150|\$2,000|whop/i);
-    expect(home).toMatch(/HERO_H1/);
-    expect(home).toMatch(/FD_NAME|First Deploy AI/);
-    expect(home).toMatch(/BOOK_CTA_LABEL/);
-    expect(home).toMatch(/INDEXME_NAME|IndexMe/);
-    expect(home).toMatch(/INDEXME_BLURB|IndexNow/);
-    expect(home).toMatch(/FD_URL|firstdeploy\.ai/);
-    // B2B invoice swap 2026-11-27: no self-serve checkout on the homepage; buy CTAs book the triage.
-    expect(home).not.toMatch(/SPRINT_GO_HREF|CONCIERGE_GO_HREF|data-product="(sprint2500|retainer3500)"/);
-    expect(home).toMatch(/INVOICE_LINE/);
-    expect(home).toMatch(/href="\/send-your-bill\/\?from=home-rebuild"/);
-    expect(home).toMatch(/Send your AI bill \(NDA\), get a written cost read/);
-    expect(home).not.toMatch(/<BillForm/);
-    expect(home).not.toMatch(/commercial earth mover|dirty physical businesses|field owners|crew|whiteboard/i);
-    expect(home).toMatch(/AskAiBar/);
-    expect(home).toMatch(/queen-full\.webp/);
-    expect(home).not.toMatch(/consult-operator/);
-    expect(home).not.toMatch(/12 Grok Bots|The Swarm Roster|Recruit your first Grok Bot|bootstrapped/i);
-    expect(home).not.toMatch(/14 apps|\$70k/i);
-    expect(home).not.toMatch(/netlify\.app/);
-    const primaryHrefs = [...home.matchAll(/className="btn btn-primary"[^>]*href=\{([^}]+)\}/g)].map((m) => m[1]);
-    const primaryTriage = [...home.matchAll(/className="btn btn-primary"[^>]*\{\.\.\.triageDirectLinkProps\("([^"]+)"\)\}/g)].map((m) => m[1]);
-    expect(primaryHrefs).toEqual([]);
-    expect(new Set(primaryTriage)).toEqual(new Set(["home-offers", "ah-home-pricing-sprint", "home-contact"]));
+    expect(main).toContain(HOME_H1);
+    expect(main).toContain("70+");
+    expect(main).toContain("20+ years");
+    expect(main).toContain('href="/send-your-bill/?from=home-hero"');
+    expect(main).toContain("Five business days from kickoff");
+    expect(main).toContain("No retainer required");
+    expect(main).not.toMatch(/prototype|\/go\/retainer|<form|netlify\.app|Ad Sprint/i);
+    const checkoutSlots = [...home.matchAll(/href="\/go\/sprint\?from=([^"]+)" data-product="sprint2500"/g)].map((m) => m[1]);
+    expect(checkoutSlots).toEqual(["home-nav", "home-menu", "home-hero", "home-close"]);
   });
 
   it("About keeps Inc vs LLC, the shop line, and the 320 consult line", () => {

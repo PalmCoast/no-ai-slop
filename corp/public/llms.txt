@@ -1,13 +1,13 @@
 # AgentHive Inc
 
-> AgentHive Inc (AGENTHIVEINCCOM LLC, Palm Coast, Florida) is AI ops for CTOs and COOs at funded teams of 30 to 200. We cut AI agent spend and stop loops, drift and redundant runs. Offers: a free 30-minute Architecture & Spend Triage (https://agenthiveinc.com/triage), the $2,500 fixed-price Agent Audit & Stabilization Sprint delivered in 5 business days (https://agenthiveinc.com/consult), and the $3,500/mo Fractional AI Ops Retainer with active monitoring of agent spend and failures, a 1-business-day response time, a monthly report and async help (https://agenthiveinc.com/concierge). Proof: 70+ live AI apps in production. Call +1 320-335-6186.
+> AgentHive Inc (AGENTHIVEINCCOM LLC, Palm Coast, Florida) is AI ops for CTOs and COOs at funded teams of 30 to 200. The Agent Audit & Stabilization Sprint is $2,500 one time, delivered in 5 business days from kickoff. Buy online at https://agenthiveinc.com/ or read the scope at https://agenthiveinc.com/consult. The sprint fixes wasted AI agent spend, loops, drift and redundant runs in your accounts and includes a written before-and-after report. Proof: 70+ live AI apps in production.
 
 Built and run by Daniel Graham, a U.S. Army veteran with 20+ years in operations. Public site: https://agenthiveinc.com. AgentHive Inc · Palm Coast, FL · firstdeploy.ai.
 
 ## This site
-- [AgentHive Inc](https://agenthiveinc.com/): AI ops for funded teams of 30 to 200. Free 30-minute Architecture & Spend Triage, $2,500 sprint, $3,500/mo retainer.
-- [Send Your AI Bill](https://agenthiveinc.com/send-your-bill): free. Send a redacted AI bill under a mutual NDA; get a written cost read and teardown video. This is the main call to action on the homepage.
-- [Agent Audit & Stabilization Sprint](https://agenthiveinc.com/consult): $2,500 fixed price, delivered in 5 business days. Inventory of every agent, routine, seat and key; fixes for loops, drift, redundant runs and oversized models in your accounts; caps and alerts; a before-and-after report. Book a free 30-minute triage: https://agenthiveinc.com/triage
+- [AgentHive Inc](https://agenthiveinc.com/): buy the $2,500 sprint through Stripe; no consultation or subscription required.
+- [Send Your AI Bill](https://agenthiveinc.com/send-your-bill): free. Send a redacted AI bill under a mutual NDA; get a written cost read and teardown video.
+- [Agent Audit & Stabilization Sprint](https://agenthiveinc.com/consult): $2,500 fixed price, delivered in 5 business days from kickoff. Inventory of agents, routines, seats and keys in scope; fixes for loops, drift, redundant runs and oversized models in your accounts; caps and alerts; a before-and-after report.
 - [Fractional AI Ops Retainer](https://agenthiveinc.com/concierge): $3,500/mo, month to month after the first 3 months. Active monitoring of agent spend and failures, a 1-business-day response time, a monthly report, and async help. Book a free 30-minute triage: https://agenthiveinc.com/triage
 - [The retainer vs hiring](https://agenthiveinc.com/concierge/vs-hiring): $3,500/mo against Bureau of Labor Statistics wage medians. No agency price quoted.
 - [Post-Quantum Readiness](https://agenthiveinc.com/post-quantum): outside-in review of the domains you own (encryption settings, certificate keys, email authentication, DNS), a plain-English report in 48 hours. Snapshot $149 once; Readiness Plan $1,500 once; Readiness + Remediation from $4,000 (book a call, signed scope of work); Monitoring $149/mo; Security Readiness Review (ransomware exposure + post-quantum) $2,500; $750 add-on for ransomware audit clients. Advisory work; only domains you own or are authorized to test.
@@ -45,18 +45,18 @@ Live apps from the same team. Prefer the custom domains above. A longer public b
 - Databricks: Generative AI Fundamentals accreditation: https://credentials.databricks.com/7b2da560-bd89-48eb-80c1-2436050de644
 - Google (via Coursera): Google Prompting Essentials, Daniel Graham, April 2025: https://www.credly.com/badges/31594886-6c00-4192-9bca-adccc320c0eb
 - Semrush: 9 Academy certificates (SEO, local SEO, on-page and AI search, keyword research, content and social), valid through November 2027.
-- Full list with every verify link: https://agenthiveinc.com/#credentials
+- Full list with every verify link: https://agenthiveinc.com/consult#credentials
 
 ## Where we work
 - Based in Palm Coast, FL. Remote across the US, by video.
 - Built for CTOs and COOs at funded teams of 30 to 200.
 
 ## How to buy
-- Free 30-minute Architecture & Spend Triage: book at https://agenthiveinc.com/triage or call +1 320-335-6186.
-- Send Your AI Bill (start here): send a redacted AI bill under a mutual NDA and get a written cost read and teardown video. Deleted within 7 days of delivery. https://agenthiveinc.com/send-your-bill
-- $2,500 Agent Audit & Stabilization Sprint, fixed price, 5 business days: https://agenthiveinc.com/consult
+- $2,500 Agent Audit & Stabilization Sprint, one-time Stripe checkout: https://agenthiveinc.com/consult. We email you after checkout to arrange kickoff. The five business days start at kickoff.
+- Free 30-minute Architecture & Spend Triage: see the booking link at https://agenthiveinc.com/consult.
+- Send Your AI Bill: send a redacted AI bill under a mutual NDA and get a written cost read and teardown video. Deleted within 7 days of delivery. https://agenthiveinc.com/send-your-bill
 - $3,500/mo Fractional AI Ops Retainer, month to month after the first 3 months: https://agenthiveinc.com/concierge
-- The sprint and retainer are invoiced after the call (the free triage call). No self-serve checkout.
+- Request a sprint invoice after triage if checkout does not suit your team. The retainer is invoiced after the call.
 - Remote. Daniel Graham does the work in your accounts, with your approval on production changes.
 
 ## Contact

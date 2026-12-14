@@ -17,10 +17,10 @@ import {
   FD_PRICE,
   FD_PROMISE,
   FD_URL,
-  HERO_H1,
+  HOME_DESCRIPTION,
+  HOME_H1,
+  HOME_LEDE,
   HIVE_CONSULT_URL,
-  HERO_WHAT,
-  INDEXME_BLURB,
   INDEXME_NAME,
   LEGAL_NAME,
   ORG_SAME_AS,
@@ -31,8 +31,13 @@ import {
   TRIAGE_CTA_LABEL,
   HIVE_CONSULT_PATH,
   INVOICE_LINE,
+  SPRINT_BUY_LABEL,
+  SPRINT_GO_HREF,
   SPRINT_NAME,
+  SPRINT_NEXT_STEP,
   SPRINT_PRICE_AMOUNT,
+  TRIAGE_SCHEDULE_URL,
+  sprintCheckoutProps,
 } from "./brand.ts";
 import { DANIEL_BIO, DANIEL_ID, DANIEL_JOB_TITLE, DANIEL_NAME, DANIEL_SAME_AS, DANIEL_URL } from "./author.ts";
 import { PQ_BUNDLES, PQ_DESCRIPTION, PQ_FAQS, PQ_H1, PQ_LASTMOD, PQ_NAME, PQ_OG_ALT, PQ_OG_IMAGE, PQ_PATH, PQ_PRERENDER_HTML, PQ_TIERS, PQ_TITLE, PQ_URL } from "./postQuantum.ts";
@@ -77,12 +82,11 @@ export type SeoPage = {
 export const PAGE_SEO: SeoPage[] = [
   {
     path: "/",
-    lastmod: "2026-12-09",
-    title: "AgentHive Inc: cut AI agent spend and stop the loops in 5 business days",
-    description:
-      "Send your AI bill under NDA for a written cost read. Free 30-minute triage, $2,500 5-day sprint, $3,500/mo AI ops. Palm Coast, FL.",
-    h1: HERO_H1,
-    bodyHtml: `<main id="route-home" class="section"><div class="container"><h1 class="display">${HERO_H1}</h1><p class="lede">${HERO_WHAT}</p><p>${FD_PRICE_LINE_HTML}</p><p>70+ live AI apps in production, built and run by Daniel Graham, a U.S. Army veteran with 20+ years in operations.</p><p>Rebuilding your website? <a href="/website-redesign-see-it-before-you-pay">See it before you pay</a> · <a href="/small-business-website-rebuild-fixed-price">Fixed-price rebuild</a> · <a href="/web-designer-who-builds-a-preview-first">A designer who builds a preview first</a> · <a href="/pay-after-you-see-the-website">Pay after you see the website</a> · <a href="/build-first-vs-pay-upfront-vs-diy-website">Build-first vs agency vs DIY</a></p><h2>Where the money goes</h2><ul><li>Loops and runaway retries.</li><li>Drift and redundant scheduled runs.</li><li>The wrong model on the wrong job, with no caching.</li><li>Seats and API keys with no caps and no owner.</li></ul><p><a href="${triageDirectHref("home-prerender")}" data-ph-cta="triage" data-ph-from="home-prerender">${BOOK_CTA_LABEL}</a> · <a href="/consult">The $2,500 sprint</a> · <a href="/concierge">The $3,500/mo retainer</a> · Phone ${CONSULT_DISPLAY}</p><p>Also from ${BRAND_NAME}: the <a href="https://firstdeploy.ai/consult">$2,500 sprint</a> and the <a href="https://firstdeploy.ai/freight-ops-ai-agent/">Freight Ops AI Agent</a> proof. ${INDEXME_NAME} is the ${INDEXME_BLURB} at indexme.lol.</p></div></main>`,
+    lastmod: "2026-12-14",
+    title: "AI Agent Audit & Stabilization Sprint — $2,500 | AgentHive Inc",
+    description: HOME_DESCRIPTION,
+    h1: HOME_H1,
+    bodyHtml: `<main id="route-home" class="section"><div class="container"><p>AI operations for funded teams of 30–200</p><h1 class="display">${HOME_H1}</h1><p class="lede">${HOME_LEDE}</p><p>${HOME_DESCRIPTION}</p><p><a href="${sprintCheckoutProps("home-prerender").href}">${SPRINT_BUY_LABEL}</a> · <a href="/send-your-bill/?from=home-prerender">Get a free bill review</a></p><p>${SPRINT_NEXT_STEP}</p><p>70+ live AI apps in production. <a href="/consult">Read the full sprint scope</a>.</p></div></main>`,
   },
   {
     path: "/about",
@@ -116,12 +120,12 @@ export const PAGE_SEO: SeoPage[] = [
   },
   {
     path: "/consult",
-    lastmod: "2026-12-09",
+    lastmod: "2026-12-14",
     title: "Agent Audit & Stabilization Sprint: $2,500, 5 business days | AgentHive Inc",
     description:
-      "A $2,500 fixed-price sprint: we cut AI agent spend and stop loops, drift and redundant runs in 5 business days. Free 30-minute Architecture & Spend Triage first.",
+      "A $2,500 fixed-price sprint: we cut AI agent spend and stop loops, drift and redundant runs in 5 business days from kickoff. Buy online or book a free triage.",
     h1: "Cut agent spend and stop the loops. $2,500, 5 business days.",
-    bodyHtml: `<main id="route-consult" class="section"><div class="container"><h1 class="display">Cut agent spend and stop the loops. $2,500, 5 business days.</h1><p class="lede">A fixed-price sprint for CTOs and COOs whose AI bill keeps climbing. Daniel Graham audits your agents, routines and seats, fixes what is burning money in your accounts, and hands back a before-and-after report.</p><p>Day 1: access and inventory. Days 2 to 4: fixes, caps and alerts, with your approval on production changes. Day 5: the written report.</p><p>${FD_PRICE_LINE_HTML}</p><p><a href="${triageDirectHref("consult-prerender-sprint")}" data-ph-cta="triage" data-ph-from="consult-prerender-sprint">${TRIAGE_CTA_LABEL}</a> · ${INVOICE_LINE} · <a href="${BOOK_HREF}" data-ph-cta="triage" data-ph-from="consult-prerender">${BOOK_CTA_LABEL}</a> · <a href="${CONCIERGE_URL}">${CONCIERGE_NAME}</a>, ${CONCIERGE_PRICE} · Phone ${CONSULT_DISPLAY}</p></div></main>`,
+    bodyHtml: `<main id="route-consult" class="section"><div class="container"><h1 class="display">Cut agent spend and stop the loops. $2,500, 5 business days.</h1><p class="lede">A fixed-price sprint for CTOs and COOs whose AI bill keeps climbing. Daniel Graham audits your agents, routines and seats, fixes what is burning money in your accounts, and hands back a before-and-after report.</p><p>Day 1: access and inventory. Days 2 to 4: fixes, caps and alerts, with your approval on production changes. Day 5: the written report.</p><p><a href="${sprintCheckoutProps("consult-prerender").href}">${SPRINT_BUY_LABEL}</a> · <a href="${TRIAGE_SCHEDULE_URL}" data-ph-cta="triage" data-ph-from="consult-prerender">${BOOK_CTA_LABEL}</a> · <a href="${CONCIERGE_URL}">${CONCIERGE_NAME}</a>, ${CONCIERGE_PRICE}</p><p>${SPRINT_NEXT_STEP}</p></div></main>`,
   },
   {
     path: "/triage",
@@ -541,9 +545,7 @@ export function jsonLdFor(page: SeoPage): object | null {
           name: BRAND_NAME,
           publisher: { "@id": orgId },
         },
-        homeService("triage", "Free 30-minute Architecture & Spend Triage", "A 30-minute call. Bring last month's AI bill; we tell you where the money most likely goes and whether the sprint will pay for itself.", { "@type": "Offer", price: "0.00", priceCurrency: "USD", url: TRIAGE_URL }),
-        homeService("sprint", SPRINT_NAME, "Fixed price, delivered in 5 business days: an inventory of every agent, routine, seat and API key, fixes for loops, drift and redundant runs, caps and alerts, and a before-and-after report. Invoiced after the free triage call.", { "@type": "Offer", price: SPRINT_PRICE_AMOUNT, priceCurrency: "USD", url: `${BRAND_URL}/consult` }),
-        homeService("retainer", CONCIERGE_NAME, "Monthly monitoring of agent spend and failures, a 1-business-day response time, a monthly report and async help. Month to month after the first 3 months.", monthlyOffer(CONCIERGE_NAME, CONCIERGE_PRICE_AMOUNT, CONCIERGE_URL)),
+        homeService("sprint", SPRINT_NAME, HOME_DESCRIPTION, { "@type": "Offer", price: SPRINT_PRICE_AMOUNT, priceCurrency: "USD", url: `${BRAND_URL}${SPRINT_GO_HREF}` }),
         { ...faqPage(HOME_FAQS), "@id": `${BRAND_URL}/#faq` },
       ],
     };

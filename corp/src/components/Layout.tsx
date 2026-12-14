@@ -16,6 +16,9 @@ import {
   BOOK_CTA_LABEL,
   BROOMS_URL,
   PRODUCT_FOOTER_LINKS,
+  SPRINT_BUY_LABEL,
+  SPRINT_PRICE,
+  sprintCheckoutProps,
   triageFrom,
   triageDirectLinkProps,
   triageLinkProps,
@@ -78,6 +81,7 @@ export default function Layout() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
+  const isHome = pathname === "/";
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -119,10 +123,14 @@ export default function Layout() {
             ))}
           </nav>
           <div className="ah-actions">
-            <LiveDemo className="ah-call--bar" />
-            <a className="ah-cta" {...homeTriageProps(triageFrom(pathname, "nav"))}>
-              Free triage
-            </a>
+            {isHome ? (
+              <a className="ah-cta" {...sprintCheckoutProps("home-nav")}>Buy · {SPRINT_PRICE}</a>
+            ) : (
+              <>
+                <LiveDemo className="ah-call--bar" />
+                <a className="ah-cta" {...homeTriageProps(triageFrom(pathname, "nav"))}>Free triage</a>
+              </>
+            )}
             <button
               type="button"
               className="ah-burger"
@@ -149,8 +157,12 @@ export default function Layout() {
               </NavLink>
             ))}
             <div className="ah-menu-foot">
-              <a className="ah-cta ah-cta--lg" onClick={() => setOpen(false)} {...homeTriageProps(triageFrom(pathname, "nav-menu"))}>
-                {BOOK_CTA_LABEL} {ARROW}
+              <a
+                className="ah-cta ah-cta--lg"
+                onClick={() => setOpen(false)}
+                {...(isHome ? sprintCheckoutProps("home-menu") : homeTriageProps(triageFrom(pathname, "nav-menu")))}
+              >
+                {isHome ? SPRINT_BUY_LABEL : BOOK_CTA_LABEL} {ARROW}
               </a>
               <LiveDemo className="ah-call--lg" />
             </div>
@@ -162,7 +174,7 @@ export default function Layout() {
       </main>
       <footer className="ah-foot">
         <div className="container">
-          <div className="ah-foot-top">
+          {!isHome && <div className="ah-foot-top">
             <p className="ah-foot-line">
               Cut the spend. <em>Stop the loops.</em>
             </p>
@@ -174,7 +186,7 @@ export default function Layout() {
                 See the $2,500 sprint
               </Link>
             </div>
-          </div>
+          </div>}
 
           <div className="ah-foot-grid">
             <div className="ah-foot-brand">

@@ -51,27 +51,25 @@ describe("per-route SEO", () => {
     expect(about).not.toContain("@agenthiveinc.com");
     expect(home).toContain('id="route-home"');
     expect(home).toContain("First Deploy");
-    expect(home).toContain("IndexMe.lol");
     expect(home).toContain("70+ live AI apps in production");
     expect(home).toContain("funded");
     expect(home).not.toMatch(/field operations|dirt, plants|HVAC|plumb|roofing|Flagler|Volusia/i);
     expect(home).not.toMatch(/href="\/picks\/"|AI Ad Sprint|RAM &amp; rig|\$75|\$150 |\$2,000|whop/i);
-    expect(home).toContain("Book the free 30-minute Architecture & Spend Triage");
+    expect(home).toContain('href="/go/sprint?from=home-prerender"');
+    expect(home).toContain('href="/send-your-bill/?from=home-prerender"');
     expect(home).toContain("$2,500");
-    expect(home).toContain("$3,500/mo");
     expect(home).toContain(
       'Products: <a href="https://firstdeploy.ai">First Deploy AI</a> · <a href="/consult">Agent Audit &amp; Stabilization Sprint</a> · <a href="/concierge">Fractional AI Ops Retainer</a> · <a href="https://firstdeploy.ai/freight-ops-ai-agent/">Freight Ops AI Agent</a> · <a href="https://burnbook.firstdeploy.ai/">Burn Book</a> · <a href="https://cardbutler.firstdeploy.ai/">Card Butler</a>',
     );
-    expect(home).toContain("IndexNow");
     expect(about).toContain("tel:+13203356186");
     expect(about).not.toMatch(/calendly/i);
     const consult = applyRouteHtml(shell, PAGE_SEO.find((page) => page.path === "/consult")!);
     expect(consult).toContain('id="route-consult"');
     expect(consult).toContain('rel="canonical" href="https://agenthiveinc.com/consult"');
     expect(consult).toContain("<h1 class=\"display\">Cut agent spend and stop the loops. $2,500, 5 business days.</h1>");
-    expect(consult).not.toContain("/go/sprint");
-    expect(consult).toContain("/triage?from=consult-prerender-sprint");
-    expect(consult).toContain("invoiced after the call");
+    expect(consult).toContain('href="/go/sprint?from=consult-prerender"');
+    expect(consult).toContain("calendar.google.com/calendar/appointments/");
+    expect(consult).toContain("five business days start at kickoff");
     expect(consult).not.toMatch(/\$75|\$150|\$1,250/);
     expect(consult).toContain("https://agenthiveinc.com/concierge");
     const concierge = applyRouteHtml(shell, PAGE_SEO.find((page) => page.path === "/concierge")!);
@@ -111,8 +109,8 @@ describe("per-route SEO", () => {
     const ids = pages.map((html) => html.match(/id="route-[a-z]+"/)?.[0]);
     expect(new Set(hashes).size).toBe(PAGE_SEO.length);
     expect(new Set(ids).size).toBe(PAGE_SEO.length);
-    expect(pages[0]).toContain("$2,500 Agent Audit &amp; Stabilization Sprint");
-    expect(pages.join("")).not.toMatch(/\/go\/(sprint|retainer)/);
+    expect(pages[0]).toContain("Buy the sprint — $2,500");
+    expect(pages.join("")).not.toContain("/go/retainer");
     expect(pages[0]).not.toContain("https://buy.stripe.com/eVq9ATbaY6CT6iF7ea2ZO1g");
     // COPY.md FAQ "If you spend under about $2,000 a month on AI" is a spend threshold, not the retired $2,000 offer.
     expect(pages.filter((html) => !html.includes('id="route-ads')).join("").replaceAll("under about $2,000 a month", "")).not.toMatch(/\$75 |\$150 |\$2,000|10-hour pack|burn-audit hour/);
