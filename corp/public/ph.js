@@ -62,9 +62,10 @@
     // call (tel:), nav and any link with data-ph-cta. Replaces the removed ads and post-quantum click handlers.
     var kindOf = function (href) {
       if (/\/go\//.test(href) || /buy\.stripe\.com/.test(href)) return "checkout";
-      if (/calendly\.com/.test(href) || /^mailto:/i.test(href)) return "booking";
+      if (/calendly\.com|calendar\.google\.com\/calendar\/appointments/.test(href) || /^mailto:/i.test(href)) return "booking";
       return "";
     };
+    var enterpriseKinds = { assessment: "assessment", "retainer-inquiry": "inquiry", evidence: "research", "sprint-details": "pricing", "retainer-details": "pricing" };
     document.addEventListener(
       "click",
       function (ev) {
@@ -73,7 +74,8 @@
           if (!a) return;
           var href = a.href || "";
           var cta = a.getAttribute("data-ph-cta") || "";
-          var kind = /^tel:/i.test(href) ? "call" : cta === "prototype" ? "prototype" : cta ? (/-nav$/.test(cta) ? "nav" : "checkout") : kindOf(href);
+          var enterpriseKind = Object.prototype.hasOwnProperty.call(enterpriseKinds, cta) ? enterpriseKinds[cta] : "";
+          var kind = enterpriseKind || (/^tel:/i.test(href) ? "call" : cta === "prototype" ? "prototype" : kindOf(href) || (cta ? "nav" : ""));
           if (!kind) return;
           var u = new URL(href, location.href);
           var m = u.pathname.match(/\/go\/([a-z0-9-]+)/i);
@@ -82,7 +84,7 @@
             {
               kind: kind,
               cta: cta || (m ? m[1] : kind === "booking" ? (/^mailto:/i.test(href) ? "email" : "calendly") : kind === "call" ? "phone" : "stripe"),
-              from: a.getAttribute("data-ph-from") || u.searchParams.get("from") || "",
+              from: a.getAttribute("data-ph-from") || (enterpriseKind ? "" : u.searchParams.get("from")) || "",
               label: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80),
               href: u.protocol === "mailto:" || u.protocol === "tel:" ? u.protocol + u.pathname : u.origin + u.pathname + u.hash,
               page: location.pathname,

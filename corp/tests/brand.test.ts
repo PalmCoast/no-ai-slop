@@ -1,4 +1,3 @@
-import { B2B_TRUST_LINE } from "../shared/b2bCopy";
 import { stripFreightPrice } from "./freight-price";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -33,8 +32,6 @@ import {
   INDEXME_NAME,
   INDEXME_URL,
   LEGAL_NAME,
-  MONEY_FOOTER_LINKS,
-  PRODUCT_FOOTER_LINKS,
   SEAT_CIRCUIT_NAME,
   SEAT_CIRCUIT_URL,
 } from "../shared/brand";
@@ -89,20 +86,19 @@ describe("AgentHive Inc brand facts", () => {
     expect(FOOTER_LINE).toBe("AgentHive Inc · Palm Coast, FL · firstdeploy.ai");
   });
 
-  it("prerenders one buyable sprint with a free bill review as the secondary path", () => {
+  it("prerenders the assessment as the primary path and retains direct sprint checkout", () => {
     const home = render("/");
     const main = home.match(/<main>([\s\S]+?)<\/main>/)?.[1];
     expect(main).toBeDefined();
-    expect(B2B_TRUST_LINE).toMatch(/70\+ live AI apps in production/);
     expect(main).toContain(HOME_H1);
-    expect(main).toContain("70+");
     expect(main).toContain("20+ years");
-    expect(main).toContain('href="/send-your-bill/?from=home-hero"');
+    expect(main).not.toContain("70+");
+    expect(main).toContain('href="/assessment?from=home-hero"');
     expect(main).toContain("Five business days from kickoff");
     expect(main).toContain("No retainer required");
-    expect(main).not.toMatch(/prototype|\/go\/retainer|<form|netlify\.app|Ad Sprint/i);
+    expect(main).not.toMatch(/prototype|\/go\/retainer|netlify\.app|Ad Sprint/i);
     const checkoutSlots = [...home.matchAll(/href="\/go\/sprint\?from=([^"]+)" data-product="sprint2500"/g)].map((m) => m[1]);
-    expect(checkoutSlots).toEqual(["home-nav", "home-menu", "home-hero", "home-close"]);
+    expect(checkoutSlots).toEqual(["home-hero", "home-close"]);
   });
 
   it("About keeps Inc vs LLC, the shop line, and the 320 consult line", () => {
@@ -112,7 +108,7 @@ describe("AgentHive Inc brand facts", () => {
     expect(about).toMatch(/CONSULT_DISPLAY|320-335-6186/);
     expect(about).toMatch(/LEGAL_NAME|AGENTHIVEINCCOM LLC/);
     expect(about).not.toMatch(/QpiAI|agenthive\.io|agenthive\.co\b|insurance|OTHER_HIVES/i);
-    expect(about).toMatch(/The hive/);
+    expect(about).toMatch(/application portfolio/);
     expect(about).toMatch(/queen-portrait\.webp/);
     expect(about).toMatch(/\/consult/);
     expect(about).not.toMatch(/14 apps|\$70k|bootstrapped/i);
@@ -125,55 +121,19 @@ describe("AgentHive Inc brand facts", () => {
     expect(layout).not.toMatch(/OTHER_HIVES|agenthive\.io|agenthive\.co\b/);
   });
 
-  it("footer ships the FD-first money links and no netlify.app destinations", () => {
-    const layout = readFileSync(join(fileURLToPath(new URL("../src/components/Layout.tsx", import.meta.url))), "utf8");
-    expect(layout).toMatch(/MONEY_FOOTER_LINKS/);
-    expect(layout).not.toMatch(/netlify\.app/);
-    expect(layout).not.toMatch(/INDEXME_|Live work|WriteHive|Bot Lock/);
-    expect(MONEY_FOOTER_LINKS).toHaveLength(5);
-    expect(MONEY_FOOTER_LINKS.map((link) => link.href)).toEqual([
-      "/triage",
-      "/send-your-bill",
-      "/consult",
-      "/concierge",
-      "https://firstdeploy.ai/",
-    ]);
-    expect(MONEY_FOOTER_LINKS.map((link) => link.label)).toEqual([
-      "Free triage",
-      "Send your AI bill",
-      "Sprint, $2,500",
-      "Retainer, $3,500/mo",
-      "First Deploy AI",
-    ]);
-    // B2B reset 2026-11-24: no consumer links in nav, header button or footer except one Brooms.ai link.
-    expect(layout).not.toMatch(/PICKS_PATH|Shop Picks|AI Ad Sprint|to="\/ads"|ram-deals/);
-    expect(layout.match(/BROOMS_URL/g)).toHaveLength(2);
-    expect(MONEY_FOOTER_LINKS.every((link) => !link.href.includes("netlify.app"))).toBe(true);
-    expect(layout).toMatch(/footer-products/);
-    expect(layout).toMatch(/PRODUCT_FOOTER_LINKS/);
-    expect(PRODUCT_FOOTER_LINKS.map((link) => link.href)).toEqual([
-      "https://firstdeploy.ai",
-      "/consult",
-      "/concierge",
-      "https://firstdeploy.ai/freight-ops-ai-agent/",
-      "https://burnbook.firstdeploy.ai/",
-      "https://cardbutler.firstdeploy.ai/",
-    ]);
-    expect(PRODUCT_FOOTER_LINKS.map((link) => link.label)).toEqual([
-      "First Deploy AI",
-      "Agent Audit & Stabilization Sprint",
-      "Fractional AI Ops Retainer",
-      "Freight Ops AI Agent",
-      "Burn Book",
-      "Card Butler",
-    ]);
+  it("footer leads to enterprise services and separates the application portfolio", () => {
+    const footer = render("/").split("<footer")[1];
+    for (const path of ["/assessment?from=home-footer", "/consult", "/concierge", "/trust", "/labs", FD_URL]) {
+      expect(footer).toContain(`href="${path}"`);
+    }
+    expect(footer).not.toMatch(/brooms\.ai|netlify\.app|\/triage|href="\/ads|ram-deals/);
   });
 
   it("does not ship delivery promises or guarantee wording", () => {
     const files = walk(join(fileURLToPath(new URL("..", import.meta.url))));
     const hits: string[] = [];
     for (const file of files) {
-      if (file.includes("/tests/")) continue;
+      if (file.includes("/tests/") || file.includes("/docs/")) continue;
       const text = readFileSync(file, "utf8");
       if (/live this week|or you don.t pay|money.back|guarantee/i.test(text)) hits.push(file);
     }

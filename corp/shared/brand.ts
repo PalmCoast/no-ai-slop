@@ -1,3 +1,5 @@
+import { SERVICES } from "./commercial.ts";
+
 export const BRAND_NAME = "AgentHive Inc";
 export const LEGAL_NAME = "AGENTHIVEINCCOM LLC";
 export const BRAND_PLACE = "Palm Coast, Florida";
@@ -50,9 +52,9 @@ export function triageGoLinkProps(from: string) {
 /** Stripe Payment Link for the $2,500 Agent Audit & Stabilization Sprint. Destination of /go/sprint. */
 export const SPRINT_STRIPE_URL = "https://buy.stripe.com/6oU14n2Es6CTfTf7ea2ZO1V";
 export const SPRINT_GO_HREF = "/go/sprint";
-export const SPRINT_NAME = "Agent Audit & Stabilization Sprint";
-export const SPRINT_PRICE = "$2,500";
-export const SPRINT_PRICE_AMOUNT = "2500.00";
+export const SPRINT_NAME = SERVICES.sprint.name;
+export const SPRINT_PRICE = SERVICES.sprint.priceLabel;
+export const SPRINT_PRICE_AMOUNT = SERVICES.sprint.price.toFixed(2);
 export const SPRINT_BUY_LABEL = `Buy the sprint — ${SPRINT_PRICE}`;
 export const SPRINT_NEXT_STEP = "After checkout, we’ll email you to arrange kickoff. The five business days start at kickoff.";
 export function sprintCheckoutProps(from: string) {
@@ -65,8 +67,8 @@ export function sprintCheckoutProps(from: string) {
   };
 }
 export const HOME_H1 = "Stop paying for AI runs you don’t need.";
-export const HOME_LEDE = "We find where your agents waste money, fix the highest-impact problems in your accounts, and show you what changed.";
-export const HOME_DESCRIPTION = "Buy the $2,500 AI Agent Audit & Stabilization Sprint. Get approved fixes, spend controls and a before-and-after report in five business days from kickoff.";
+export const HOME_LEDE = "We find wasted AI spend, stabilize production agents, and put spending controls in place in five business days from kickoff.";
+export const HOME_DESCRIPTION = "AI FinOps and agent reliability for teams already running AI agents. Start with a free spend assessment or a $2,500 five-business-day stabilization sprint.";
 /** Legacy names kept so older imports compile; they now point at the sprint. */
 export const FD_AUDIT_STRIPE_URL = SPRINT_STRIPE_URL;
 export const FD_AUDIT_URL = HIVE_CONSULT_PATH;

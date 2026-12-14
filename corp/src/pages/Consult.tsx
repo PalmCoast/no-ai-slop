@@ -1,11 +1,8 @@
 import { Link } from "react-router-dom";
 import FaqList from "../components/FaqList";
-import BillForm from "../components/BillForm";
-import Certifications from "../components/Certifications";
-import FixedPriceOffers from "../components/FixedPriceOffers";
+import AuthorCard from "../components/AuthorCard";
 import { CONSULT_FAQS } from "../../shared/faqs";
 import {
-  BOOK_CTA_LABEL,
   CONSULT_DISPLAY,
   CONSULT_TEL,
   SPRINT_BUY_LABEL,
@@ -14,6 +11,7 @@ import {
   TRIAGE_SCHEDULE_URL,
 } from "../../shared/brand";
 import { CONCIERGE_NAME, CONCIERGE_PATH, CONCIERGE_PRICE } from "../../shared/concierge";
+import { ASSESSMENT_LABEL, SERVICES, SPRINT_DELIVERABLES, assessmentLinkProps } from "../../shared/commercial";
 
 const FIXES = [
   {
@@ -58,7 +56,7 @@ export default function Consult() {
         </div>
         <div className="hero-copy">
           <div className="eyebrow">
-            <span className="dot" /> Agent Audit &amp; Stabilization Sprint
+            <span className="dot" /> {SERVICES.sprint.name}
           </div>
           <h1 className="display" style={{ fontSize: "clamp(1.85rem, 4.2vw, 3.1rem)", lineHeight: 1.12 }}>Cut agent spend and stop the loops. $2,500, 5 business days.</h1>
           <p className="lede">
@@ -70,9 +68,8 @@ export default function Consult() {
               {SPRINT_BUY_LABEL}
             </a>
           </div>
-          <BillForm from="consult-hero" />
           <p className="fine">
-            70+ live AI apps in production. Not sure yet? The 30-minute Architecture & Spend Triage is free. <a href="#pricing">See pricing</a>
+            Not sure where to start? <a {...assessmentLinkProps("consult-hero")}>{ASSESSMENT_LABEL}</a>. No credentials or bill upload needed.
           </p>
         </div>
       </section>
@@ -81,7 +78,7 @@ export default function Consult() {
         <div className="container">
           <div className="section-head">
             <h2>What we fix</h2>
-            <p>The same handful of problems show up in almost every team’s AI stack. They are cheap to fix once someone looks.</p>
+            <p>We use invoices and run telemetry to prioritize the issues we can validate and address within the agreed scope.</p>
           </div>
           <div className="trust-grid consult-get">
             {FIXES.map((item) => (
@@ -121,9 +118,11 @@ export default function Consult() {
           <article className="price-card" id="rates">
             <p className="eyebrow">Work with Daniel Graham</p>
             <p className="price-card__lead">
-              <span className="rate-amt">$2,500</span> fixed, 5 business days
+              <span className="rate-amt">{SERVICES.sprint.priceLabel}</span> one time · {SERVICES.sprint.duration}
             </p>
-            <p className="muted">Inventory, approved fixes in your accounts, caps and alerts, and a before-and-after report.</p>
+            <ul>{SPRINT_DELIVERABLES.map((item) => <li key={item}>{item}</li>)}</ul>
+            <p className="muted">Limited to the systems and workflows agreed at kickoff. Excludes ongoing monitoring, new application builds, and changes you have not approved. Provider and third-party fees stay with your accounts.</p>
+            <p><Link to="/trust">Review access and production change controls</Link> · <Link to="/evidence">See sample deliverables</Link></p>
             <div className="hero-actions">
               <a className="btn btn-primary" {...sprintCheckoutProps("consult-pricing")}>{SPRINT_BUY_LABEL}</a>
             </div>
@@ -140,8 +139,9 @@ export default function Consult() {
         </div>
       </section>
 
-      <FixedPriceOffers from="consult" />
-      <Certifications />
+      <section className="section section-alt" id="credentials">
+        <div className="container"><AuthorCard linked /></div>
+      </section>
 
       <section className="section" id="faq">
         <div className="container">
@@ -155,23 +155,23 @@ export default function Consult() {
       <section className="section section-alt">
         <div className="container cta-split">
           <div>
-            <div className="eyebrow">Free, 30 minutes</div>
+            <div className="eyebrow">Free AI Spend Assessment</div>
             <h2 className="display" style={{ fontSize: "clamp(2.2rem, 5vw, 3.6rem)" }}>
-              Bring last month’s bill.
+              Start with your spend range.
               <br />
-              <em>Leave knowing where it went.</em>
+              <em>Find out where to look first.</em>
             </h2>
             <p className="lede">
-              We look at your bill and your stack and tell you where the waste most likely is, and whether the sprint will pay
-              for itself. If it won’t, we say so.
+              Tell us what you run, roughly what it costs, and where you’re seeing problems. We’ll review whether the sprint is a fit.
             </p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href={TRIAGE_SCHEDULE_URL} data-ph-cta="triage" data-ph-from="consult-final">
-                {BOOK_CTA_LABEL}
+              <a className="btn btn-primary" {...assessmentLinkProps("consult-final")}>
+                {ASSESSMENT_LABEL}
               </a>
               <a className="btn btn-outline" href={`tel:${CONSULT_TEL}`}>
                 Call {CONSULT_DISPLAY}
               </a>
+              <a href={TRIAGE_SCHEDULE_URL} data-ph-cta="triage" data-ph-from="consult-final">Book a consultation</a>
             </div>
           </div>
           <div className="frame consult-frame">

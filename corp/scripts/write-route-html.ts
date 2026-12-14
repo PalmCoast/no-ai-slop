@@ -6,7 +6,7 @@ import { createServer } from "vite";
 import { ViteNodeRunner } from "vite-node/client";
 import { installSourcemapsSupport } from "vite-node/source-map";
 import { ViteNodeServer } from "vite-node/server";
-import { applyRouteHtml, NOT_FOUND_SEO, PAGE_SEO, sitemapIndexXml, sitemapXml } from "../shared/seo.ts";
+import { applyRouteHtml, ENTERPRISE_PAGE_SEO, NOT_FOUND_SEO, PAGE_SEO, sitemapIndexXml, sitemapXml } from "../shared/seo.ts";
 import { AEO_PAGES, RETIRED_AEO_PAGES } from "../shared/aeo.ts";
 import { BUILD_FIRST_PAGES } from "../shared/buildFirst.ts";
 import { CONSULT_COMPARE_PAGES, RETIRED_CONSULT_PATHS } from "../shared/consultCompare.ts";
@@ -145,6 +145,10 @@ writeFileSync(
     "/audit/ /consult 301!",
     "/triage /triage/index.html 200!",
     "/triage/ /triage/index.html 200!",
+    ...ENTERPRISE_PAGE_SEO.flatMap(({ path }) => [
+      `${path} ${path}/index.html 200!`,
+      `${path}/ ${path}/index.html 200!`,
+    ]),
     // 2026-11-26: exact /questions and freight paths only. Retired /questions/* slugs above stay 301 to /consult.
     "/questions https://firstdeploy.ai/questions/ 301!",
     "/questions/ https://firstdeploy.ai/questions/ 301!",

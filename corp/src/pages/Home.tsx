@@ -9,6 +9,9 @@ import {
   sprintCheckoutProps,
 } from "../../shared/brand";
 import { HOME_FAQS } from "../../shared/faqs";
+import { ASSESSMENT_LABEL, SERVICES, assessmentLinkProps } from "../../shared/commercial";
+import { DANIEL_VERIFIED_TRAINING } from "../../shared/author";
+import FinOpsCalculator from "../components/FinOpsCalculator";
 import "./home.css";
 
 const DELIVERABLES = [
@@ -46,16 +49,14 @@ export default function Home() {
       <section className="sh-hero" aria-labelledby="sh-headline">
         <div className="container sh-hero-grid">
           <div className="sh-intro">
-            <p className="sh-label"><span /> AI ops for funded teams · 30–200 people</p>
+            <p className="sh-label"><span /> AI FinOps &amp; Agent Reliability</p>
             <h1 id="sh-headline">{HOME_H1}</h1>
             <p className="sh-lede">{HOME_LEDE}</p>
             <div className="sh-actions">
-              <BuySprint from="home-hero" />
-              <a className="sh-link" href="/send-your-bill/?from=home-hero" data-ph-cta="send-bill" data-ph-from="home-hero">
-                Get a free bill review
-              </a>
+              <a className="sh-buy" {...assessmentLinkProps("home-hero")}>{ASSESSMENT_LABEL} <span aria-hidden="true">→</span></a>
+              <a className="sh-link" href="/consult" data-ph-cta="sprint-details" data-ph-from="home-hero">Explore the $2,500 sprint</a>
             </div>
-            <p className="sh-fine">One-time payment via Stripe. No retainer required.</p>
+            <p className="sh-fine">Fixed pricing. Scoped access. You approve every production change.</p>
           </div>
 
           <aside className="sh-offer" aria-label="Sprint at a glance">
@@ -65,14 +66,16 @@ export default function Home() {
             <ol className="sh-offer-list" aria-label="Sprint milestones">
               {TIMELINE.map(({ day, title }) => <li key={day}><span>{day}</span><strong>{title}</strong></li>)}
             </ol>
-            <p>Five business days from kickoff</p>
+            <p>{SERVICES.sprint.duration}</p>
+            <p>No retainer required.</p>
+            <a className="sh-link" {...sprintCheckoutProps("home-hero")}>{SPRINT_BUY_LABEL} ↗</a>
           </aside>
         </div>
       </section>
 
       <div className="sh-proof">
         <div className="container sh-proof-inner">
-          <p><strong>70+</strong> live AI apps in production</p>
+          <p><strong>Customer approval</strong> before production changes</p>
           <p><strong>20+ years</strong> in enterprise IT and telecom</p>
           <p><Link to="/about"><strong>Daniel Graham</strong> · founder and hands-on operator</Link></p>
         </div>
@@ -80,8 +83,8 @@ export default function Home() {
 
       <section className="sh-section sh-light" id="work" aria-labelledby="sh-scope">
         <div className="container">
-          <p className="sh-label">01 / Scope</p>
-          <h2 id="sh-scope">What your team gets</h2>
+          <p className="sh-label">01 / Operational problems</p>
+          <h2 id="sh-scope">Where agent spend gets out of hand</h2>
           <div className="sh-deliverables">
             {DELIVERABLES.map(({ title, body }, i) => (
               <article key={title}>
@@ -98,10 +101,35 @@ export default function Home() {
         </div>
       </section>
 
+      <FinOpsCalculator />
+
+      <section className="sh-section sh-light" id="pricing" aria-labelledby="sh-services">
+        <div className="container">
+          <p className="sh-label">02 / Services</p>
+          <h2 id="sh-services">Assess, stabilize, then keep it running.</h2>
+          <div className="sh-deliverables">
+            {Object.entries(SERVICES).map(([key, service]) => (
+              <article key={key}>
+                <span>{service.priceLabel}{key === "sprint" ? " one time" : ""}</span>
+                <h3>{service.name}</h3>
+                <p>{service.summary}</p>
+                {key === "assessment" ? (
+                  <a className="sh-link" {...assessmentLinkProps("home-pricing")}>Start the assessment</a>
+                ) : (
+                  <a className="sh-link" href={service.path} data-ph-cta={`${key}-details`} data-ph-from="home-pricing">
+                    {key === "sprint" ? "See sprint scope" : "See retainer scope"}
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="sh-section sh-timeline" id="how-it-works" aria-labelledby="sh-how">
         <div className="container sh-split">
           <div>
-            <p className="sh-label">02 / Process</p>
+            <p className="sh-label">03 / Process</p>
             <h2 id="sh-how">Five business days, from kickoff to handoff.</h2>
             <p>{SPRINT_NEXT_STEP}</p>
           </div>
@@ -116,10 +144,41 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="sh-section sh-light" aria-labelledby="sh-evidence">
+        <div className="container sh-split">
+          <div><p className="sh-label">04 / Evidence</p><h2 id="sh-evidence">See what a handoff looks like.</h2></div>
+          <div>
+            <p>Review sample deliverables and the methodology we use to compare cost and reliability before and after a change. Samples are illustrative, not customer results.</p>
+            <a className="sh-link" href="/evidence" data-ph-cta="evidence" data-ph-from="home">See evidence and sample reports</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="sh-section sh-timeline" aria-labelledby="sh-trust">
+        <div className="container sh-split">
+          <div><p className="sh-label">05 / Trust</p><h2 id="sh-trust">You stay in control of production.</h2></div>
+          <div>
+            <p>We start with scoped access you can revoke. We agree on production changes and a rollback path with your team before implementation.</p>
+            <a className="sh-link" href="/trust">Review Trust &amp; Security</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="sh-section sh-light" aria-labelledby="sh-founder">
+        <div className="container sh-split">
+          <div><p className="sh-label">06 / Founder</p><h2 id="sh-founder">Work directly with Daniel Graham.</h2></div>
+          <div>
+            <p>AgentHive reports more than 20 years of enterprise IT and telecommunications experience for Daniel. He leads the assessment, implementation, and handoff.</p>
+            <p><a className="sh-link" href={DANIEL_VERIFIED_TRAINING.url}>Verify: {DANIEL_VERIFIED_TRAINING.name}</a></p>
+            <a className="sh-link" href="/about">About the founder</a>
+          </div>
+        </div>
+      </section>
+
       <section className="sh-section sh-light" id="faq" aria-labelledby="sh-faq">
         <div className="container sh-split">
           <div>
-            <p className="sh-label">03 / Details</p>
+            <p className="sh-label">07 / Details</p>
             <h2 id="sh-faq">Before you buy</h2>
             <a className="sh-link" href="/consult">Read the full sprint scope</a>
           </div>
@@ -131,18 +190,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sh-section sh-close" id="pricing" aria-labelledby="sh-price">
+      <section className="sh-section sh-close" aria-labelledby="sh-price">
         <div className="container sh-split">
           <div>
-            <p className="sh-label">The sprint · {SPRINT_PRICE} one time</p>
+            <p className="sh-label">Start here · Free assessment</p>
             <h2 id="sh-price">Know what you’re paying for.</h2>
           </div>
           <div>
-            <p>Buy when you’re ready. If you want a second opinion first, send a redacted AI bill under a mutual NDA.</p>
+            <p>Tell us what’s running and what it costs. If you already know the sprint is right for you, buy it directly.</p>
+            <div className="sh-actions">
+              <a className="sh-buy" {...assessmentLinkProps("home-close")}>{ASSESSMENT_LABEL}</a>
+            </div>
             <div className="sh-actions">
               <BuySprint from="home-close" />
               <a className="sh-link" href="/send-your-bill/?from=home-close" data-ph-cta="send-bill" data-ph-from="home-close">
-                Get a free bill review
+                Request a bill-only review
               </a>
             </div>
           </div>

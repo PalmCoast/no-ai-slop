@@ -50,17 +50,14 @@ describe("per-route SEO", () => {
     expect(about).toContain("<h1 class=\"display\">About AgentHive Inc</h1>");
     expect(about).not.toContain("@agenthiveinc.com");
     expect(home).toContain('id="route-home"');
-    expect(home).toContain("First Deploy");
-    expect(home).toContain("70+ live AI apps in production");
-    expect(home).toContain("funded");
+    expect(home).toContain("AI FinOps");
+    expect(home).not.toContain("70+ live AI apps in production");
     expect(home).not.toMatch(/field operations|dirt, plants|HVAC|plumb|roofing|Flagler|Volusia/i);
     expect(home).not.toMatch(/href="\/picks\/"|AI Ad Sprint|RAM &amp; rig|\$75|\$150 |\$2,000|whop/i);
     expect(home).toContain('href="/go/sprint?from=home-prerender"');
-    expect(home).toContain('href="/send-your-bill/?from=home-prerender"');
+    expect(home).toContain('href="/assessment"');
     expect(home).toContain("$2,500");
-    expect(home).toContain(
-      'Products: <a href="https://firstdeploy.ai">First Deploy AI</a> · <a href="/consult">Agent Audit &amp; Stabilization Sprint</a> · <a href="/concierge">Fractional AI Ops Retainer</a> · <a href="https://firstdeploy.ai/freight-ops-ai-agent/">Freight Ops AI Agent</a> · <a href="https://burnbook.firstdeploy.ai/">Burn Book</a> · <a href="https://cardbutler.firstdeploy.ai/">Card Butler</a>',
-    );
+    expect(home).not.toContain("Products:");
     expect(about).toContain("tel:+13203356186");
     expect(about).not.toMatch(/calendly/i);
     const consult = applyRouteHtml(shell, PAGE_SEO.find((page) => page.path === "/consult")!);
@@ -68,7 +65,7 @@ describe("per-route SEO", () => {
     expect(consult).toContain('rel="canonical" href="https://agenthiveinc.com/consult"');
     expect(consult).toContain("<h1 class=\"display\">Cut agent spend and stop the loops. $2,500, 5 business days.</h1>");
     expect(consult).toContain('href="/go/sprint?from=consult-prerender"');
-    expect(consult).toContain("calendar.google.com/calendar/appointments/");
+    expect(consult).toContain('href="/assessment"');
     expect(consult).toContain("five business days start at kickoff");
     expect(consult).not.toMatch(/\$75|\$150|\$1,250/);
     expect(consult).toContain("https://agenthiveinc.com/concierge");
@@ -76,13 +73,14 @@ describe("per-route SEO", () => {
     expect(concierge).toContain('id="route-concierge"');
     expect(concierge).toContain('rel="canonical" href="https://agenthiveinc.com/concierge"');
     expect(concierge).toContain('property="og:url" content="https://agenthiveinc.com/concierge"');
-    expect(concierge).toContain('property="og:title" content="Fractional AI Ops Retainer, $3,500/mo | AgentHive Inc"');
+    expect(concierge).toContain('property="og:title" content="Fractional AI Operations Retainer, $3,500/mo | AgentHive Inc"');
     expect(concierge).not.toContain("/go/retainer");
-    expect(concierge).toContain("/triage?from=concierge-prerender-retainer");
+    expect(concierge).toContain('href="/assessment"');
     expect(concierge).not.toContain("https://buy.stripe.com/6oUeVd7YM3qH0Ylbuq2ZO1u");
     expect(concierge).toContain("$3,500/mo");
     expect(concierge).not.toContain("$2,000");
-    expect(concierge).toContain("funded teams");
+    expect(concierge).toContain("written service agreement");
+    expect(concierge).not.toMatch(/month to month|cancel any month|first 3 months/i);
     expect(concierge).not.toMatch(/Slack|owners|didn’t stick/);
     expect(JSON.stringify(jsonLdFor(PAGE_SEO.find((page) => page.path === "/concierge")!))).not.toMatch(/Slack|owners/);
     expect(concierge).not.toMatch(/Holistic Consulting|SmallBizStrategy|iternal\.ai/);
@@ -106,7 +104,7 @@ describe("per-route SEO", () => {
     </head><body><div id="root"></div></body></html>`;
     const pages = PAGE_SEO.map((page) => applyRouteHtml(shell, page));
     const hashes = pages.map((html) => createHash("sha256").update(html).digest("hex"));
-    const ids = pages.map((html) => html.match(/id="route-[a-z]+"/)?.[0]);
+    const ids = pages.map((html) => html.match(/id="route-[a-z-]+"/)?.[0]);
     expect(new Set(hashes).size).toBe(PAGE_SEO.length);
     expect(new Set(ids).size).toBe(PAGE_SEO.length);
     expect(pages[0]).toContain("Buy the sprint — $2,500");
@@ -118,10 +116,10 @@ describe("per-route SEO", () => {
     expect(pages[0]).not.toContain("1" + ",750");
     expect(pages[0]).not.toContain("$" + "250/mo");
     expect(stripFreightPrice(pages.join(""))).not.toMatch(/\$1,?500\s*\/\s*mo|firstdeploy\.dev/);
-    expect(pages[1]).toContain("Palm Coast, FL");
+    expect(pages[PAGE_SEO.findIndex(({ path }) => path === "/about")]).toContain("Palm Coast, FL");
     expect(pages.join("")).not.toContain("32137");
     expect(pages.join("")).not.toContain("Barrington");
-    expect(pages[2]).toContain("briefing");
+    expect(pages[PAGE_SEO.findIndex(({ path }) => path === "/buzz")]).toContain("briefing");
     expect(pages.join("")).not.toMatch(/14 apps|\$70k|coltsinsider@gmail/i);
   });
 
@@ -156,7 +154,7 @@ describe("per-route SEO", () => {
 
   it("keeps gmail off llms.txt contact and prefers custom product domains", () => {
     const txt = readFileSync(join(corpRoot, "public/llms.txt"), "utf8");
-    expect(txt).not.toMatch(/mailto:|daniel@agenthiveinc\.com/);
+    expect(txt).toContain("daniel@agenthiveinc.com");
     expect(txt).not.toMatch(/coltsinsider@gmail\.com/);
     expect(txt).toContain("https://flick.firstdeploy.ai/");
     expect(txt).not.toContain("https://agenthiveinc.com/picks/");
@@ -169,7 +167,7 @@ describe("per-route SEO", () => {
     expect(txt).toContain("https://agenthiveinc.com/disclosure");
     expect(txt).toContain("https://firstdeploy.ai/");
     expect(txt).not.toMatch(/\/go\/(sprint|retainer)/);
-    expect(txt).toContain("invoiced after the call");
+    expect(txt).toContain("written service agreement");
     expect(txt).not.toContain("https://agenthiveinc.com/ads)");
     expect(txt).not.toContain("$297 one time");
     expect(txt).toContain("+1 320-335-6186");
@@ -177,8 +175,8 @@ describe("per-route SEO", () => {
     expect(txt).not.toContain("1" + ",750");
     expect(txt).not.toContain("$" + "250/mo");
     expect(txt).toContain("IndexNow");
-    expect(txt).toContain("funded teams of 30 to 200");
-    expect(txt).toContain("70+ live AI apps in production");
+    expect(txt).toContain("funded technology teams with 30 to 200 people");
+    expect(txt).not.toContain("70+ live AI apps in production");
     expect(txt).not.toMatch(/\$75(?![\d,])|\$150(?![\d,])|\$2,000|10-hour pack|burn-audit/);
     expect(txt).toContain("https://agenthiveinc.com/concierge");
     expect(txt).not.toMatch(/whop\.com/i);
@@ -186,7 +184,7 @@ describe("per-route SEO", () => {
     expect(txt).toContain("https://firstdeploy.ai");
     expect(txt).toContain("https://agenthiveinc.com/consult");
     expect(txt).not.toMatch(/agenthive\.io|agenthive\.co\b|insurance|QpiAI/i);
-    expect(txt).toContain("AgentHive Inc · Palm Coast, FL · firstdeploy.ai");
+    expect(txt).toContain("First Deploy AI (firstdeploy.ai) is an AgentHive service brand");
   });
 
   it("keeps sitemap.xml to agenthiveinc.com HTML routes only", () => {
@@ -213,6 +211,7 @@ describe("per-route SEO", () => {
       "https://agenthiveinc.com/audit</loc>",
       "https://agenthiveinc.com/audit/</loc>",
       "https://agenthiveinc.com/triage",
+      "https://agenthiveinc.com/assessment/thanks",
       "https://agenthiveinc.com/ads</loc>",
       "https://agenthiveinc.com/ads/</loc>",
       "https://agenthiveinc.com/ads/thanks",
@@ -305,7 +304,7 @@ describe("per-route SEO", () => {
     expect(redirects).toContain('from = "/freight-ops-ai-agent"');
     expect(consult).not.toMatch(/live this week|or you don.t pay|guarantee/i);
     for (const href of [
-      "/triage",
+      "/assessment",
       "tel:+13203356186",
     ]) expect(consult).toContain(href);
     expect(consult).not.toContain("/go/triage");
@@ -392,11 +391,10 @@ describe("homepage structured data", () => {
     expect(services).toHaveLength(1);
     expect(services[0]?.offers).toMatchObject({ price: "2500.00", priceCurrency: "USD", url: "https://agenthiveinc.com/go/sprint" });
     const person = home["@graph"].find((n) => n["@type"] === "Person")!;
-    const creds = person.hasCredential as Record<string, unknown>[];
-    expect(creds.length).toBeGreaterThanOrEqual(13);
+    expect(person.hasCredential).toMatchObject({ name: "Google Cloud Agent Governance and Security skill badge" });
     const json = JSON.stringify(home);
     expect(json).toContain("skills.google/public_profiles/c4f723a3-ba92-44f1-bca0-4a4a4e62e825");
-    expect(json).toContain("huggingface.co/datasets/agents-course/certificates");
+    expect(json).not.toContain("huggingface.co/datasets/agents-course/certificates");
     expect(json).not.toMatch(/OpenAI Academy|Cisco|SAFe|\$70k|14 apps|guarantee/i);
     expect(json).toContain("What happens after I pay?");
   });

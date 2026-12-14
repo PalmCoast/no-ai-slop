@@ -66,7 +66,7 @@ describe("/picks storefront", () => {
     expect(sitemapXml()).not.toContain("<loc>https://agenthiveinc.com/picks/</loc>");
     expect(llms).not.toContain("https://agenthiveinc.com/picks/");
     expect(layout).not.toMatch(/PICKS_PATH/);
-    expect(layout).toContain('rel="sponsored noopener"');
+    expect(layout).not.toContain("BROOMS_URL");
     expect(ram).toContain('href="/picks/"');
     expect(routes).not.toContain('"/picks /picks/index.html 200!"');
     expect(routes).toContain('["/picks", "https://brooms.ai/collections/black-friday"]');

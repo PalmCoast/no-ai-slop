@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BUZZ_SEED, scrubBuzzEdition, type BuzzEdition } from "../../shared/buzz-seed";
+import { ASSESSMENT_LABEL, assessmentLinkProps } from "../../shared/commercial";
 
 export default function Buzz() {
   const [edition, setEdition] = useState<BuzzEdition>(() => scrubBuzzEdition(BUZZ_SEED));
@@ -23,7 +24,7 @@ export default function Buzz() {
       <div className="container">
         <div className="buzz-hero">
           <div>
-            <div className="eyebrow">Weekly AI and infra briefing</div>
+            <div className="eyebrow">AgentHive research · AI infrastructure and operations</div>
             <h1 className="display" style={{ fontSize: "clamp(2.2rem, 5vw, 3.8rem)" }}>
               The Buzz
             </h1>
@@ -75,6 +76,11 @@ export default function Buzz() {
         <p className="muted" style={{ marginTop: 24 }}>
           {edition.hiveNote}
         </p>
+        <aside className="panel" style={{ marginTop: 24 }}>
+          <h2>Apply this to your own AI workload</h2>
+          <p>Start with the <a href="/ai-finops">AI FinOps guide</a>, or share your spend range and the workflow you want to understand.</p>
+          <a className="btn btn-primary" {...assessmentLinkProps("buzz-research")}>{ASSESSMENT_LABEL}</a>
+        </aside>
       </div>
     </section>
   );
