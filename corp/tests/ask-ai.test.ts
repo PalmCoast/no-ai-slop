@@ -55,12 +55,12 @@ describe("Ask AI bar", () => {
     }
   });
 
-  it("keeps the bar off /concierge and on the homepage", () => {
+  it("keeps the bar on explainer pages and off the homepage and retainer", () => {
     const concierge = readFileSync(join(corpRoot, "src/pages/Concierge.tsx"), "utf8");
     const home = readFileSync(join(corpRoot, "src/pages/Home.tsx"), "utf8");
     const aeo = readFileSync(join(corpRoot, "src/pages/AeoPage.tsx"), "utf8");
     expect(concierge).not.toMatch(/AskAiBar/);
-    expect(home).toMatch(/AskAiBar/);
+    expect(home).not.toMatch(/AskAiBar/);
     expect(aeo).toMatch(/AskAiBar/);
     const bar = readFileSync(join(corpRoot, "src/components/AskAiBar.tsx"), "utf8");
     expect(bar).not.toMatch(/Optional research aid|does not index this site/);

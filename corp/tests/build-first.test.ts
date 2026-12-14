@@ -60,8 +60,12 @@ describe("build-first search pages (MAR-9)", () => {
     }
   });
 
-  it("links the pages from the homepage", () => {
+  it("keeps the build-first guides discoverable through the footer, without a homepage pitch", () => {
     const home = render("/");
-    for (const page of BUILD_FIRST_PAGES) expect(home).toContain(`href="${page.path}"`);
+    const [main, footer] = home.split("<footer");
+    const guide = BUILD_FIRST_PAGES[0];
+    expect(footer).toContain(`href="${guide.path}"`);
+    for (const page of BUILD_FIRST_PAGES) expect(main).not.toContain(`href="${page.path}"`);
+    for (const page of BUILD_FIRST_PAGES.slice(1)) expect(render(guide.path)).toContain(`href="${page.path}"`);
   });
 });

@@ -308,11 +308,12 @@ describe("per-route SEO", () => {
       "/triage",
       "tel:+13203356186",
     ]) expect(consult).toContain(href);
-    // 2026-12-08: /consult triage CTAs open /triage directly; the /go/triage route itself stays.
     expect(consult).not.toContain("/go/triage");
-    expect(consult).not.toMatch(/\/go\/(sprint|retainer)/);
+    expect(consult).not.toContain("/go/retainer");
+    expect(consult).toContain('href="/go/sprint?from=consult-hero" data-product="sprint2500"');
+    expect(consult).toContain('href="/go/sprint?from=consult-pricing" data-product="sprint2500"');
     expect(consult).toContain('data-ph-cta="triage"');
-    expect(consult).not.toContain("https://calendar.google.com/calendar/appointments/");
+    expect(consult).toContain("https://calendar.google.com/calendar/appointments/");
     for (const old of ["https://buy.stripe.com/fZufZh92Qf9p5eB2XU2ZO1h", "https://buy.stripe.com/eVq9ATbaY6CT6iF7ea2ZO1g", "https://buy.stripe.com/7sY9ATenabXd7mJ7ea2ZO1i", "/go/ads-sprint"]) {
       expect(consult).not.toContain(old);
     }
@@ -382,13 +383,14 @@ describe("city-only address", () => {
 });
 
 
-describe("2026-11-30 SEO/AEO batch", () => {
-  it("home JSON-LD has Organization, Person with credentials, three Services and an FAQPage", async () => {
-    const { jsonLdFor, PAGE_SEO } = await import("../shared/seo");
+describe("homepage structured data", () => {
+  it("includes the organization, credentials, the single featured service and its FAQ", () => {
     const home = jsonLdFor(PAGE_SEO.find((p) => p.path === "/")!) as { "@graph": Record<string, unknown>[] };
     const types = home["@graph"].map((n) => n["@type"]);
     expect(types).toEqual(expect.arrayContaining(["Organization", "LocalBusiness", "Person", "WebSite", "Service", "FAQPage"]));
-    expect(types.filter((t) => t === "Service")).toHaveLength(3);
+    const services = home["@graph"].filter((node) => node["@type"] === "Service");
+    expect(services).toHaveLength(1);
+    expect(services[0]?.offers).toMatchObject({ price: "2500.00", priceCurrency: "USD", url: "https://agenthiveinc.com/go/sprint" });
     const person = home["@graph"].find((n) => n["@type"] === "Person")!;
     const creds = person.hasCredential as Record<string, unknown>[];
     expect(creds.length).toBeGreaterThanOrEqual(13);
@@ -396,8 +398,6 @@ describe("2026-11-30 SEO/AEO batch", () => {
     expect(json).toContain("skills.google/public_profiles/c4f723a3-ba92-44f1-bca0-4a4a4e62e825");
     expect(json).toContain("huggingface.co/datasets/agents-course/certificates");
     expect(json).not.toMatch(/OpenAI Academy|Cisco|SAFe|\$70k|14 apps|guarantee/i);
-    expect(json).toContain('"price":"0.00"');
-    expect(json).toContain('"price":"2500.00"');
-    expect(json).toContain('"price":"3500.00"');
+    expect(json).toContain("What happens after I pay?");
   });
 });

@@ -73,10 +73,10 @@ describe("prototype lead capture", () => {
     expect(calls[0].body.attachments[0]).toMatchObject({ content_id: "sig-banner", content_disposition: "inline" });
     vi.unstubAllEnvs();
   });
-  it("wires the hero form, honeypot, /triage page and Calendly signal", () => {
+  it("keeps the existing prototype intake available from /triage without featuring it on the homepage", () => {
     const home = read("src/pages/Home.tsx");
-    expect(home).toContain("data-proto-hero");
-    expect(home).toContain('name="website_confirm"');
+    expect(home).not.toContain("data-proto-hero");
+    expect(read("src/pages/Triage.tsx")).toContain('id="proto-triage"');
     const js = read("public/assets/proto.js");
     for (const ev of ["hero_email_captured", "triage_scope_submitted", "triage_call_booked", "calendly.event_scheduled", "Lock In My Free Build"]) expect(js).toContain(ev);
     expect(js).toContain('source: "client"');

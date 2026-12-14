@@ -54,6 +54,7 @@ const GUIDE_LINKS = [
   { href: "https://firstdeploy.ai/claude-code-team-spend/", label: "Claude Code team spend" },
   { href: "https://firstdeploy.ai/cursor-team-ai-spend/", label: "Cursor team spend" },
   { href: "https://firstdeploy.ai/ai-routine-drift-and-loops/", label: "Routine drift and loops" },
+  { href: "/website-redesign-see-it-before-you-pay", label: "Website rebuild guides" },
 ];
 
 function LiveDemo({ className = "" }: { className?: string }) {

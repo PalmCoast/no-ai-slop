@@ -66,7 +66,7 @@ export function sprintCheckoutProps(from: string) {
 }
 export const HOME_H1 = "Stop paying for AI runs you don’t need.";
 export const HOME_LEDE = "We find where your agents waste money, fix the highest-impact problems in your accounts, and show you what changed.";
-export const HOME_DESCRIPTION = "Buy a $2,500 fixed-price sprint for teams already running AI agents. In five business days from kickoff, get approved fixes, spend controls, and a before-and-after report.";
+export const HOME_DESCRIPTION = "Buy the $2,500 AI Agent Audit & Stabilization Sprint. Get approved fixes, spend controls and a before-and-after report in five business days from kickoff.";
 /** Legacy names kept so older imports compile; they now point at the sprint. */
 export const FD_AUDIT_STRIPE_URL = SPRINT_STRIPE_URL;
 export const FD_AUDIT_URL = HIVE_CONSULT_PATH;
