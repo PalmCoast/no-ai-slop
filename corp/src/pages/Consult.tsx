@@ -6,16 +6,13 @@ import FixedPriceOffers from "../components/FixedPriceOffers";
 import { CONSULT_FAQS } from "../../shared/faqs";
 import {
   BOOK_CTA_LABEL,
-  triageDirectLinkProps,
-  triageLinkProps,
   CONSULT_DISPLAY,
   CONSULT_TEL,
-  FD_NAME,
-  FD_URL,
-  INVOICE_LINE,
-  TRIAGE_CTA_LABEL,
+  SPRINT_BUY_LABEL,
+  SPRINT_NEXT_STEP,
+  sprintCheckoutProps,
+  TRIAGE_SCHEDULE_URL,
 } from "../../shared/brand";
-import { LADDER_HTML } from "../../shared/b2bCopy";
 import { CONCIERGE_NAME, CONCIERGE_PATH, CONCIERGE_PRICE } from "../../shared/concierge";
 
 const FIXES = [
@@ -69,8 +66,8 @@ export default function Consult() {
             and seats, fixes what is burning money in your accounts, and hands back a before-and-after report.
           </p>
           <div className="hero-actions">
-            <a className="btn btn-primary" {...triageDirectLinkProps("consult-hero")}>
-              {TRIAGE_CTA_LABEL}
+            <a className="btn btn-primary" {...sprintCheckoutProps("consult-hero")}>
+              {SPRINT_BUY_LABEL}
             </a>
           </div>
           <BillForm from="consult-hero" />
@@ -119,51 +116,22 @@ export default function Consult() {
         <div className="container">
           <div className="section-head">
             <h2>Pricing</h2>
-            <p>Three steps, one price each. No hours to track.</p>
+            <p>One fixed-price sprint. No retainer required.</p>
           </div>
           <article className="price-card" id="rates">
             <p className="eyebrow">Work with Daniel Graham</p>
             <p className="price-card__lead">
               <span className="rate-amt">$2,500</span> fixed, 5 business days
             </p>
-            <ul className="price-card__rows">
-              <li>
-                <span>
-                  Architecture &amp; Spend Triage
-                  <small className="muted"> 30 minutes. Where the money is most likely going, and whether the sprint pays for itself.</small>
-                </span>
-                <strong>Free</strong>
-                <a className="btn btn-outline" {...triageLinkProps("consult-offers")}>
-                  Book →
-                </a>
-              </li>
-              <li>
-                <span>
-                  Agent Audit &amp; Stabilization Sprint
-                  <small className="muted"> Inventory, fixes in your accounts, caps and alerts, before-and-after report.</small>
-                </span>
-                <strong>$2,500</strong>
-                <a className="btn btn-primary" {...triageDirectLinkProps("ah-consult-pricing-sprint")}>
-                  {TRIAGE_CTA_LABEL}
-                </a>
-              </li>
-              <li>
-                <span>
-                  {CONCIERGE_NAME}
-                  <small className="muted"> Monitoring of spend and failures, 1-business-day response, monthly report, async help.</small>
-                </span>
-                <strong>{CONCIERGE_PRICE}</strong>
-                <a className="btn btn-outline" {...triageDirectLinkProps("ah-consult-pricing-retainer")}>
-                  {TRIAGE_CTA_LABEL}
-                </a>
-              </li>
-            </ul>
-            <p className="fine">{INVOICE_LINE} The retainer is month to month.</p>
+            <p className="muted">Inventory, approved fixes in your accounts, caps and alerts, and a before-and-after report.</p>
+            <div className="hero-actions">
+              <a className="btn btn-primary" {...sprintCheckoutProps("consult-pricing")}>{SPRINT_BUY_LABEL}</a>
+            </div>
+            <p className="fine">{SPRINT_NEXT_STEP}</p>
           </article>
           <div className="continuity-bridge">
             <p>
-              Want someone watching it every month? See the <Link to={CONCIERGE_PATH}>{CONCIERGE_NAME}</Link>. The same
-              ladder runs on <a href={FD_URL}>{FD_NAME}</a>.
+              Want someone watching it every month? See the <Link to={CONCIERGE_PATH}>{CONCIERGE_NAME}</Link>.
             </p>
             <Link className="btn btn-outline" to={CONCIERGE_PATH}>
               See the retainer
@@ -173,18 +141,6 @@ export default function Consult() {
       </section>
 
       <FixedPriceOffers from="consult" />
-
-      <section className="section" id="ladder">
-        <div className="container cx">
-          <div dangerouslySetInnerHTML={{ __html: LADDER_HTML }} />
-          <p>
-            <a href="/send-your-bill" data-ph-cta="send-bill" data-ph-from="consult-ladder">
-              Send your AI bill for a free teardown
-            </a>
-          </p>
-        </div>
-      </section>
-
       <Certifications />
 
       <section className="section" id="faq">
@@ -210,7 +166,7 @@ export default function Consult() {
               for itself. If it won’t, we say so.
             </p>
             <div className="hero-actions">
-              <a className="btn btn-primary" {...triageLinkProps("consult-final")}>
+              <a className="btn btn-primary" href={TRIAGE_SCHEDULE_URL} data-ph-cta="triage" data-ph-from="consult-final">
                 {BOOK_CTA_LABEL}
               </a>
               <a className="btn btn-outline" href={`tel:${CONSULT_TEL}`}>

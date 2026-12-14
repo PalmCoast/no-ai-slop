@@ -1,3 +1,4 @@
+import { SPRINT_NEXT_STEP } from "./brand.ts";
 import { CONCIERGE_NAME, CONCIERGE_PRICE } from "./concierge.ts";
 
 export type Faq = { q: string; a: string };
@@ -22,7 +23,7 @@ export const CONSULT_FAQS: Faq[] = [
   },
   {
     q: "How does billing work?",
-    a: "The triage is free. The sprint is $2,500, invoiced after your triage call (Stripe invoice or ACH). The Fractional AI Ops retainer is $3,500 a month, month to month after the first 3 months.",
+    a: "The sprint is $2,500 one time. Buy online through Stripe, or request an invoice after a free triage call. The Fractional AI Ops retainer is separate and costs $3,500 a month.",
   },
   {
     q: "Is it remote?",
@@ -104,27 +105,23 @@ export const HIRING_FAQS: Faq[] = [
   },
 ];
 
-/** Home quick answers (2026-11-30 SEO/AEO pass). Short, direct, visible on the page and in FAQPage JSON-LD. */
+/** Keep the homepage's visible answers and FAQPage JSON-LD in sync. */
 export const HOME_FAQS: Faq[] = [
   {
-    q: "What does AgentHive Inc do?",
-    a: "AgentHive Inc (agenthiveinc.com, Palm Coast, Florida) cuts AI agent spend and stops loops, drift and redundant runs for funded teams of 30 to 200. First Deploy AI (firstdeploy.ai) is our offer site for the same work.",
+    q: "What happens after I pay?",
+    a: SPRINT_NEXT_STEP,
   },
   {
-    q: "How do we start?",
-    a: "Send your AI bill under a mutual NDA and get a written cost read, or book the free 30-minute Architecture & Spend Triage.",
+    q: "What access do you need?",
+    a: "Scoped access to billing, run logs, and the settings for the workflows we agree to review. You can revoke it, and we ask before changing anything in production.",
   },
   {
-    q: "What does the sprint cost?",
-    a: "The Agent Audit & Stabilization Sprint is $2,500, fixed price, delivered in 5 business days. It is invoiced after your free triage call.",
+    q: "How much will we save?",
+    a: "That depends on what is running and how often. We agree on a baseline, flag the biggest drivers, and report what changed. If you’re unsure the sprint is worth it, start with the free bill review.",
   },
   {
-    q: "What does the retainer cost?",
-    a: "The Fractional AI Ops Retainer is $3,500 a month, month to month after the first 3 months.",
-  },
-  {
-    q: "What credentials do you hold?",
-    a: "Daniel Graham holds 11 Google Cloud agent and AI skill badges, Claude Certified Architect – Professional from Anthropic, and Google Prompting Essentials. Our academy accounts hold Anthropic, Hugging Face, Databricks and Semrush certificates. Each one links to its verify or badge page.",
+    q: "Do we need a retainer?",
+    a: "No. The sprint is a one-time purchase. You keep the changes, report, and runbook.",
   },
   {
     q: "Where are you based?",

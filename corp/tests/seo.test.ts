@@ -51,27 +51,25 @@ describe("per-route SEO", () => {
     expect(about).not.toContain("@agenthiveinc.com");
     expect(home).toContain('id="route-home"');
     expect(home).toContain("First Deploy");
-    expect(home).toContain("IndexMe.lol");
     expect(home).toContain("70+ live AI apps in production");
     expect(home).toContain("funded");
     expect(home).not.toMatch(/field operations|dirt, plants|HVAC|plumb|roofing|Flagler|Volusia/i);
     expect(home).not.toMatch(/href="\/picks\/"|AI Ad Sprint|RAM &amp; rig|\$75|\$150 |\$2,000|whop/i);
-    expect(home).toContain("Book the free 30-minute Architecture & Spend Triage");
+    expect(home).toContain('href="/go/sprint?from=home-prerender"');
+    expect(home).toContain('href="/send-your-bill/?from=home-prerender"');
     expect(home).toContain("$2,500");
-    expect(home).toContain("$3,500/mo");
     expect(home).toContain(
       'Products: <a href="https://firstdeploy.ai">First Deploy AI</a> · <a href="/consult">Agent Audit &amp; Stabilization Sprint</a> · <a href="/concierge">Fractional AI Ops Retainer</a> · <a href="https://firstdeploy.ai/freight-ops-ai-agent/">Freight Ops AI Agent</a> · <a href="https://burnbook.firstdeploy.ai/">Burn Book</a> · <a href="https://cardbutler.firstdeploy.ai/">Card Butler</a>',
     );
-    expect(home).toContain("IndexNow");
     expect(about).toContain("tel:+13203356186");
     expect(about).not.toMatch(/calendly/i);
     const consult = applyRouteHtml(shell, PAGE_SEO.find((page) => page.path === "/consult")!);
     expect(consult).toContain('id="route-consult"');
     expect(consult).toContain('rel="canonical" href="https://agenthiveinc.com/consult"');
     expect(consult).toContain("<h1 class=\"display\">Cut agent spend and stop the loops. $2,500, 5 business days.</h1>");
-    expect(consult).not.toContain("/go/sprint");
-    expect(consult).toContain("/triage?from=consult-prerender-sprint");
-    expect(consult).toContain("invoiced after the call");
+    expect(consult).toContain('href="/go/sprint?from=consult-prerender"');
+    expect(consult).toContain("calendar.google.com/calendar/appointments/");
+    expect(consult).toContain("five business days start at kickoff");
     expect(consult).not.toMatch(/\$75|\$150|\$1,250/);
     expect(consult).toContain("https://agenthiveinc.com/concierge");
     const concierge = applyRouteHtml(shell, PAGE_SEO.find((page) => page.path === "/concierge")!);
@@ -111,8 +109,8 @@ describe("per-route SEO", () => {
     const ids = pages.map((html) => html.match(/id="route-[a-z]+"/)?.[0]);
     expect(new Set(hashes).size).toBe(PAGE_SEO.length);
     expect(new Set(ids).size).toBe(PAGE_SEO.length);
-    expect(pages[0]).toContain("$2,500 Agent Audit &amp; Stabilization Sprint");
-    expect(pages.join("")).not.toMatch(/\/go\/(sprint|retainer)/);
+    expect(pages[0]).toContain("Buy the sprint — $2,500");
+    expect(pages.join("")).not.toContain("/go/retainer");
     expect(pages[0]).not.toContain("https://buy.stripe.com/eVq9ATbaY6CT6iF7ea2ZO1g");
     // COPY.md FAQ "If you spend under about $2,000 a month on AI" is a spend threshold, not the retired $2,000 offer.
     expect(pages.filter((html) => !html.includes('id="route-ads')).join("").replaceAll("under about $2,000 a month", "")).not.toMatch(/\$75 |\$150 |\$2,000|10-hour pack|burn-audit hour/);
@@ -310,11 +308,12 @@ describe("per-route SEO", () => {
       "/triage",
       "tel:+13203356186",
     ]) expect(consult).toContain(href);
-    // 2026-12-08: /consult triage CTAs open /triage directly; the /go/triage route itself stays.
     expect(consult).not.toContain("/go/triage");
-    expect(consult).not.toMatch(/\/go\/(sprint|retainer)/);
+    expect(consult).not.toContain("/go/retainer");
+    expect(consult).toContain('href="/go/sprint?from=consult-hero" data-product="sprint2500"');
+    expect(consult).toContain('href="/go/sprint?from=consult-pricing" data-product="sprint2500"');
     expect(consult).toContain('data-ph-cta="triage"');
-    expect(consult).not.toContain("https://calendar.google.com/calendar/appointments/");
+    expect(consult).toContain("https://calendar.google.com/calendar/appointments/");
     for (const old of ["https://buy.stripe.com/fZufZh92Qf9p5eB2XU2ZO1h", "https://buy.stripe.com/eVq9ATbaY6CT6iF7ea2ZO1g", "https://buy.stripe.com/7sY9ATenabXd7mJ7ea2ZO1i", "/go/ads-sprint"]) {
       expect(consult).not.toContain(old);
     }
@@ -384,13 +383,14 @@ describe("city-only address", () => {
 });
 
 
-describe("2026-11-30 SEO/AEO batch", () => {
-  it("home JSON-LD has Organization, Person with credentials, three Services and an FAQPage", async () => {
-    const { jsonLdFor, PAGE_SEO } = await import("../shared/seo");
+describe("homepage structured data", () => {
+  it("includes the organization, credentials, the single featured service and its FAQ", () => {
     const home = jsonLdFor(PAGE_SEO.find((p) => p.path === "/")!) as { "@graph": Record<string, unknown>[] };
     const types = home["@graph"].map((n) => n["@type"]);
     expect(types).toEqual(expect.arrayContaining(["Organization", "LocalBusiness", "Person", "WebSite", "Service", "FAQPage"]));
-    expect(types.filter((t) => t === "Service")).toHaveLength(3);
+    const services = home["@graph"].filter((node) => node["@type"] === "Service");
+    expect(services).toHaveLength(1);
+    expect(services[0]?.offers).toMatchObject({ price: "2500.00", priceCurrency: "USD", url: "https://agenthiveinc.com/go/sprint" });
     const person = home["@graph"].find((n) => n["@type"] === "Person")!;
     const creds = person.hasCredential as Record<string, unknown>[];
     expect(creds.length).toBeGreaterThanOrEqual(13);
@@ -398,8 +398,6 @@ describe("2026-11-30 SEO/AEO batch", () => {
     expect(json).toContain("skills.google/public_profiles/c4f723a3-ba92-44f1-bca0-4a4a4e62e825");
     expect(json).toContain("huggingface.co/datasets/agents-course/certificates");
     expect(json).not.toMatch(/OpenAI Academy|Cisco|SAFe|\$70k|14 apps|guarantee/i);
-    expect(json).toContain('"price":"0.00"');
-    expect(json).toContain('"price":"2500.00"');
-    expect(json).toContain('"price":"3500.00"');
+    expect(json).toContain("What happens after I pay?");
   });
 });
