@@ -41,6 +41,15 @@ function dropToken(value: string): string {
   return cleaned.replace(/(^|[.!?]\s+)kept\b/g, (_match, lead: string) => `${lead}Kept`);
 }
 
+function isStoryUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return (url.protocol === "https:" || url.protocol === "http:") && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
 export function scrubBuzzEdition(edition: BuzzEdition): BuzzEdition {
   return {
     ...edition,
@@ -57,7 +66,7 @@ export function scrubBuzzEdition(edition: BuzzEdition): BuzzEdition {
         why: dropToken(story.why),
         tags: story.tags.map((tag) => dropToken(tag)).filter(Boolean),
       }))
-      .filter((story) => story.title.length > 0),
+      .filter((story) => story.title.length > 0 && isStoryUrl(story.url)),
   };
 }
 

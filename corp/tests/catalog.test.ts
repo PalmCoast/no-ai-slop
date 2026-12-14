@@ -89,6 +89,13 @@ describe("buzz seed", () => {
     }
   });
 
+  it("only keeps absolute HTTP(S) sources without userinfo", () => {
+    const example = BUZZ_SEED.stories[0];
+    const urls = ["https://example.com/story", "/relative", "file:///article", "https://author@example.com/story"];
+    const stories = urls.map((url) => ({ ...example, url }));
+    expect(scrubBuzzEdition({ ...BUZZ_SEED, stories }).stories.map(({ url }) => url)).toEqual([urls[0]]);
+  });
+
   it("turns a kept-it line into We kept it and never starts a sentence with kept", () => {
     const token = String.fromCharCode(71, 114, 111, 107);
     const edition: BuzzEdition = {
