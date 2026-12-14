@@ -33,7 +33,7 @@
   text-transform: uppercase;
 }
 .sh-label { color: var(--sh-accent); margin-bottom: 1.2rem; }
-.sh-label span {
+.sh-label > span {
   display: inline-block;
   width: .56rem;
   height: .56rem;
@@ -190,6 +190,7 @@
 }
 @media (max-width: 580px) {
   .sh-deliverables, .sh-fit { grid-template-columns: 1fr; }
+  .sh-intro .sh-label { letter-spacing: .025em; }
   .sh-proof-inner { display: grid; }
   .sh-hero .sh-buy { width: 100%; }
 }

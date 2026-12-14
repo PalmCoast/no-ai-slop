@@ -8,7 +8,6 @@ import {
   BILL_FOOTER,
   BILL_FORM_TITLE,
   BILL_H1,
-  BILL_HERO_CTAS_HTML,
   BILL_NDA_CLAUSE,
   BILL_NDA_LABEL,
   BILL_REDACT_HTML,
@@ -22,15 +21,19 @@ import {
 export default function SendYourBill() {
   return (
     <article className="cx-page">
-      <section className="hero consult-hero">
-        <div className="container cx">
-          <div className="eyebrow">Free Triage &amp; Send Your AI Bill</div>
-          <h1 className="display" style={{ fontSize: "clamp(1.85rem, 4.4vw, 3.1rem)" }}>
-            {BILL_H1}
-          </h1>
-          <p className="lede">{BILL_SUB}</p>
-          <div dangerouslySetInnerHTML={{ __html: BILL_HERO_CTAS_HTML }} />
-          <p className="fine">{BILL_SMALL}</p>
+      <section className="section bill-intake">
+        <div className="container bill-intake-grid">
+          <div>
+            <p className="eyebrow">Free AI bill review</p>
+            <h1>{BILL_H1}</h1>
+            <p className="lede">{BILL_SUB}</p>
+            <p className="fine">{BILL_SMALL}</p>
+          </div>
+          <div id="bill-section">
+            <h2>{BILL_FORM_TITLE}</h2>
+            <p><a href="#mutual-nda">Read the mutual NDA</a> · <a href="#redact">What to redact</a></p>
+            <BillForm from="bill-page" />
+          </div>
         </div>
       </section>
       {BILL_TOP_HTML.map((html, i) => (
@@ -38,11 +41,9 @@ export default function SendYourBill() {
           <div className="container cx" dangerouslySetInnerHTML={{ __html: html }} />
         </section>
       ))}
-      <section className="section section-alt" id="bill-section">
+      <section className="section section-alt" id="mutual-nda">
         <div className="container cx">
-          <h2>{BILL_FORM_TITLE}</h2>
-          <BillForm from="bill-page" />
-          <h3>Mutual NDA</h3>
+          <h2>Mutual NDA</h2>
           <p>
             <strong>{BILL_NDA_LABEL}</strong>
           </p>

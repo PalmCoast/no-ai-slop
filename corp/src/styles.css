@@ -618,6 +618,24 @@ button, input, textarea { font: inherit; }
 .billform .bf-ok{margin:0;font-weight:600}
 .billform .bf-err{margin:0;color:#b42318}
 
+.bill-intake-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1.75rem, 5vw, 4rem);
+}
+.bill-intake h1 {
+  margin: 1rem 0;
+  font-size: clamp(2.2rem, 4.3vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+.bill-intake .billform { max-width: none; }
+.cx-page :is(#bill, #bill-section, #mutual-nda, #redact) { scroll-margin-top: 85px; }
+@media (max-width: 760px) {
+  .bill-intake-grid { grid-template-columns: 1fr; }
+}
+
 /* COPY.md sections (ladder, case study, AI bill page) 2026-11-27 */
 .cx { max-width: 62rem; }
 .cx h2 { margin-top: 0; }

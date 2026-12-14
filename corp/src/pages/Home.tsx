@@ -46,7 +46,7 @@ export default function Home() {
       <section className="sh-hero" aria-labelledby="sh-headline">
         <div className="container sh-hero-grid">
           <div className="sh-intro">
-            <p className="sh-label"><span /> AI operations for funded teams of 30–200</p>
+            <p className="sh-label"><span /> AI ops for funded teams · 30–200 people</p>
             <h1 id="sh-headline">{HOME_H1}</h1>
             <p className="sh-lede">{HOME_LEDE}</p>
             <div className="sh-actions">
@@ -121,7 +121,7 @@ export default function Home() {
           <div>
             <p className="sh-label">03 / Details</p>
             <h2 id="sh-faq">Before you buy</h2>
-            <Link className="sh-link" to="/consult">Read the full sprint scope</Link>
+            <a className="sh-link" href="/consult">Read the full sprint scope</a>
           </div>
           <div className="sh-faqs">
             {HOME_FAQS.map(({ q, a }) => (
