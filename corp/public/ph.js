@@ -183,6 +183,13 @@
             // short-lived first-party cookie scoped to /go, so the ids never ride along to the off-site redirect target.
             if (did) document.cookie = "ph_stitch=" + encodeURIComponent(did + "|" + (ssid || "") + "|" + cid) + "; Path=/go; Max-Age=120; SameSite=Lax; Secure";
             if (!u.searchParams.get("from")) u.searchParams.set("from", from);
+            // 2026-12-15: also append ph_did/ph_sid query params so /go can stitch when the
+            // cookie path is unavailable. /go never forwards them to the redirect destination.
+            // PostHog not loaded / opted out: leave the link unchanged (handler returned above when !__loaded).
+            if (did && !(typeof posthog.has_opted_out_capturing === "function" && posthog.has_opted_out_capturing())) {
+              u.searchParams.set("ph_did", did);
+              if (ssid) u.searchParams.set("ph_sid", ssid);
+            }
             a.href = u.toString();
           }
           var key = u.pathname;

@@ -17,12 +17,18 @@ export const GO_OK_COOKIE_VALUE = "1";
 export const POSTHOG_TIMEOUT_MS = 2500;
 export const GO_LIB = "agenthive-go";
 // 2026-12-02: bumped (the 12/01 stitch shipped without a version bump, so events still read 2026-11-27).
-export const GO_LIB_VERSION = "2026-12-02";
+// 2026-12-15: bumped for the ph_did/ph_sid query stitch (via=client_stitched) and go_scanner_hit capture.
+export const GO_LIB_VERSION = "2026-12-15";
 
 // Same regex as firstdeploy.ai netlify/functions/go.mjs, including "quora link".
 export const BOT_RE =
   /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|quora link|whatsapp|telegram|discord|skype|curl|wget|python|httpx|aiohttp|go-http|java\/|okhttp|axios|node-fetch|undici|headless|phantom|puppeteer|playwright|lighthouse|pagespeed|monitor|uptime|scan|check|validator|feed|fetch|archiver|semrush|ahrefs|mj12|dotbot|petalbot|bytespider|gptbot|claude|perplexity|chatgpt|oai-search|google-extended|bingpreview/i;
 export const TEST_RE = /ah-clicktest/i;
+
+// 2026-12-15: scripted clients that sweep /go/* without a browser session behind them.
+// Checked only when the request carries no client distinct_id (see hasClientDistinctId);
+// a hit gets a plain redirect plus a go_scanner_hit capture instead of go_click.
+export const SCANNER_UA_RE = /Lightpanda|HeadlessChrome|python-requests|curl|Go-http|node-fetch/i;
 
 export const BOT_FORBIDDEN_BODY = "Checkout links open for people, not bots.";
 
@@ -44,9 +50,13 @@ export function classifyUa(ua: string): { test: boolean; bot: boolean; kind: "te
 // 2026-11-27: our own traffic (box WARP egress + QA user agents) never goes to PostHog.
 // 2026-12-01: plus known scanner / internal UAs and the default Playwright iPhone UA (iOS 13.2.3).
 export const INTERNAL_UA_RE = /shipcheck|headlesschrome|fd-clicktest|ah-clicktest|curl\/|owner-security-review|agenthivesalesread|respondent-domainsecurity|iphone os 13_2_3/i;
-export function isInternalTraffic(ip: string | null | undefined, ua: string): boolean {
+/** Box WARP egress ranges only (our own QA machines), independent of user agent. */
+export function isInternalIp(ip: string | null | undefined): boolean {
   const addr = String(ip || "").trim().toLowerCase();
-  if (addr.startsWith("104.28.") || addr.startsWith("2a09:bac")) return true;
+  return addr.startsWith("104.28.") || addr.startsWith("2a09:bac");
+}
+export function isInternalTraffic(ip: string | null | undefined, ua: string): boolean {
+  if (isInternalIp(ip)) return true;
   return INTERNAL_UA_RE.test(ua || "");
 }
 
@@ -202,7 +212,20 @@ export function stitchIds(req: Request): { did: string | null; sid: string | nul
   }
 }
 
-export type IdInfo = { stitched: boolean; source: "stitch" | "ph_cookie" | "anon"; clickId: string | null };
+export type IdInfo = { stitched: boolean; source: "stitch" | "ph_cookie" | "anon" | "query"; clickId: string | null };
+
+// 2026-12-15: ph.js also appends ph_did/ph_sid query params at click time (posthog.get_distinct_id() /
+// get_session_id()), so the /go handler can stitch even when the ph_stitch cookie is unavailable
+// (e.g. third-party cookie blocking). Params are validated with the same id shape as the cookie;
+// anything else is treated as absent. Ids are never forwarded to the redirect destination.
+export function phIdsFromUrl(url: URL): { did: string | null; sid: string | null } {
+  const didRaw = (url.searchParams.get("ph_did") || "").trim();
+  const sidRaw = (url.searchParams.get("ph_sid") || "").trim();
+  return {
+    did: STITCH_ID_RE.test(didRaw) ? didRaw : null,
+    sid: STITCH_ID_RE.test(sidRaw) ? sidRaw : null,
+  };
+}
 
 /** Where the server-side click got its identity: the ph_stitch cookie, the PostHog cookie, or an anonymous id. */
 export function idInfoFromRequest(req: Request): IdInfo {
@@ -245,6 +268,91 @@ export function distinctIdFromRequest(req: Request): { id: string; setCookie: st
   return { id, setCookie };
 }
 
+/**
+ * True when this request carries a real browser identity: a ph_did query stitch, the
+ * 2-minute ph_stitch cookie, the PostHog cookie, or our own ah_go_id cookie from an
+ * earlier /go redirect. A freshly generated anon id does not count. Scanner filtering
+ * (scanner UA / IP velocity) only applies when this is false.
+ */
+export function hasClientDistinctId(req: Request, phDid: string | null): boolean {
+  if (phDid) return true;
+  if (stitchIds(req).did) return true;
+  const header = req.headers.get("cookie") || "";
+  if (distinctFromPosthogCookie(cookieValue(header, POSTHOG_COOKIE))) return true;
+  return decodeURIComponent(cookieValue(header, ANON_COOKIE)).trim().length > 0;
+}
+
+// 2026-12-15 IP velocity: 3+ different /go slugs from one IP within 30s and no browser
+// identity reads as a scanner sweep. Best effort: one small Blobs key per IP (hashed, no
+// raw IP in the key), pruned on every access since this SDK has no per-key TTL. Concurrent
+// hits can race the read-modify-write and undercount; when Blobs is unavailable the
+// in-memory map below covers this instance only.
+export const VELOCITY_WINDOW_MS = 30_000;
+export const VELOCITY_DISTINCT_SLUGS = 3;
+
+export interface GoHitStore {
+  get(key: string, opts?: { type: "json" }): Promise<unknown>;
+  setJSON(key: string, value: unknown, opts?: { onlyIfNew?: boolean }): Promise<unknown>;
+}
+
+type SlugHit = { slug: string; ts: number };
+const hitMemory = new Map<string, SlugHit[]>();
+
+function hashIp(ip: string): string {
+  let h1 = 5381;
+  let h2 = 52711;
+  for (let i = 0; i < ip.length; i++) {
+    const c = ip.charCodeAt(i);
+    h1 = ((h1 * 33) ^ c) >>> 0;
+    h2 = ((h2 * 31) ^ c) >>> 0;
+  }
+  return `${h1.toString(16).padStart(8, "0")}${h2.toString(16).padStart(8, "0")}`;
+}
+
+export function goVelocityKey(ip: string): string {
+  return `ip/${hashIp(ip)}`;
+}
+
+function recordHit(prev: SlugHit[], slug: string, nowMs: number): { hits: SlugHit[]; scanner: boolean } {
+  const hits = [...prev.filter((h) => nowMs - h.ts < VELOCITY_WINDOW_MS), { slug, ts: nowMs }];
+  return { hits, scanner: new Set(hits.map((h) => h.slug)).size >= VELOCITY_DISTINCT_SLUGS };
+}
+
+function validHits(raw: unknown): SlugHit[] {
+  const hits = (raw as { hits?: unknown } | null)?.hits;
+  if (!Array.isArray(hits)) return [];
+  return hits.filter(
+    (h): h is SlugHit =>
+      !!h && typeof (h as SlugHit).slug === "string" && typeof (h as SlugHit).ts === "number" && Number.isFinite((h as SlugHit).ts),
+  );
+}
+
+/** Record one /go hit for this IP; true when it is the 3rd+ distinct slug inside the window. */
+export async function recordIpSlugHit(
+  store: GoHitStore | null,
+  ip: string,
+  slug: string,
+  nowMs: number = Date.now(),
+): Promise<boolean> {
+  const key = goVelocityKey(ip);
+  if (store) {
+    try {
+      const { hits, scanner } = recordHit(validHits(await store.get(key, { type: "json" })), slug, nowMs);
+      try {
+        await store.setJSON(key, { hits });
+      } catch {
+        // The verdict above still stands; a failed write just loses this hit.
+      }
+      return scanner;
+    } catch {
+      // Blobs unavailable (or a test double without get): fall through to memory.
+    }
+  }
+  const { hits, scanner } = recordHit(hitMemory.get(key) ?? [], slug, nowMs);
+  hitMemory.set(key, hits);
+  return scanner;
+}
+
 export function incomingUtms(url: URL): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [key, value] of url.searchParams.entries()) {
@@ -269,8 +377,8 @@ export type GoClickProperties = {
   href: string;
   client_reference_id: string | null;
   referer: string;
-  kind: "human" | "test";
-  via: "server_go";
+  kind: "human" | "test" | "bot";
+  via: "server_go" | "client_stitched";
   source: "server";
   id_stitched: boolean;
   id_source: string;
@@ -278,8 +386,8 @@ export type GoClickProperties = {
   site: string;
   project: string;
   country?: string | null;
-  bot_verdict: "human" | "test";
-  gate: GoGate | "triage";
+  bot_verdict: "human" | "test" | "bot";
+  gate: GoGate | "triage" | "scanner";
   $lib: string;
   $lib_version: string;
   $source: string;
@@ -325,13 +433,15 @@ export function goClickProperties(opts: {
   dest: URL;
   requestUrl: URL;
   referer: string;
-  kind: "human" | "test";
+  kind: "human" | "test" | "bot";
   country?: string | null;
-  gate: GoGate | "triage";
+  gate: GoGate | "triage" | "scanner";
   userAgent?: string;
   ip?: string | null;
   sessionId?: string | null;
   idInfo?: IdInfo;
+  /** 2026-12-15: "client_stitched" when this capture uses the ph_did/ph_sid query stitch. */
+  via?: "server_go" | "client_stitched";
 }): GoClickProperties {
   const destUtms = destinationUtms(opts.dest);
   const reqUtms = incomingUtms(opts.requestUrl);
@@ -345,7 +455,7 @@ export function goClickProperties(opts: {
     client_reference_id: cref,
     referer: opts.referer.slice(0, 500),
     kind: opts.kind,
-    via: "server_go",
+    via: opts.via ?? "server_go",
     // 2026-12-02: the server /go capture is tagged source=server; the browser capture in ph.js is source=client.
     source: "server",
     id_stitched: opts.idInfo?.stitched ?? false,
@@ -386,7 +496,7 @@ type CaptureFetch = (input: string, init: RequestInit) => Promise<unknown>;
  * 2026-11-27: buy_click only for the real confirm click (POST from the
  * "Continue to checkout" page). Every other server hit is go_click only.
  */
-export function goEventNames(gate: GoGate | "triage"): string[] {
+export function goEventNames(gate: GoGate | "triage" | "scanner"): string[] {
   if (gate === "triage") return ["go_click", "triage_click"];
   // 2026-12-01: the interstitial view already logged go_click, so the confirm POST logs buy_click only.
   return gate === "confirm" ? ["buy_click"] : ["go_click"];

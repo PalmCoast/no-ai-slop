@@ -141,8 +141,23 @@ describe("/go mints and stores the click token (bot gate unchanged)", () => {
     expect(posted(fetchMock)[0].batch[0].properties.client_reference_id).toBe(ref);
   });
 
+  // 2026-12-15: curl is a scanner UA now — plain 302 (never blocked), but still no token
+  // minted and nothing stored, exactly like the bots below except for the status.
+  it("scanner curl gets a plain 302 with no token minted and nothing stored", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }));
+    const waits: Promise<unknown>[] = [];
+    const res = await go(
+      new Request("https://agenthiveinc.com/go/sprint", { headers: { "user-agent": "curl/8.4.0", referer: SITE_REFERER } }),
+      ctx("sprint", waits),
+    );
+    await Promise.all(waits);
+    expect(res.status).toBe(302);
+    expect(res.headers.get("location")).toBe(goTarget("sprint", "consult"));
+    expect(tokenFromReference(new URL(res.headers.get("location")!).searchParams.get("client_reference_id"))).toBeNull();
+    expect(writes.filter((w) => w.startsWith("go-tokens"))).toEqual([]);
+  });
+
   it.each([
-    ["curl", "curl/8.4.0"],
     ["Googlebot", "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"],
     ["GPTBot", "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.1)"],
     ["empty UA", ""],
