@@ -148,8 +148,8 @@ export function interstitialHtml(actionUrl: string, label: string): string {
     main{max-width:28rem;padding:2rem;text-align:center}
     h1{font-size:1.35rem;margin:0 0 .75rem}
     p{margin:0 0 1.25rem;line-height:1.45;color:#d9d2c5}
-    button{appearance:none;border:0;background:#ff4d0f;color:#fff;font:inherit;font-weight:650;padding:.8rem 1.2rem;border-radius:.4rem;cursor:pointer}
-    button:hover{background:#e6450d}
+    button{appearance:none;border:0;background:#e4b84a;color:#1a1204;font:inherit;font-weight:650;padding:.8rem 1.2rem;border-radius:.4rem;cursor:pointer}
+    button:hover{background:#ffd56a}
   </style>
 </head>
 <body>
@@ -290,7 +290,33 @@ export type GoClickProperties = {
   $raw_user_agent: string;
   $ip?: string | null;
   $session_id?: string | null;
-  [key: string]: string | boolean | null | undefined;
+  price?: number | null;
+  price_currency?: string;
+  billing?: string | null;
+  [key: string]: string | number | boolean | null | undefined;
+};
+
+/** Advertised price per /go slug (mirrors GO_LINKS labels + buy-link-helper). Null when the slug has no fixed price. */
+export const GO_PRICES: Record<string, { price: number; billing: "once" | "month" }> = {
+  sprint: { price: 2500, billing: "once" },
+  retainer: { price: 3500, billing: "month" },
+  triage: { price: 0, billing: "once" },
+  "burn-book": { price: 750, billing: "once" },
+  deposit: { price: 625, billing: "once" },
+  pack: { price: 625, billing: "once" },
+  "pq-snapshot": { price: 149, billing: "once" },
+  "pq-plan": { price: 1500, billing: "once" },
+  "pq-monitor": { price: 149, billing: "month" },
+  "security-review": { price: 2500, billing: "once" },
+  "pq-addon": { price: 750, billing: "once" },
+  "readiness-check": { price: 249, billing: "once" },
+  "readiness-tabletop": { price: 1500, billing: "once" },
+  "booking-setup": { price: 100, billing: "once" },
+  "booking-monthly": { price: 10, billing: "month" },
+  "first-workflow": { price: 97, billing: "once" },
+  "indexme-pro": { price: 19.99, billing: "once" },
+  "indexme-studio": { price: 29.99, billing: "once" },
+  "ainexus-tier2": { price: 6500, billing: "once" },
 };
 
 export function goClickProperties(opts: {
@@ -329,6 +355,9 @@ export function goClickProperties(opts: {
     project: POSTHOG_PROJECT,
     country: opts.country ?? null,
     product: opts.slug,
+    price: GO_PRICES[opts.slug]?.price ?? null,
+    price_currency: "USD",
+    billing: GO_PRICES[opts.slug]?.billing ?? null,
     page: opts.requestUrl.pathname,
     bot_verdict: opts.kind,
     gate: opts.gate,

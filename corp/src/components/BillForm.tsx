@@ -45,7 +45,23 @@ export default function BillForm({ from }: { from: string }) {
       setState("sent");
       try {
         const ph = (window as unknown as { posthog?: { capture?: (e: string, p: object, o?: object) => void } }).posthog;
-        ph?.capture?.("bill_form_submit", { from: source, page: location.pathname, has_file: !!file, is_test: isTest }, { send_instantly: true });
+        const qs = new URLSearchParams(location.search);
+        ph?.capture?.("bill_form_submit", {
+          from: source,
+          page: location.pathname,
+          product: "bill-review",
+          price: 0,
+          price_currency: "USD",
+          billing: "once",
+          utm_source: qs.get("utm_source") || "",
+          utm_medium: qs.get("utm_medium") || "",
+          utm_campaign: qs.get("utm_campaign") || "",
+          utm_content: qs.get("utm_content") || "",
+          utm_term: qs.get("utm_term") || "",
+          referrer: document.referrer.slice(0, 500),
+          has_file: !!file,
+          is_test: isTest,
+        }, { send_instantly: true, transport: "sendBeacon" });
       } catch {
         /* analytics never blocks the form */
       }

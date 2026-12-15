@@ -58,6 +58,48 @@
     });
     posthog.register({ site: location.hostname, project: "598301" });
 
+    // 2026-12-15 attribution: stamp UTMs + referrer + landing page as super props (every event)
+    // and session props on the first load, and persist the first-touch set in localStorage so
+    // later visits keep utm_source_first. Internal-traffic opt-out above is unchanged.
+    try {
+      var __qs = new URLSearchParams(location.search);
+      var __touch = { landing_page: location.pathname };
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+        var v = __qs.get(k);
+        if (v) __touch[k] = v.slice(0, 200);
+      });
+      if (document.referrer) __touch.$referrer = document.referrer.slice(0, 500);
+      var __stored = "";
+      try { __stored = localStorage.getItem("ah_first_touch") || ""; } catch (e) {}
+      var __first = {};
+      try { __first = __stored ? JSON.parse(__stored) : __touch; } catch (e) { __first = __touch; }
+      if (!__stored && Object.keys(__touch).length > 1) {
+        try { localStorage.setItem("ah_first_touch", JSON.stringify(__touch)); } catch (e) {}
+      }
+      var __merged = {};
+      for (var __k in __first) __merged[__k] = __first[__k];
+      for (var __k2 in __touch) __merged[__k2] = __touch[__k2];
+      if (__first.utm_source) __merged.utm_source_first = __first.utm_source;
+      if (__first.utm_campaign) __merged.utm_campaign_first = __first.utm_campaign;
+      posthog.register(__merged);
+      if (typeof posthog.register_for_session === "function") posthog.register_for_session(__merged);
+      try {
+        if (typeof posthog.setPersonProperties === "function") posthog.setPersonProperties(__merged);
+      } catch (e) {}
+    } catch (e) {}
+
+    // 2026-12-15: advertised price per /go slug, mirrored in shared/go-gate.ts (GO_PRICES)
+    // and public/assets/buy-link-helper.js, so cta_click carries product + price + billing.
+    var GO_PRICES = {
+      sprint: [2500, "once"], retainer: [3500, "month"], triage: [0, "once"],
+      "burn-book": [750, "once"], deposit: [625, "once"], pack: [625, "once"],
+      "pq-snapshot": [149, "once"], "pq-plan": [1500, "once"], "pq-monitor": [149, "month"],
+      "security-review": [2500, "once"], "pq-addon": [750, "once"],
+      "readiness-check": [249, "once"], "readiness-tabletop": [1500, "once"],
+      "booking-setup": [100, "once"], "booking-monthly": [10, "month"], "first-workflow": [97, "once"],
+      "indexme-pro": [19.99, "once"], "indexme-studio": [29.99, "once"], "ainexus-tier2": [6500, "once"],
+    };
+
     // 2026-12-07: generic cta_click, same shape as firstdeploy.ai: checkout (/go/*, buy.stripe.com), booking (calendly.com, mailto:),
     // call (tel:), nav and any link with data-ph-cta. Replaces the removed ads and post-quantum click handlers.
     var kindOf = function (href) {
@@ -79,6 +121,9 @@
           if (!kind) return;
           var u = new URL(href, location.href);
           var m = u.pathname.match(/\/go\/([a-z0-9-]+)/i);
+          var slug = m ? m[1].toLowerCase() : "";
+          var priced = slug ? GO_PRICES[slug] : null;
+          var pageUtm = function (k) { return u.searchParams.get(k) || new URLSearchParams(location.search).get(k) || ""; };
           posthog.capture(
             "cta_click",
             {
@@ -88,10 +133,16 @@
               label: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80),
               href: u.protocol === "mailto:" || u.protocol === "tel:" ? u.protocol + u.pathname : u.origin + u.pathname + u.hash,
               page: location.pathname,
-              utm_source: u.searchParams.get("utm_source") || "",
-              utm_medium: u.searchParams.get("utm_medium") || "",
-              utm_campaign: u.searchParams.get("utm_campaign") || "",
-              utm_content: u.searchParams.get("utm_content") || "",
+              product: slug || cta || "",
+              price: priced ? priced[0] : null,
+              price_currency: "USD",
+              billing: priced ? priced[1] : null,
+              utm_source: pageUtm("utm_source"),
+              utm_medium: pageUtm("utm_medium"),
+              utm_campaign: pageUtm("utm_campaign"),
+              utm_content: pageUtm("utm_content"),
+              utm_term: pageUtm("utm_term"),
+              referrer: (document.referrer || "").slice(0, 500),
               source: "client",
             },
             { send_instantly: true, transport: "sendBeacon" },
@@ -138,14 +189,27 @@
           var now = Date.now();
           if (key === lastIntentKey && now - lastIntentAt < 1000) return;
           lastIntentKey = key; lastIntentAt = now;
+          var intentSlug = go ? go[1].toLowerCase() : triagePage ? "triage" : "send-your-bill";
+          var intentPriced = GO_PRICES[intentSlug] || null;
+          var intentUtm = function (k) { return u.searchParams.get(k) || new URLSearchParams(location.search).get(k) || ""; };
           posthog.capture((go && /^triage$/i.test(go[1])) || triagePage ? "triage_click" : "go_click", {
             cta: a.getAttribute("data-ph-cta") || (go ? go[1].toLowerCase() : triagePage ? "triage" : "send-your-bill"),
-            slug: go ? go[1].toLowerCase() : triagePage ? "triage" : "send-your-bill",
+            slug: intentSlug,
+            product: intentSlug,
+            price: intentPriced ? intentPriced[0] : bill ? 0 : null,
+            price_currency: "USD",
+            billing: intentPriced ? intentPriced[1] : bill ? "once" : null,
             from: from,
             source: "client",
             via: "client_cta",
             click_id: cid,
             page: location.pathname,
+            utm_source: intentUtm("utm_source"),
+            utm_medium: intentUtm("utm_medium"),
+            utm_campaign: intentUtm("utm_campaign"),
+            utm_content: intentUtm("utm_content"),
+            utm_term: intentUtm("utm_term"),
+            referrer: (document.referrer || "").slice(0, 500),
             href: u.origin + u.pathname
           }, { send_instantly: true, transport: "sendBeacon" });
         } catch (e) {}
