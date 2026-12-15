@@ -32,6 +32,9 @@ export default function Trust() {
                 The free assessment sends your contact details, spend range, provider choices and any redacted
                 notes you enter to Netlify Forms. AgentHive uses this information to review and reply to your request.
                 The calculator is separate: its inputs are not submitted with the form or sent to analytics.
+                The leak estimator keeps your selections in this browser; analytics receives only counts (how many
+                providers you picked), never your spend figure. If you carry the estimator summary into the
+                assessment, it prefills the optional billing-summary field for you to review before sending.
               </p>
               <p>
                 <a {...assessmentLinkProps("trust-privacy")}>{ASSESSMENT_LABEL}</a>. For access or deletion questions,

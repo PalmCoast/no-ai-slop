@@ -26,6 +26,8 @@ const HIVE_LINKS = [
   { to: "/evidence", label: "Evidence & samples" },
   { to: "/buzz", label: "The Buzz" },
   { to: "/labs", label: "Application portfolio" },
+  { to: "/bot-lock", label: "Bot Lock" },
+  { to: "/sonaris", label: "Sonaris" },
 ];
 
 const ARROW = (
@@ -134,7 +136,7 @@ export default function Layout() {
           <div className="ah-foot-grid">
             <div className="ah-foot-brand">
               <Link to="/" className="ah-brand" aria-label={`${BRAND_NAME} home`}>
-                <img src="/brand/mark-bee.webp" alt="" width={36} height={36} loading="lazy" />
+                <img src="/brand/mark-bee.webp" alt="" width={36} height={36} loading="lazy" decoding="async" />
                 <span className="ah-word">
                   Agent<span className="gold">Hive</span> <span className="ah-inc">Inc</span>
                 </span>
@@ -147,6 +149,7 @@ export default function Layout() {
                 <a {...assessmentLinkProps(triageFrom(pathname, "footer"))}>Free assessment</a>
                 <Link to="/consult">Stabilization sprint</Link>
                 <Link to="/concierge">Fractional AI operations</Link>
+                <Link to="/concierge/vs-hiring">Fractional vs hiring</Link>
                 <Link to="/send-your-bill">Bill-only review</Link>
               </div>
               <div>
@@ -170,6 +173,12 @@ export default function Layout() {
                 <Link to="/website-redesign-see-it-before-you-pay">Small-business guides</Link>
                 <Link to="/trust">Trust &amp; Security</Link>
                 <Link to="/trust#privacy">Privacy</Link>
+              </div>
+              <div>
+                <p className="ah-foot-h">More</p>
+                <Link to="/readiness">Readiness test</Link>
+                <Link to="/post-quantum">Post-quantum</Link>
+                <Link to="/rankings">Rankings</Link>
                 <Link to={DISCLOSURE_PATH}>Disclosure</Link>
               </div>
             </nav>

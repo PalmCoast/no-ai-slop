@@ -327,6 +327,11 @@
     Content-Type = "text/plain; charset=utf-8"
 
 [[headers]]
+  for = "/0c09d8cb89da6fe5b69a85fb0bd0dba1.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
   for = "/x/*"
   [headers.values]
     Cache-Control = "public, max-age=300, must-revalidate"

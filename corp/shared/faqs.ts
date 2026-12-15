@@ -129,3 +129,23 @@ export const HOME_FAQS: Faq[] = [
     a: "Palm Coast, Florida. We work remotely with teams anywhere in the US.",
   },
 ];
+
+/** /assessment visible FAQ + FAQPage JSON-LD. Answers restate the form page copy only. */
+export const ASSESSMENT_FAQS: Faq[] = [
+  {
+    q: "What does the AI Spend Assessment cost?",
+    a: "It is free. You share your spend range, providers and main concern, and we email you with what we would look at first and whether we need more detail. No payment, billing export, or system access is needed to start.",
+  },
+  {
+    q: "What should I send?",
+    a: "A rough monthly spend range and the providers or tools you use are enough. If you add a redacted billing summary, use plain-text totals by provider and leave out invoices, raw exports, links, passwords, account or invoice IDs, payment details, and customer data.",
+  },
+  {
+    q: "What happens after I submit?",
+    a: "We review your answers and follow up by email. If a sprint looks like a fit, the next step is the $2,500 Agent Audit & Stabilization Sprint (five business days from kickoff) or a free 30-minute Architecture & Spend Triage.",
+  },
+  {
+    q: "Who receives my answers?",
+    a: "Netlify Forms receives your request. We use your answers to review it and follow up by email. Read the intake and privacy guidance on the Trust page before sharing anything beyond the form fields.",
+  },
+];

@@ -35,7 +35,7 @@ import { DANIEL_BIO, DANIEL_ID, DANIEL_JOB_TITLE, DANIEL_NAME, DANIEL_SAME_AS, D
 import { PQ_BUNDLES, PQ_DESCRIPTION, PQ_FAQS, PQ_H1, PQ_LASTMOD, PQ_NAME, PQ_OG_ALT, PQ_OG_IMAGE, PQ_PATH, PQ_PRERENDER_HTML, PQ_TIERS, PQ_TITLE, PQ_URL } from "./postQuantum.ts";
 import { RD_DESCRIPTION, RD_FAQS, RD_H1, RD_LASTMOD, RD_NAME, RD_OG_ALT, RD_OG_IMAGE, RD_PATH, RD_PRERENDER_HTML, RD_TIERS, RD_TITLE, RD_URL } from "./readiness.ts";
 import { CONCIERGE_NAME, CONCIERGE_PRICE, CONCIERGE_PRICE_AMOUNT, CONCIERGE_URL } from "./concierge.ts";
-import { CONCIERGE_FAQS, CONSULT_COST_FAQS, CONSULT_FAQS, HIRING_FAQS, HOME_FAQS } from "./faqs.ts";
+import { ASSESSMENT_FAQS, CONCIERGE_FAQS, CONSULT_COST_FAQS, CONSULT_FAQS, HIRING_FAQS, HOME_FAQS } from "./faqs.ts";
 import { CONSULT_COST_CHECKED_ISO, CONSULT_COST_URL } from "./consult.ts";
 import { BILL_CLOSE_BODY, BILL_CLOSE_H, BILL_FAQ, BILL_FAQ_HTML, BILL_FORM_TITLE, BILL_H1, BILL_NDA_CLAUSE, BILL_NDA_LABEL, BILL_REDACT_HTML, BILL_RETENTION_HTML, BILL_SMALL, BILL_SUB, BILL_TOP_HTML } from "./b2bCopy.ts";
 import { CONSULT_COMPARE_CHECKED_ISO, consultComparePageFor } from "./consultCompare.ts";
@@ -72,17 +72,20 @@ export type SeoPage = {
   lastmod?: string;
 };
 
+const OG_HOME = `${BRAND_URL}/og-home.png`;
+const OG_HOME_ALT = "AgentHive Inc — Stop paying for AI runs you don't need. Free assessment or the $2,500 sprint in 5 business days.";
+
 const ENTERPRISE_ROUTE_DETAILS = [
-  { path: ASSESSMENT_PATH, h1: "Free AI Spend Assessment", title: "Free AI Spend Assessment", description: SERVICES.assessment.summary },
-  { path: `${ASSESSMENT_PATH}/thanks`, h1: "Thanks for requesting an assessment", title: "Assessment request received", description: "We received your AI Spend Assessment request.", noindex: true },
-  { path: "/trust", h1: "You decide what we can access", title: "Trust & Security", description: "How AgentHive handles assessment data, scoped access, production approvals, rollback, and responsible disclosure." },
-  { path: "/evidence", h1: "Work you can inspect", title: "Evidence & Sample Deliverables", description: "Download illustrative AI expenditure assessment and stabilization reports and see how AgentHive verifies results." },
-  { path: "/labs", h1: "Labs and products", title: "Application Portfolio", description: "Explore AgentHive’s separately maintained developer tools, automation, productivity, and experimental applications." },
+  { path: ASSESSMENT_PATH, h1: "Free AI Spend Assessment", title: "Free AI Spend Assessment", description: SERVICES.assessment.summary, ogImage: `${BRAND_URL}/og-assessment.png`, ogImageAlt: "Free AI Spend Assessment from AgentHive Inc: no bill upload or system access needed to start.", lastmod: "2026-12-15" },
+  { path: `${ASSESSMENT_PATH}/thanks`, h1: "Thanks for requesting an assessment", title: "Assessment request received", description: "We received your AI Spend Assessment request.", noindex: true, ogImage: OG_HOME, ogImageAlt: OG_HOME_ALT },
+  { path: "/trust", h1: "You decide what we can access", title: "Trust & Security", description: "How AgentHive handles assessment data, scoped access, production approvals, rollback, and responsible disclosure.", ogImage: `${BRAND_URL}/og-trust.png`, ogImageAlt: "AgentHive Inc Trust & Security: scoped, revocable access and your approval before production changes.", lastmod: "2026-12-15" },
+  { path: "/evidence", h1: "Work you can inspect", title: "Evidence & Sample Deliverables", description: "Download illustrative AI expenditure assessment and stabilization reports and see how AgentHive verifies results.", ogImage: OG_HOME, ogImageAlt: OG_HOME_ALT },
+  { path: "/labs", h1: "Labs and products", title: "Application Portfolio", description: "Explore AgentHive’s separately maintained developer tools, automation, productivity, and experimental applications.", ogImage: OG_HOME, ogImageAlt: OG_HOME_ALT },
 ] as const;
 
 export const ENTERPRISE_PAGE_SEO: SeoPage[] = [
   ...ENTERPRISE_ROUTE_DETAILS.map((page) => ({ ...page, title: `${page.title} | AgentHive Inc` })),
-  ...ENTERPRISE_TOPICS.map(({ path, title, description, h1 }) => ({ path, title, description, h1 })),
+  ...ENTERPRISE_TOPICS.map(({ path, title, description, h1, label }) => ({ path, title, description, h1, ogImage: OG_HOME, ogImageAlt: `${label} from AgentHive Inc — AI FinOps, agent reliability and fractional AI operations.`, lastmod: "2026-12-15" })),
 ].map((page) => ({
   ...page,
   bodyHtml: `<main id="route-${page.path.slice(1).replaceAll("/", "-")}" class="section"><div class="container"><h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.description)}</p></div></main>`,
@@ -91,7 +94,9 @@ export const ENTERPRISE_PAGE_SEO: SeoPage[] = [
 export const PAGE_SEO: SeoPage[] = [
   {
     path: "/",
-    lastmod: "2026-12-14",
+    lastmod: "2026-12-15",
+    ogImage: OG_HOME,
+    ogImageAlt: OG_HOME_ALT,
     title: `${POSITIONING} | AgentHive Inc`,
     description: HOME_DESCRIPTION,
     h1: HOME_H1,
@@ -100,6 +105,8 @@ export const PAGE_SEO: SeoPage[] = [
   ...ENTERPRISE_PAGE_SEO,
   {
     path: "/about",
+    ogImage: OG_HOME,
+    ogImageAlt: OG_HOME_ALT,
     title: "About AgentHive Inc — AGENTHIVEINCCOM LLC, Palm Coast",
     description: `${BRAND_NAME} is the Palm Coast AI operator behind ${FD_NAME}. Legal name ${LEGAL_NAME}. Call ${CONSULT_DISPLAY}.`,
     h1: "About AgentHive Inc",
@@ -107,6 +114,8 @@ export const PAGE_SEO: SeoPage[] = [
   },
   {
     path: "/buzz",
+    ogImage: OG_HOME,
+    ogImageAlt: OG_HOME_ALT,
     title: "The Buzz — weekly AI and infra briefing | AgentHive Inc",
     description: `The Buzz is the AgentHive Inc weekly AI and infrastructure briefing from Palm Coast. Cited stories, then what to do.`,
     h1: "The Buzz",
@@ -114,6 +123,8 @@ export const PAGE_SEO: SeoPage[] = [
   },
   {
     path: "/rankings",
+    ogImage: OG_HOME,
+    ogImageAlt: OG_HOME_ALT,
     title: "Live app rankings | AgentHive Inc",
     description: `Public AgentHive Inc apps ranked on uptime, speed, and whether someone can buy them. ${FD_NAME} and ${INDEXME_NAME} lead the board.`,
     h1: "Live app rankings",
@@ -122,6 +133,8 @@ export const PAGE_SEO: SeoPage[] = [
   },
   {
     path: "/build",
+    ogImage: OG_HOME,
+    ogImageAlt: OG_HOME_ALT,
     title: "Custom builds via First Deploy AI | AgentHive Inc",
     description: `${FD_NAME} custom embeds: ${FD_PRICE}. ${FD_PROMISE}.`,
     h1: "One leak. Built on a written plan.",
@@ -130,7 +143,9 @@ export const PAGE_SEO: SeoPage[] = [
   },
   {
     path: "/consult",
-    lastmod: "2026-12-14",
+    lastmod: "2026-12-15",
+    ogImage: `${BRAND_URL}/og-consult.png`,
+    ogImageAlt: "Agent Audit & Stabilization Sprint from AgentHive Inc: $2,500 one time, 5 business days.",
     title: "Agent Audit & Stabilization Sprint: $2,500, 5 business days | AgentHive Inc",
     description:
       "A $2,500 fixed-price sprint for AI agent spend, retries and redundant runs. Five business days from kickoff. Buy online or start with a free assessment.",
@@ -139,6 +154,8 @@ export const PAGE_SEO: SeoPage[] = [
   },
   {
     path: "/triage",
+    ogImage: OG_HOME,
+    ogImageAlt: OG_HOME_ALT,
     title: "Get your free prototype | AgentHive Inc",
     description: "Tell us what to build first. We build a working prototype before you pay.",
     h1: "What should we build first?",
@@ -151,11 +168,16 @@ export const PAGE_SEO: SeoPage[] = [
     description:
       "Send a redacted AI bill. Get back a teardown video and a dollar figure. Mutual NDA in one click. Deleted within 7 days of delivery.",
     h1: BILL_H1,
-    lastmod: "2026-11-27",
+    lastmod: "2026-12-15",
+    ogImage: `${BRAND_URL}/og-send-your-bill.png`,
+    ogImageAlt: "Send your AI bill for a free teardown from AgentHive Inc: mutual NDA, written cost read.",
     bodyHtml: `<main id="route-send-your-bill" class="section"><div class="container"><h1 class="display">${BILL_H1}</h1><p class="lede">${BILL_SUB}</p><p>${BILL_SMALL}</p>${BILL_TOP_HTML.join("")}<h2>${BILL_FORM_TITLE}</h2><p><strong>${BILL_NDA_LABEL}</strong> ${BILL_NDA_CLAUSE}</p>${BILL_RETENTION_HTML}${BILL_REDACT_HTML}${BILL_FAQ_HTML}<h2>${BILL_CLOSE_H}</h2><p>${BILL_CLOSE_BODY}</p></div></main>`,
   },
   {
     path: "/concierge",
+    lastmod: "2026-12-15",
+    ogImage: `${BRAND_URL}/og-concierge.png`,
+    ogImageAlt: "Fractional AI Operations Retainer from AgentHive Inc: $3,500/mo, 1-business-day response.",
     title: `${CONCIERGE_NAME}, ${CONCIERGE_PRICE} | AgentHive Inc`,
     description:
       "Fractional AI ops, $3,500/mo: monitoring of agent spend and failures, a 1-business-day response time, a monthly report and async help. Teams of 30 to 200.",
@@ -192,6 +214,8 @@ export const PAGE_SEO: SeoPage[] = [
   },
   {
     path: "/disclosure",
+    ogImage: OG_HOME,
+    ogImageAlt: OG_HOME_ALT,
     title: "Affiliate disclosure | AgentHive Inc",
     description:
       "AgentHive Inc earns commissions only on tools it uses itself (Netlify, Lovable, Higgsfield, MailCheap, Mercor, micro1). How affiliate links work on agenthiveinc.com.",
@@ -211,6 +235,8 @@ export const PAGE_SEO: SeoPage[] = [
   },
   {
     path: ADS_THANKS_PATH,
+    ogImage: OG_HOME,
+    ogImageAlt: OG_HOME_ALT,
     title: ADS_THANKS_TITLE,
     description: ADS_THANKS_DESCRIPTION,
     h1: ADS_THANKS_H1,
@@ -220,6 +246,8 @@ export const PAGE_SEO: SeoPage[] = [
   },
   {
     path: "/bot-lock",
+    ogImage: OG_HOME,
+    ogImageAlt: OG_HOME_ALT,
     title: "Bot Lock: lock down agent and tool access | AgentHive Inc",
     description:
       "Bot Lock is AgentHive Inc's control layer for agent and tool access: policy, audit, and least privilege. Field Kit $49, Pro $149, one-time. Free Bot Lock Check.",
@@ -229,6 +257,8 @@ export const PAGE_SEO: SeoPage[] = [
   },
   {
     path: "/sonaris",
+    ogImage: OG_HOME,
+    ogImageAlt: OG_HOME_ALT,
     title: "Sonaris: speak freely, answer in any voice | AgentHive Inc",
     description:
       "Sonaris is AgentHive Inc's real-time voice layer for an AI assistant: captions, turn-taking, persona voices, and a memory file for every spoken exchange.",
@@ -787,6 +817,103 @@ export function jsonLdFor(page: SeoPage): object | null {
       ],
     };
   }
+  if (page.path === ASSESSMENT_PATH) {
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        organizationNode(),
+        {
+          "@type": "Service",
+          "@id": `${canonicalFor(page.path)}#service`,
+          name: SERVICES.assessment.name,
+          description: SERVICES.assessment.summary,
+          serviceType: "AI spend assessment",
+          url: canonicalFor(page.path),
+          provider: { "@id": `${BRAND_URL}/#organization` },
+          areaServed: { "@type": "Country", name: "United States" },
+          offers: { "@type": "Offer", name: SERVICES.assessment.name, price: "0.00", priceCurrency: "USD", url: canonicalFor(page.path), availability: "https://schema.org/InStock" },
+        },
+        faqPage(ASSESSMENT_FAQS),
+      ],
+    };
+  }
+  const topic = ENTERPRISE_TOPICS.find((t) => t.path === page.path);
+  if (topic) {
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        organizationNode(),
+        {
+          "@type": "Service",
+          "@id": `${canonicalFor(page.path)}#service`,
+          name: topic.label,
+          description: topic.description,
+          serviceType: topic.intents.join(", "),
+          url: canonicalFor(page.path),
+          provider: { "@id": `${BRAND_URL}/#organization` },
+          areaServed: { "@type": "Country", name: "United States" },
+          offers: [
+            { "@type": "Offer", name: SPRINT_NAME, price: SPRINT_PRICE_AMOUNT, priceCurrency: "USD", url: `${BRAND_URL}/consult`, availability: "https://schema.org/InStock" },
+            monthlyOffer(CONCIERGE_NAME, CONCIERGE_PRICE_AMOUNT, CONCIERGE_URL),
+          ],
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "AgentHive Inc", item: `${BRAND_URL}/` },
+            { "@type": "ListItem", position: 2, name: topic.label, item: canonicalFor(page.path) },
+          ],
+        },
+      ],
+    };
+  }
+  if (page.path === "/bot-lock") {
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        organizationNode(),
+        {
+          "@type": "Service",
+          "@id": `${canonicalFor(page.path)}#service`,
+          name: "Bot Lock",
+          description: "AgentHive Inc control layer for agent and tool access: policy, audit, and least privilege.",
+          serviceType: "Agent access control",
+          url: canonicalFor(page.path),
+          provider: { "@id": `${BRAND_URL}/#organization` },
+          areaServed: { "@type": "Country", name: "United States" },
+          offers: [
+            { "@type": "Offer", name: "Bot Lock Field Kit", price: "49.00", priceCurrency: "USD", url: canonicalFor(page.path), availability: "https://schema.org/InStock" },
+            { "@type": "Offer", name: "Bot Lock Pro", price: "149.00", priceCurrency: "USD", url: canonicalFor(page.path), availability: "https://schema.org/InStock" },
+          ],
+        },
+      ],
+    };
+  }
+  const webPagePaths = new Set(["/trust", "/evidence", "/labs", "/buzz", "/disclosure", "/sonaris"]);
+  if (webPagePaths.has(page.path)) {
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        organizationNode(),
+        {
+          "@type": "WebPage",
+          "@id": `${canonicalFor(page.path)}#webpage`,
+          name: page.title,
+          description: page.description,
+          url: canonicalFor(page.path),
+          publisher: { "@id": `${BRAND_URL}/#organization` },
+          mainEntityOfPage: canonicalFor(page.path),
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "AgentHive Inc", item: `${BRAND_URL}/` },
+            { "@type": "ListItem", position: 2, name: page.h1, item: canonicalFor(page.path) },
+          ],
+        },
+      ],
+    };
+  }
   return null;
 }
 
@@ -811,13 +938,15 @@ export function applyRouteHtml(html: string, page: SeoPage, renderedBody?: strin
   if (page.ogImage) {
     next = replaceMeta(next, "property", "og:image", page.ogImage);
     next = replaceMeta(next, "name", "twitter:image", page.ogImage);
-    next = replaceMeta(next, "property", "og:image:width", "1200");
-    next = replaceMeta(next, "property", "og:image:height", "630");
     if (page.ogImageAlt) {
       next = replaceMeta(next, "property", "og:image:alt", page.ogImageAlt);
       next = replaceMeta(next, "name", "twitter:image:alt", page.ogImageAlt);
     }
   }
+  // Every route ships a 1200x630 share image (dedicated OG or the og.jpg template default),
+  // so width/height tags are emitted unconditionally, including on noindex pages.
+  next = replaceMeta(next, "property", "og:image:width", "1200");
+  next = replaceMeta(next, "property", "og:image:height", "630");
   if (page.icon) {
     next = next.replace(/<link\s+rel="icon"[^>]*>/i, `<link rel="icon" href="${page.icon}" type="image/svg+xml" />`);
   }

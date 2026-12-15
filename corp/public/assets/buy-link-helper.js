@@ -76,16 +76,27 @@
       } catch (e) {}
       return cleanId(fromAttr || fromQ || stored || ph || ("anon_" + Date.now().toString(36)));
     }
+    // 2026-12-15: advertised price per product key for buy_click props (amount charged at checkout).
+    var PRODUCT_PRICES = {
+      sprint2500: [2500, "once"], retainer3500: [3500, "month"],
+      audit150: [150, "once"], pack1250: [625, "once"], deploy1250: [625, "once"],
+      consult75: [75, "once"], concierge2000: [2000, "month"],
+      ainexusTier2: [6500, "once"], freight2500: [2500, "once"],
+      pqsnap149: [149, "once"], pqplan1500: [1500, "once"], pqmonitor149: [149, "month"],
+      secreview2500: [2500, "once"], pqaddon750: [750, "once"],
+      readinesscheck249: [249, "once"], readinesstabletop1500: [1500, "once"],
+    };
     function resolveUtms(el, product) {
       var qs = q();
       var source = cleanUtm(el.getAttribute("data-utm-source") || qs.get("utm_source") || "dir");
       var medium = cleanUtm(el.getAttribute("data-utm-medium") || qs.get("utm_medium") || "page");
       var campaign = cleanUtm(el.getAttribute("data-utm-campaign") || product || qs.get("utm_campaign") || "");
       var content = cleanUtm(el.getAttribute("data-utm-content") || qs.get("utm_content") || "atlas-page", 150);
+      var term = cleanUtm(el.getAttribute("data-utm-term") || qs.get("utm_term") || "", 150);
       if (!ALLOWED_SOURCE[source]) source = "dir";
       if (!ALLOWED_MEDIUM[medium]) medium = "page";
       if (!ALLOWED_CAMPAIGN[campaign]) campaign = product;
-      return { source: source, medium: medium, campaign: campaign, content: content };
+      return { source: source, medium: medium, campaign: campaign, content: content, term: term };
     }
     function decorateUrl(base, product, el) {
       var u = new URL(base);
@@ -102,15 +113,21 @@
     function fireBuyClick(product, lead, utm, href) {
       try {
         if (window.posthog && typeof window.posthog.capture === "function") {
+          var priced = PRODUCT_PRICES[product] || null;
           window.posthog.capture(
             "buy_click",
             {
               product: product,
+              price: priced ? priced[0] : null,
+              price_currency: "USD",
+              billing: priced ? priced[1] : null,
               lead_id: lead,
               utm_source: utm.source,
               utm_medium: utm.medium,
               utm_campaign: utm.campaign,
               utm_content: utm.content,
+              utm_term: utm.term || "",
+              referrer: (document.referrer || "").slice(0, 500),
               href: href.split("?")[0],
               page: location.pathname
             },

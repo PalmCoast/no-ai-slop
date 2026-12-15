@@ -1,0 +1,136 @@
+/* AI spend leak estimator (home special sauce). Palette matches src/pages/home.css. */
+.leak-estimator {
+  background: #1d1e18;
+  color: #f9f6ec;
+  padding: clamp(3.1rem, 7vw, 6.3rem) 0;
+  scroll-margin-top: 85px;
+}
+.leak-estimator__eyebrow {
+  color: #ffd05a;
+  font: 600 0.77rem/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+.leak-estimator h2 {
+  font-size: clamp(2.2rem, 4.7vw, 4.4rem);
+  line-height: 1.03;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+  max-width: 19ch;
+}
+.leak-estimator__intro {
+  color: #c5c1b2;
+  max-width: 44rem;
+  margin-top: 0.9rem;
+}
+.leak-estimator__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: 2.4rem;
+  align-items: start;
+}
+.leak-estimator fieldset {
+  border: 0;
+  border-top: 1px solid #514f3e;
+  padding: 1.1rem 0 0;
+  margin-top: 1.4rem;
+}
+.leak-estimator fieldset:first-child { margin-top: 0; }
+.leak-estimator legend {
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0;
+  margin-bottom: 0.8rem;
+}
+.leak-estimator__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.leak-chip {
+  appearance: none;
+  border: 1px solid #6b5e3a;
+  background: #24251e;
+  color: #f9f6ec;
+  border-radius: 999px;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.leak-chip:hover { border-color: #ffd05a; }
+.leak-chip[aria-pressed="true"] {
+  background: #ffd05a;
+  border-color: #ffd05a;
+  color: #201807;
+}
+.leak-estimator label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+.leak-estimator__band { color: #c5c1b2; font-weight: 400; }
+.leak-estimator input[type="range"] {
+  width: 100%;
+  accent-color: #ffd05a;
+  min-height: 2.75rem;
+}
+.leak-estimator__hint { color: #c5c1b2; font-size: 0.88rem; margin-top: 0.35rem; }
+.leak-estimator__slider { margin-top: 0.9rem; }
+.leak-estimator__results {
+  border: 1px solid #6b5e3a;
+  border-top: 3px solid #ffd05a;
+  border-radius: 0.6rem;
+  background: #141512;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: 0.65rem 0.65rem 0 #11120e;
+  position: sticky;
+  top: 96px;
+}
+.leak-estimator__results h3 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+.leak-estimator__empty { color: #c5c1b2; }
+.leak-estimator__list { list-style: none; display: grid; gap: 0; }
+.leak-estimator__list li {
+  border-top: 1px solid #484535;
+  padding: 0.7rem 0;
+  display: grid;
+  gap: 0.15rem;
+}
+.leak-estimator__list li:last-child { border-bottom: 1px solid #484535; }
+.leak-estimator__list span { color: #c5c1b2; font-size: 0.94rem; }
+.leak-estimator__math { margin-top: 1.4rem; }
+.leak-estimator__math dl { display: grid; gap: 0.4rem; margin-top: 0.6rem; }
+.leak-estimator__math dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid #484535;
+  padding-top: 0.45rem;
+}
+.leak-estimator__math dt { color: #c5c1b2; }
+.leak-estimator__math dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+.leak-estimator__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: 0.35rem;
+  background: #ffd05a;
+  color: #201807;
+  font-weight: 700;
+  margin-top: 1.4rem;
+}
+.leak-estimator__cta:hover { background: #ffe29a; }
+.leak-estimator__results a:not(.leak-estimator__cta) {
+  color: #ffd05a;
+  text-decoration: underline;
+  text-underline-offset: 0.26em;
+}
+.leak-estimator :focus-visible { outline: 2px solid #ffd05a; outline-offset: 3px; }
+
+@media (max-width: 800px) {
+  .leak-estimator__grid { grid-template-columns: 1fr; }
+  .leak-estimator__results { position: static; }
+  .leak-estimator__cta { width: 100%; }
+}

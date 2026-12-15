@@ -194,3 +194,35 @@
   .sh-proof-inner { display: grid; }
   .sh-hero .sh-buy { width: 100%; }
 }
+
+/* 2026-12-15: hero offer chart, deliverable icons, explore grid. */
+.sh-icon { width: 26px; height: 26px; color: #765514; margin-bottom: .55rem; }
+.sh-offer-chart { margin-top: 1.1rem; }
+.sh-offer-chart svg { width: 100%; height: auto; display: block; }
+.sh-offer-chart span { color: var(--sh-muted); font-size: .78rem; display: block; margin-top: .35rem; }
+.sh-explore-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.sh-explore-grid h3 { font-size: .95rem; margin-bottom: .4rem; }
+.sh-explore-grid a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: #22231f;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.sh-explore-grid a:hover { color: #765514; }
+.sh-explore-guides { margin-top: 1.6rem; color: #504b41; font-size: .9rem; }
+.sh-explore-guides a { color: #22231f; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+
+@media (max-width: 1000px) {
+  .sh-explore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .sh-explore-grid { grid-template-columns: 1fr; }
+}

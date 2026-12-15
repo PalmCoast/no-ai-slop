@@ -48,7 +48,7 @@ export const ASSESSMENT_CHALLENGES = [
 ] as const;
 
 const SOURCES = [
-  "calculator", "home-hero", "home-pricing", "home-close", "consult-hero", "consult-final", "about-hero", "about-body", "buzz-research", "bill-close", "trust-privacy",
+  "calculator", "estimator", "home-estimator", "home-hero", "home-pricing", "home-close", "consult-hero", "consult-final", "about-hero", "about-body", "buzz-research", "bill-close", "trust-privacy",
   "ah-retainer-hero", "ah-retainer-price", "ai-finops-hero", "ai-finops-close",
   "ai-spend-governance-hero", "ai-spend-governance-close", "ai-agent-reliability-hero",
   "ai-agent-reliability-close", "fractional-ai-ops-hero", "fractional-ai-ops-close",

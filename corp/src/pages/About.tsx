@@ -24,6 +24,7 @@ export default function About() {
               alt="Illustration: gold honeycomb queen, crown and armor"
               width={784}
               height={1168}
+              decoding="async"
             />
           </div>
           <div>
@@ -128,6 +129,7 @@ export default function About() {
               width={1168}
               height={784}
               loading="lazy"
+              decoding="async"
             />
           </div>
         </div>

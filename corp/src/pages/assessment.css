@@ -104,6 +104,15 @@
   cursor: wait;
 }
 
+.assessment-page .assessment-faq {
+  margin-top: 2.5rem;
+}
+
+.assessment-page .assessment-faq h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 1rem;
+}
+
 @media (max-width: 38rem) {
   .assessment-page.section {
     padding-block: 3rem;

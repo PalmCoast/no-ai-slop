@@ -394,7 +394,7 @@ html.ah-lock body { overflow: hidden; }
 }
 .ah-foot-grid {
   display: grid;
-  grid-template-columns: minmax(260px, 1fr) 2.2fr;
+  grid-template-columns: minmax(220px, 1fr) 2.6fr;
   gap: 3rem;
   padding: 3.5rem 0 3rem;
 }
@@ -412,8 +412,8 @@ html.ah-lock body { overflow: hidden; }
 .ah-foot-brand .ah-call { justify-self: start; }
 .ah-foot-cols {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 .ah-foot-h {
   margin: 0 0 0.6rem !important;
