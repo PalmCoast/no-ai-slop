@@ -16,6 +16,8 @@ import {
   type AssessmentEvent,
   type AssessmentField,
 } from "../../shared/assessment";
+import { ASSESSMENT_FAQS } from "../../shared/faqs";
+import FaqList from "../components/FaqList";
 import "./assessment.css";
 
 const FIELD = ASSESSMENT_FIELDS;
@@ -29,8 +31,19 @@ function trackAssessment(event: AssessmentEvent) {
     const ph = (window as Window & {
       posthog?: { capture?: (name: AssessmentEvent, props: object, options: object) => void };
     }).posthog;
+    const qs = new URLSearchParams(window.location.search);
     ph?.capture?.(event, {
       ...assessmentAttribution(window.location.search),
+      product: "assessment",
+      price: 0,
+      price_currency: "USD",
+      billing: "once",
+      utm_source: qs.get("utm_source") || "",
+      utm_medium: qs.get("utm_medium") || "",
+      utm_campaign: qs.get("utm_campaign") || "",
+      utm_content: qs.get("utm_content") || "",
+      utm_term: qs.get("utm_term") || "",
+      referrer: document.referrer.slice(0, 500),
       $current_url: `${window.location.origin}${ASSESSMENT_PATH}`,
     }, { send_instantly: true, transport: "sendBeacon" });
   } catch {
@@ -45,11 +58,27 @@ export default function Assessment() {
   const inFlight = useRef(false);
   const [errors, setErrors] = useState<AssessmentErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
+  const [estimatorPrefilled, setEstimatorPrefilled] = useState(false);
   const sending = status === "sending";
 
   useEffect(() => {
     // Keep native validation in the prerendered, no-JavaScript version.
     if (formRef.current) formRef.current.noValidate = true;
+  }, []);
+
+  useEffect(() => {
+    // Home leak estimator hands off its summary here; the visitor reviews it before sending.
+    try {
+      const summary = sessionStorage.getItem("ah_estimator_summary");
+      if (!summary) return;
+      const field = formRef.current?.elements.namedItem(FIELD.summary);
+      if (field instanceof HTMLTextAreaElement && !field.value) {
+        field.value = summary.slice(0, ASSESSMENT_LIMITS.summary);
+        setEstimatorPrefilled(true);
+      }
+    } catch {
+      // Storage unavailable: the form still works without the summary.
+    }
   }, []);
 
   useEffect(() => {
@@ -191,6 +220,9 @@ export default function Assessment() {
                 or customer data.
               </p>
               <textarea {...fieldProps(FIELD.summary, "assessment-summary-hint")} rows={4} maxLength={ASSESSMENT_LIMITS.summary} />
+              {estimatorPrefilled && (
+                <span className="assessment-hint">Estimator summary added — edit or delete anything before sending.</span>
+              )}
               {fieldError(FIELD.summary)}
             </div>
           </fieldset>
@@ -214,6 +246,11 @@ export default function Assessment() {
             </p>
           )}
         </form>
+
+        <section className="assessment-faq" aria-labelledby="assessment-faq-title">
+          <h2 id="assessment-faq-title">Questions before you submit</h2>
+          <FaqList items={ASSESSMENT_FAQS} />
+        </section>
       </div>
     </article>
   );

@@ -12,7 +12,59 @@ import { HOME_FAQS } from "../../shared/faqs";
 import { ASSESSMENT_LABEL, SERVICES, assessmentLinkProps } from "../../shared/commercial";
 import { DANIEL_VERIFIED_TRAINING } from "../../shared/author";
 import FinOpsCalculator from "../components/FinOpsCalculator";
+import LeakEstimator from "../components/LeakEstimator";
+import { IconGauge, IconInventory, IconReport } from "../components/icons";
 import "./home.css";
+
+const DELIVERABLE_ICONS = [IconInventory, IconGauge, IconReport] as const;
+
+const EXPLORE_GROUPS = [
+  {
+    h: "Services",
+    links: [
+      { href: "/assessment", label: "Free AI Spend Assessment" },
+      { href: "/consult", label: "Stabilization Sprint — $2,500" },
+      { href: "/concierge", label: "Fractional AI Ops — $3,500/mo" },
+      { href: "/concierge/vs-hiring", label: "Retainer vs hiring" },
+      { href: "/send-your-bill", label: "Bill-only review" },
+    ],
+  },
+  {
+    h: "Assurance",
+    links: [
+      { href: "/trust", label: "Trust & Security" },
+      { href: "/evidence", label: "Evidence & samples" },
+      { href: "/disclosure", label: "Disclosure" },
+    ],
+  },
+  {
+    h: "Readiness",
+    links: [
+      { href: "/readiness", label: "Breach & Outage Readiness" },
+      { href: "/post-quantum", label: "Post-Quantum Readiness" },
+      { href: "/bot-lock", label: "Bot Lock" },
+      { href: "/sonaris", label: "Sonaris voice" },
+    ],
+  },
+  {
+    h: "Expertise",
+    links: [
+      { href: "/ai-finops", label: "AI FinOps" },
+      { href: "/ai-spend-governance", label: "AI Spend Governance" },
+      { href: "/ai-agent-reliability", label: "AI Agent Reliability" },
+      { href: "/fractional-ai-ops", label: "Fractional AI Operations" },
+    ],
+  },
+  {
+    h: "Company",
+    links: [
+      { href: "/about", label: "About AgentHive" },
+      { href: "/buzz", label: "The Buzz" },
+      { href: "/labs", label: "Labs & products" },
+      { href: "/rankings", label: "App rankings" },
+    ],
+  },
+] as const;
 
 const DELIVERABLES = [
   {
@@ -66,6 +118,17 @@ export default function Home() {
             <ol className="sh-offer-list" aria-label="Sprint milestones">
               {TIMELINE.map(({ day, title }) => <li key={day}><span>{day}</span><strong>{title}</strong></li>)}
             </ol>
+            <div className="sh-offer-chart" aria-hidden="true">
+              <svg viewBox="0 0 260 64" role="img" aria-label="Illustrative bars falling from baseline to after controls">
+                <rect x="8" y="8" width="34" height="46" fill="#6b5e3a" />
+                <rect x="56" y="20" width="34" height="34" fill="#6b5e3a" />
+                <rect x="104" y="32" width="34" height="22" fill="#8a773d" />
+                <rect x="152" y="40" width="34" height="14" fill="#ffd05a" />
+                <rect x="200" y="44" width="34" height="10" fill="#ffd05a" />
+                <line x1="0" y1="54" x2="252" y2="54" stroke="#ffd05a" strokeWidth="2" />
+              </svg>
+              <span>Baseline → after controls. Illustrative layout — your report plots your measured billing.</span>
+            </div>
             <p>{SERVICES.sprint.duration}</p>
             <p>No retainer required.</p>
             <a className="sh-link" {...sprintCheckoutProps("home-hero")}>{SPRINT_BUY_LABEL} ↗</a>
@@ -81,18 +144,24 @@ export default function Home() {
         </div>
       </div>
 
+      <LeakEstimator />
+
       <section className="sh-section sh-light" id="work" aria-labelledby="sh-scope">
         <div className="container">
           <p className="sh-label">01 / Operational problems</p>
           <h2 id="sh-scope">Where agent spend gets out of hand</h2>
           <div className="sh-deliverables">
-            {DELIVERABLES.map(({ title, body }, i) => (
-              <article key={title}>
-                <span aria-hidden="true">0{i + 1}</span>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </article>
-            ))}
+            {DELIVERABLES.map(({ title, body }, i) => {
+              const Icon = DELIVERABLE_ICONS[i];
+              return (
+                <article key={title}>
+                  <Icon className="sh-icon" />
+                  <span aria-hidden="true">0{i + 1}</span>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </article>
+              );
+            })}
           </div>
           <div className="sh-fit">
             <p><strong>Good fit:</strong> You already run agents or scheduled AI workflows and can share billing and run logs.</p>
@@ -175,10 +244,37 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="sh-section sh-light sh-explore" id="explore" aria-labelledby="sh-explore-title">
+        <div className="container">
+          <p className="sh-label">07 / Explore</p>
+          <h2 id="sh-explore-title">Everything AgentHive, one page away.</h2>
+          <div className="sh-explore-grid">
+            {EXPLORE_GROUPS.map((group) => (
+              <nav key={group.h} aria-label={group.h}>
+                <h3>{group.h}</h3>
+                {group.links.map((link) => (
+                  <a key={link.href} href={link.href} data-ph-cta="explore" data-ph-from="home-explore">{link.label}</a>
+                ))}
+              </nav>
+            ))}
+          </div>
+          <p className="sh-explore-guides">
+            Plain-English guides: <a href="/founder-stack/">founder stack</a> ·{" "}
+            <a href="/gifts-for-tech-founders/">gifts for tech founders</a> ·{" "}
+            <a href="/startup-website-hosting/">startup website hosting</a> ·{" "}
+            <a href="/business-email-new-domain/">business email on a new domain</a> ·{" "}
+            <a href="/ads/creative-calculator/">creative calculator</a> ·{" "}
+            <a href="/ads/ai-video-ads-for-shopify/">AI video ads for Shopify</a> ·{" "}
+            <a href="/muscle-memory-bot-template/">muscle-memory bot template</a> ·{" "}
+            <a href="/github-repo-to-windows-exe/">GitHub repo to Windows exe</a>
+          </p>
+        </div>
+      </section>
+
       <section className="sh-section sh-light" id="faq" aria-labelledby="sh-faq">
         <div className="container sh-split">
           <div>
-            <p className="sh-label">07 / Details</p>
+            <p className="sh-label">08 / Details</p>
             <h2 id="sh-faq">Before you buy</h2>
             <a className="sh-link" href="/consult">Read the full sprint scope</a>
           </div>
