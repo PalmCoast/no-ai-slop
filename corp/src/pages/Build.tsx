@@ -41,6 +41,7 @@ export default function Build() {
             width={784}
             height={1168}
             loading="lazy"
+            decoding="async"
           />
         </div>
       </div>

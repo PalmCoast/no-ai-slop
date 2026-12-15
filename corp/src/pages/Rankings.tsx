@@ -73,6 +73,7 @@ export default function Rankings() {
               width={1168}
               height={784}
               loading="lazy"
+              decoding="async"
             />
           </div>
         </div>

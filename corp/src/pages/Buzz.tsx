@@ -41,6 +41,7 @@ export default function Buzz() {
             alt="Illustration: crowned geometric bee mark"
             width={720}
             height={1073}
+            decoding="async"
           />
         </div>
 

@@ -12,6 +12,9 @@ import {
 } from "../../shared/brand";
 import { CONCIERGE_NAME, CONCIERGE_PATH, CONCIERGE_PRICE } from "../../shared/concierge";
 import { ASSESSMENT_LABEL, SERVICES, SPRINT_DELIVERABLES, assessmentLinkProps } from "../../shared/commercial";
+import { IconCheck, IconCopy, IconGauge, IconLayers, IconLoop, IconReport, IconRoute } from "../components/icons";
+
+const FIXES_ICONS = [IconLoop, IconCopy, IconRoute, IconLayers, IconGauge, IconReport] as const;
 
 const FIXES = [
   {
@@ -52,7 +55,10 @@ export default function Consult() {
     <>
       <section className="hero consult-hero">
         <div className="hero-media">
-          <img src="/brand/consult-operator.webp" alt="Illustration: gold honeycomb boardroom" width={1400} height={930} />
+          <picture>
+            <source media="(max-width: 820px)" srcSet="/brand/consult-operator-800.webp" />
+            <img src="/brand/consult-operator.webp" alt="Illustration: gold honeycomb boardroom" width={1400} height={930} fetchPriority="high" decoding="async" />
+          </picture>
         </div>
         <div className="hero-copy">
           <div className="eyebrow">
@@ -72,6 +78,14 @@ export default function Consult() {
             Not sure where to start? <a {...assessmentLinkProps("consult-hero")}>{ASSESSMENT_LABEL}</a>. No credentials or bill upload needed.
           </p>
         </div>
+        <aside className="consult-hero-dash" aria-label="What the sprint handoff includes">
+          <p className="consult-hero-dash__h">Your handoff includes</p>
+          <ul>
+            <li><IconCheck className="consult-hero-dash__i" /> Inventory with an owner for each agent, seat and key</li>
+            <li><IconCheck className="consult-hero-dash__i" /> Approved fixes shipped in your accounts, caps set</li>
+            <li><IconCheck className="consult-hero-dash__i" /> Before-and-after report and runbook</li>
+          </ul>
+        </aside>
       </section>
 
       <section className="section" id="what-you-get">
@@ -81,12 +95,16 @@ export default function Consult() {
             <p>We use invoices and run telemetry to prioritize the issues we can validate and address within the agreed scope.</p>
           </div>
           <div className="trust-grid consult-get">
-            {FIXES.map((item) => (
-              <article key={item.title} className="trust">
-                <h3>{item.title}</h3>
-                <p className="muted">{item.body}</p>
-              </article>
-            ))}
+            {FIXES.map((item, i) => {
+              const Icon = FIXES_ICONS[i];
+              return (
+                <article key={item.title} className="trust">
+                  <Icon className="ah-page-icon" />
+                  <h3>{item.title}</h3>
+                  <p className="muted">{item.body}</p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -175,7 +193,7 @@ export default function Consult() {
             </div>
           </div>
           <div className="frame consult-frame">
-            <img src="/brand/consult-operator.webp" alt="Illustration: gold honeycomb boardroom" width={1400} height={930} loading="lazy" />
+            <img src="/brand/consult-operator.webp" alt="Illustration: gold honeycomb boardroom" width={1400} height={930} loading="lazy" decoding="async" />
           </div>
         </div>
       </section>
