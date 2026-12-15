@@ -6,6 +6,7 @@ Founder: Daniel Graham, with 20+ years in enterprise IT and telecommunications a
 
 ## Enterprise services
 - [AI Spend Assessment](https://agenthiveinc.com/assessment): Free ($0). Share your spend range, providers, and main operational problem. No access, credentials, or bill upload needed.
+- [AI spend leak estimator](https://agenthiveinc.com/#estimator): pick your providers and rough monthly AI spend to see where AgentHive would look first, then carry that summary into the free assessment. Estimates use your own assumptions only; they are not measurements.
 - [Send Your AI Bill](https://agenthiveinc.com/send-your-bill): free. Send a redacted AI bill under a mutual NDA; get a written cost read and teardown video.
 - [Agent Audit & Stabilization Sprint](https://agenthiveinc.com/consult): $2,500 one time. Five business days from kickoff. Scoped agent inventory and spend baseline, redundant run and retry analysis, routing, context and cache opportunities, approved changes, spend controls, a before-and-after report, and a runbook. Direct Stripe checkout available on the scope page; no retainer required.
 - [Fractional AI Operations Retainer](https://agenthiveinc.com/concierge): $3,500/mo. Business-day monitoring and support, monthly cost and reliability reporting, and ongoing improvements. Billing, commitment and cancellation terms are confirmed in the written service agreement before you sign.

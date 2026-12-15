@@ -10,7 +10,10 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "indexnow:dry": "node scripts/ping-indexnow.mjs",
+    "og:generate": "python3 scripts/generate-og-images.py",
+    "sitemap:regen": "NODE_NO_WARNINGS=1 node --experimental-strip-types scripts/regen-sitemap.ts"
   },
   "dependencies": {
     "@netlify/blobs": "^10.0.8",
