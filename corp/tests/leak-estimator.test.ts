@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { validateAssessment } from "../shared/assessment";
 import {
@@ -84,5 +85,15 @@ describe("AI spend leak estimator logic", () => {
     expect(home).toContain("Not a measurement or a promise.");
     expect(home).toContain('href="/assessment?from=estimator"');
     expect(home).not.toMatch(/you are wasting|average company saves|guaranteed saving/i);
+  });
+
+  // Regression guard (preview QA crash): state updaters run after the event
+  // dispatch, when e.currentTarget is null. Slider values must be captured
+  // synchronously in the handler, and side effects must not live in updaters.
+  it("captures slider values synchronously instead of reading currentTarget in updaters", () => {
+    const src = readFileSync(new URL("../src/components/LeakEstimator.tsx", import.meta.url), "utf8");
+    expect(src).toContain("const value = Number(e.currentTarget.value);");
+    expect(src).not.toMatch(/setAssumptions\(\(prev\)\s*=>\s*\(\{[^}]*currentTarget/);
+    expect(src).not.toMatch(/setProviders\(\(prev\)/);
   });
 });

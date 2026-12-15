@@ -70,11 +70,9 @@ export default function LeakEstimator() {
 
   function toggleProvider(value: string) {
     trackEngaged();
-    setProviders((prev) => {
-      const next = prev.includes(value) ? prev.filter((p) => p !== value) : [...prev, value];
-      trackComplete(next);
-      return next;
-    });
+    const next = providers.includes(value) ? providers.filter((p) => p !== value) : [...providers, value];
+    setProviders(next);
+    trackComplete(next);
   }
 
   function toggleLeak(leak: LeakId) {
@@ -186,7 +184,8 @@ export default function LeakEstimator() {
                     value={assumptions[key]}
                     onChange={(e) => {
                       trackEngaged();
-                      setAssumptions((prev) => ({ ...prev, [key]: Number(e.currentTarget.value) }));
+                      const value = Number(e.currentTarget.value);
+                      setAssumptions((prev) => ({ ...prev, [key]: value }));
                     }}
                   />
                   <p className="leak-estimator__hint">{hint}</p>
