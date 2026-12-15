@@ -141,8 +141,23 @@ describe("/go mints and stores the click token (bot gate unchanged)", () => {
     expect(posted(fetchMock)[0].batch[0].properties.client_reference_id).toBe(ref);
   });
 
+  // 2026-12-15: curl is a scanner UA now — still today's bot 403, no token minted,
+  // nothing stored; only the captured event changes (go_scanner_hit, asserted elsewhere).
+  it("scanner curl keeps the 403, no token minted, nothing stored", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }));
+    const waits: Promise<unknown>[] = [];
+    const res = await go(
+      new Request("https://agenthiveinc.com/go/sprint", { headers: { "user-agent": "curl/8.4.0", referer: SITE_REFERER } }),
+      ctx("sprint", waits),
+    );
+    await Promise.all(waits);
+    expect(res.status).toBe(403);
+    expect(res.headers.get("location")).toBeNull();
+    expect(await res.text()).toBe(BOT_FORBIDDEN_BODY);
+    expect(writes.filter((w) => w.startsWith("go-tokens"))).toEqual([]);
+  });
+
   it.each([
-    ["curl", "curl/8.4.0"],
     ["Googlebot", "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"],
     ["GPTBot", "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.1)"],
     ["empty UA", ""],

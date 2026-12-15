@@ -171,7 +171,7 @@ describe("2026-12-07 booking app + First Workflow routes", () => {
     expect(res.status).toBe(302);
     expect(new URL(res.headers.get("location")!).searchParams.get("client_reference_id")).toMatch(/^ah_book-home_booking-setup/);
     const bot = await handler(
-      req("/go/first-workflow", { headers: { "user-agent": "curl/8.5.0", referer: "https://firstdeploy.ai/workflow/" } }),
+      req("/go/first-workflow", { headers: { "user-agent": "Googlebot/2.1", referer: "https://firstdeploy.ai/workflow/" } }),
       context("first-workflow") as never,
     );
     expect(bot.status).toBe(403);
@@ -256,10 +256,10 @@ describe("/go handler bot gate and human 302", () => {
     expect(res.headers.get("location")).toBeNull();
   });
 
+  // 2026-12-15: curl/python-requests also keep the 403 (status unchanged) but capture
+  // go_scanner_hit instead; covered in go-stitch-scanner.test.ts and the bot test below.
   it.each([
     ["Googlebot/2.1", "Googlebot/2.1 (+http://www.google.com/bot.html)"],
-    ["curl/", "curl/8.5.0"],
-    ["python-requests", "python-requests/2.32.3"],
     ["empty UA", ""],
   ])("returns 403 and no Location for %s", async (_label, ua) => {
     const fetchMock = vi.fn();
@@ -450,20 +450,32 @@ describe("/go handler bot gate and human 302", () => {
     expect(cookiesOf(res).some((c) => c.startsWith(`${ANON_COOKIE}=`))).toBe(false);
   });
 
-  it("still 403s a bot UA even when it sends a same-site Referer, a cookie, or a POST", async () => {
-    const fetchMock = vi.fn();
+  it("still 403s bot UAs even with a cookie/referer/POST; scanner UAs keep the 403 and capture go_scanner_hit only (2026-12-15)", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal("fetch", fetchMock);
-    const attempts: Request[] = [
-      req("/go/burn-book", { headers: { "user-agent": "curl/8.5.0", referer: SITE_REFERER } }),
+    const botRes = await handler(
       req("/go/burn-book", { headers: { "user-agent": "Googlebot/2.1", cookie: GO_OK_HEADER } }),
+      context("burn-book") as never,
+    );
+    expect(botRes.status).toBe(403);
+    expect(botRes.headers.get("location")).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    // Status unchanged from today (403, no Location); only the captured event differs.
+    for (const r of [
+      req("/go/burn-book", { headers: { "user-agent": "curl/8.5.0", referer: SITE_REFERER } }),
       req("/go/burn-book", { method: "POST", headers: { "user-agent": "python-requests/2.32.3" } }),
-    ];
-    for (const r of attempts) {
+    ]) {
       const res = await handler(r, context("burn-book") as never);
       expect(res.status).toBe(403);
       expect(res.headers.get("location")).toBeNull();
+      expect(await res.text()).toBe(BOT_FORBIDDEN_BODY);
     }
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    for (const call of fetchMock.mock.calls as Array<[string, RequestInit]>) {
+      const sent = JSON.parse(String(call[1].body)) as { batch: Array<{ event: string }> };
+      expect(sent.batch.map((e) => e.event)).toEqual(["go_scanner_hit"]);
+    }
   });
 });
 
@@ -574,11 +586,16 @@ describe("2026-11-27 traffic fixes", () => {
     expect(postedEvents(fetchMock)).toEqual(["go_click"]);
   });
 
-  it("still shows the interstitial for retainer from X, and 403s bots from X", async () => {
-    vi.stubGlobal("fetch", vi.fn());
-    const r1 = await handler(req("/go/retainer?utm_source=x", { headers: { "user-agent": BROWSER_UA } }), context("retainer") as never);
+  it("still shows the interstitial for retainer from X, and 403s bots from X (scanner UAs keep the 403, 2026-12-15)", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+    const waits: Promise<unknown>[] = [];
+    const r1 = await handler(req("/go/retainer?utm_source=x", { headers: { "user-agent": BROWSER_UA } }), context("retainer", waits) as never);
+    await Promise.all(waits);
     expect(r1.status).toBe(200);
-    const r2 = await handler(req("/go/sprint?utm_source=x", { headers: { "user-agent": "curl/8.14.1", referer: "https://t.co/x" } }), context("sprint") as never);
+    // Scanner UA or not, a bot-classified UA keeps today's 403 on Stripe slugs.
+    const r2 = await handler(req("/go/sprint?utm_source=x", { headers: { "user-agent": "curl/8.14.1", referer: "https://t.co/x" } }), context("sprint", waits) as never);
+    await Promise.all(waits);
     expect(r2.status).toBe(403);
     expect(r2.headers.get("location")).toBeNull();
     const r3 = await handler(req("/go/sprint?utm_source=x", { headers: { "user-agent": "Twitterbot/1.0" } }), context("sprint") as never);
@@ -625,15 +642,22 @@ describe("2026-11-27 traffic fixes", () => {
     expect(ev.properties.cta).toBe("triage");
   });
 
-  it("/go/triage 302s bots and internal hits without PostHog", async () => {
-    const fetchMock = vi.fn();
+  it("/go/triage 302s bots and internal hits; curl captures go_scanner_hit only, internal captures nothing (2026-12-15)", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal("fetch", fetchMock);
-    const a = await handler(req("/go/triage", { headers: { "user-agent": "curl/8.14.1" } }), context("triage") as never);
-    const b = await handler(req("/go/triage", { headers: { "user-agent": BROWSER_UA, "x-forwarded-for": "104.28.1.2" } }), context("triage") as never);
+    const waits: Promise<unknown>[] = [];
+    const a = await handler(req("/go/triage", { headers: { "user-agent": "curl/8.14.1" } }), context("triage", waits) as never);
+    await Promise.all(waits);
     expect(a.status).toBe(302);
-    expect(b.status).toBe(302);
     expect(a.headers.get("location")).toBe(TRIAGE_SCHEDULE_URL);
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const sentA = JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body)) as { batch: Array<{ event: string }> };
+    expect(sentA.batch.map((e) => e.event)).toEqual(["go_scanner_hit"]);
+
+    const b = await handler(req("/go/triage", { headers: { "user-agent": BROWSER_UA, "x-forwarded-for": "104.28.1.2" } }), context("triage", waits) as never);
+    await Promise.all(waits);
+    expect(b.status).toBe(302);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -646,6 +670,7 @@ describe("retired ads-engine link", () => {
 
 describe("2026-11-30 /go/ads-engine", () => {
   it("301s straight to the sprint page for humans and bots", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }));
     const { default: handler } = await import("../netlify/functions/go");
     for (const ua of ["Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36", "curl/8.0"]) {
       const res = await handler(new Request("https://agenthiveinc.com/go/ads-engine", { headers: { "user-agent": ua } }), { params: { name: "ads-engine" } } as never);
@@ -694,7 +719,7 @@ describe("2026-12-02 intent-click fix", () => {
     JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body)) as { batch: Array<{ event: string; properties: Record<string, unknown> }> };
 
   it("bumps the go lib version so the live function is identifiable", () => {
-    expect(GO_LIB_VERSION).toBe("2026-12-02");
+    expect(GO_LIB_VERSION).toBe("2026-12-15");
   });
   it("tags a stitched server click id_stitched=true, source=server, with the browser click id", async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });
@@ -711,7 +736,7 @@ describe("2026-12-02 intent-click fix", () => {
       expect(e.properties.id_source).toBe("stitch");
       expect(e.properties.source).toBe("server");
       expect(e.properties.client_click_id).toBe("k1abc23xyz");
-      expect(e.properties.$lib_version).toBe("2026-12-02");
+      expect(e.properties.$lib_version).toBe("2026-12-15");
     }
   });
   it("tags an unstitched server click id_stitched=false with where its identity came from", async () => {
