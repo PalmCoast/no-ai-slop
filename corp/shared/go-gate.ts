@@ -27,7 +27,7 @@ export const TEST_RE = /ah-clicktest/i;
 
 // 2026-12-15: scripted clients that sweep /go/* without a browser session behind them.
 // Checked only when the request carries no client distinct_id (see hasClientDistinctId);
-// a hit gets a plain redirect plus a go_scanner_hit capture instead of go_click.
+// a hit captures go_scanner_hit instead of go_click/triage_click. Response status is unchanged.
 export const SCANNER_UA_RE = /Lightpanda|HeadlessChrome|python-requests|curl|Go-http|node-fetch/i;
 
 export const BOT_FORBIDDEN_BODY = "Checkout links open for people, not bots.";

@@ -8,6 +8,7 @@ vi.mock("@netlify/blobs", () => ({
 import handler from "../netlify/functions/go";
 import { goTarget, GO_LINKS } from "../shared/go-links";
 import {
+  BOT_FORBIDDEN_BODY,
   GO_OK_COOKIE,
   phIdsFromUrl,
   recordIpSlugHit,
@@ -158,15 +159,16 @@ describe("2026-12-15 scanner filtering", () => {
     expect(SCANNER_UA_RE.test("Twitterbot/1.0")).toBe(false);
   });
 
-  it("curl with no ids: plain 302 to the exact goTarget destination, go_scanner_hit only", async () => {
+  it("curl with no ids on a Stripe slug: today's bot 403 unchanged, go_scanner_hit only", async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal("fetch", fetchMock);
     const waits: Promise<unknown>[] = [];
     const res = await handler(req("/go/burn-book", { headers: { "user-agent": "curl/8.5.0" } }), context("burn-book", waits) as never);
     await Promise.all(waits);
-    expect(res.status).toBe(302);
-    // Plain redirect: no paid-stitch token minted, byte-identical to goTarget's own output.
-    expect(res.headers.get("location")).toBe(goTarget("burn-book", "direct"));
+    // Status is exactly today's bot gate (POST-only checkout hardening); only the event changes.
+    expect(res.status).toBe(403);
+    expect(res.headers.get("location")).toBeNull();
+    expect(await res.text()).toBe(BOT_FORBIDDEN_BODY);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const batch = sentBatch(fetchMock);
     expect(batch.map((e) => e.event)).toEqual(["go_scanner_hit"]);
@@ -186,7 +188,7 @@ describe("2026-12-15 scanner filtering", () => {
       context("burn-book", waits) as never,
     );
     await Promise.all(waits);
-    expect(res.status).toBe(302);
+    expect(res.status).toBe(403);
     expect(sentBatch(fetchMock).map((e) => e.event)).toEqual(["go_scanner_hit"]);
   });
 
@@ -255,8 +257,9 @@ describe("2026-12-15 scanner filtering", () => {
     expect(third.map((e) => e.event)).toEqual(["go_scanner_hit"]);
     expect(third[0].properties.slug).toBe("pack");
     expect(third[0].properties.reason).toBe("ip_velocity");
-    // Plain redirect on the velocity hit: exact goTarget output, no paid-stitch token.
-    expect(r3.headers.get("location")).toBe(goTarget("pack", "consult"));
+    // Status/destination unchanged for a gated human-UA hit (today's 302, token minted as today);
+    // only the captured event changed.
+    expect(noTok(r3.headers.get("location"))).toBe(goTarget("pack", "consult"));
   });
 });
 

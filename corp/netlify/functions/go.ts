@@ -184,8 +184,7 @@ export default async (req: Request, context: Context) => {
   const gate = bot ? null : resolveGoGate(req, url, name);
   // 2026-12-05 paid-stitch: a person who is actually being sent to a Stripe link gets an opaque click token
   // appended to client_reference_id. Bots and interstitial views keep the plain reference (no token minted).
-  // 2026-12-15: scanner hits get the plain reference too (no token, no click-token record).
-  const clickToken = gate && !verdict.scanner && GO_LINKS[name]?.kind === "stripe" ? newClickToken() : "";
+  const clickToken = gate && GO_LINKS[name]?.kind === "stripe" ? newClickToken() : "";
   const target = clickToken ? goTarget(name, from, clickToken)! : baseTarget;
   const dest = new URL(target);
 
@@ -214,15 +213,13 @@ export default async (req: Request, context: Context) => {
     }
   }
 
-  // 2026-12-15: no browser identity + scripted UA (or IP velocity) never blocks the redirect:
-  // plain 302 to the same destination today's gated click uses, go_scanner_hit only.
-  // Non-scanner bots (e.g. Googlebot) keep the 403 below, and ph_did does not rescue a bot UA.
+  // 2026-12-15: no browser identity + scripted UA (or IP velocity) changes only which event is
+  // captured (go_scanner_hit below, normal go_click/buy_click suppressed further down). The
+  // response itself is untouched: bot UAs keep today's 403 (POST-only checkout hardening),
+  // prefetch keeps 204, the interstitial keeps 200, gated clicks keep today's 302 + token.
+  // ph_did does not rescue a bot UA from the 403.
   if (verdict.scanner) {
-    await captureScannerHit(req, context, verdict, name, from, new URL(baseTarget), url, referer);
-    if (prefetch) {
-      return new Response(null, { status: 204, headers: noStore });
-    }
-    return new Response(null, { status: 302, headers: { ...noStore, location: baseTarget } });
+    await captureScannerHit(req, context, verdict, name, from, dest, url, referer);
   }
 
   if (bot) {
@@ -243,7 +240,7 @@ export default async (req: Request, context: Context) => {
     // the confirm POST then logs buy_click only, so one click is one go_click.
     if (req.method === "GET") {
       const ip = clientIp(req, context);
-      if (kind === "human" && !isInternalTraffic(ip, ua)) {
+      if (kind === "human" && !verdict.scanner && !isInternalTraffic(ip, ua)) {
         const { id } = distinctIdFromRequest(req);
         const cap = captureIdentity(req, verdict.phDid, verdict.phSid, id);
         const props = goClickProperties({
@@ -283,7 +280,7 @@ export default async (req: Request, context: Context) => {
     sessionId: cap.sessionId, idInfo: cap.idInfo, via: cap.via,
   });
   const internal = kind !== "human" || isInternalTraffic(properties.$ip, ua);
-  if (!internal) {
+  if (!internal && !verdict.scanner) {
     const send = captureGoEvents(cap.captureId, properties).catch((e: unknown) => console.error("go: posthog capture failed", e));
     if (context.waitUntil) context.waitUntil(send);
     else await send;
@@ -321,6 +318,11 @@ async function triage(req: Request, context: Context, url: URL, referer: string,
   // 2026-12-15: scanner hits keep today's triage 302 (bots already got it here), capture go_scanner_hit only.
   if (verdict.scanner) {
     await captureScannerHit(req, context, verdict, "triage", from, new URL(TRIAGE_SCHEDULE_URL), url, referer);
+    // Keep the ah_go_id cookie today's human triage capture sets, so the next visit carries an identity.
+    if (req.method === "GET" && !isPrefetch(req) && kind === "human" && !isInternalTraffic(clientIp(req, context), ua)) {
+      const { setCookie } = distinctIdFromRequest(req);
+      if (setCookie) headers.append("set-cookie", setCookie);
+    }
     return new Response(null, { status: 302, headers });
   }
   if (req.method === "GET" && !isPrefetch(req) && kind === "human") {
