@@ -12,6 +12,7 @@ import { HOME_FAQS } from "../../shared/faqs";
 import { ASSESSMENT_LABEL, SERVICES, assessmentLinkProps } from "../../shared/commercial";
 import { DANIEL_VERIFIED_TRAINING } from "../../shared/author";
 import FinOpsCalculator from "../components/FinOpsCalculator";
+import InvestorPartnerRequest from "../components/InvestorPartnerRequest";
 import LeakEstimator from "../components/LeakEstimator";
 import { IconGauge, IconInventory, IconReport } from "../components/icons";
 import "./home.css";
@@ -306,6 +307,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <InvestorPartnerRequest />
     </div>
   );
 }

@@ -173,6 +173,7 @@ export default function Layout() {
                 <Link to="/website-redesign-see-it-before-you-pay">Small-business guides</Link>
                 <Link to="/trust">Trust &amp; Security</Link>
                 <Link to="/trust#privacy">Privacy</Link>
+                <a href="/#investors">Investors &amp; Partners (By Request)</a>
               </div>
               <div>
                 <p className="ah-foot-h">More</p>
