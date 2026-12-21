@@ -31,5 +31,17 @@
       <select name="primary_challenge"></select>
       <textarea name="billing_summary"></textarea>
     </form>
+    <form name="investor-partner-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="investor-partner-request" />
+      <input name="bot-field" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="firm_role" />
+      <select name="inquiry_type">
+        <option value="pre-seed-investor">Pre-Seed Investor</option>
+        <option value="strategic-partner">Strategic or Referral Partner</option>
+      </select>
+      <textarea name="note"></textarea>
+    </form>
   </body>
 </html>
