@@ -21,6 +21,13 @@ export default function BotLock() {
           AES-256-GCM vault, a signed hash-chained audit log, deny-by-default scope checks, and a kill switch.
         </p>
         <p>
+          Before you connect an MCP server, you can run the{" "}
+          <a href="https://mcpgatekeeper.agenthiveinc.com/checks/?utm_source=agenthiveinc.com&amp;utm_medium=crosslink&amp;utm_campaign=blitz-dec2026&amp;utm_content=inline-bot-lock">
+            MCP security checks aligned to OWASP MCP Top 10
+          </a>{" "}
+          from MCP Gatekeeper, another AgentHive Inc tool.
+        </p>
+        <p>
           Bot Lock does not have a custom domain yet, so this page is the listing on agenthiveinc.com. The live app is
           on our Netlify site.
         </p>

@@ -186,6 +186,14 @@ export default function Layout() {
           </div>
 
           <div className="ah-foot-id">
+            <p className="ah-foot-products">
+              AgentHive products:{" "}
+              <a href="https://fusebox.agenthiveinc.com/?utm_source=agenthiveinc.com&utm_medium=crosslink&utm_campaign=blitz-dec2026&utm_content=footer-strip">Fusebox</a> ·{" "}
+              <a href="https://mcpgatekeeper.agenthiveinc.com/?utm_source=agenthiveinc.com&utm_medium=crosslink&utm_campaign=blitz-dec2026&utm_content=footer-strip">MCP Gatekeeper</a> ·{" "}
+              <a href="https://outclause.agenthiveinc.com/?utm_source=agenthiveinc.com&utm_medium=crosslink&utm_campaign=blitz-dec2026&utm_content=footer-strip">Outclause</a> ·{" "}
+              <a href="https://claimproof.agenthiveinc.com/?utm_source=agenthiveinc.com&utm_medium=crosslink&utm_campaign=blitz-dec2026&utm_content=footer-strip">ClaimProof</a> ·{" "}
+              <a href="https://saveexit.agenthiveinc.com/?utm_source=agenthiveinc.com&utm_medium=crosslink&utm_campaign=blitz-dec2026&utm_content=footer-strip">SAVE Exit</a>
+            </p>
             <p>
               <strong>{BRAND_NAME}</strong> · {LEGAL_NAME} · agenthiveinc.com · {FOOTER_LINE.replace(`${BRAND_NAME} · `, "")}
             </p>

@@ -40,6 +40,13 @@ export default function EnterpriseTopic() {
                   {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
                 </ul>
               )}
+              {section.related && (
+                <p>
+                  {section.related.before}
+                  <a href={section.related.href}>{section.related.anchor}</a>
+                  {section.related.after ?? ""}
+                </p>
+              )}
             </div>
           </div>
         </section>

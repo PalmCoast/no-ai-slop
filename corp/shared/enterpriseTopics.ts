@@ -3,6 +3,8 @@ export type EnterpriseSection = {
   h2: string;
   paragraphs: readonly string[];
   bullets?: readonly string[];
+  /** Optional single contextual cross-link rendered after the section body (blitz Dec 2026). */
+  related?: { before: string; href: string; anchor: string; after?: string };
 };
 
 export type EnterpriseTopic = {
@@ -46,6 +48,7 @@ export const ENTERPRISE_TOPICS: readonly EnterpriseTopic[] = [
           "A smaller model might handle routine classifications just fine and still miss the exception that matters. Replay representative work, including the awkward cases, against the current setup and the proposed change. Compare cost, quality, and latency before touching production.",
           "Model routing, stable-prefix caching, and shorter context are options to test. If the real driver is a job that runs too often, change the trigger before tuning the prompt.",
         ],
+        related: { before: "To see where a bill is going before changing anything, run ", href: "https://fusebox.agenthiveinc.com/?utm_source=agenthiveinc.com&utm_medium=crosslink&utm_campaign=blitz-dec2026&utm_content=inline-ai-finops", anchor: "hard dollar caps per API key with Fusebox", after: ", AgentHive Inc’s spend circuit breaker for AI API keys." }
       },
       {
         id: "finance-readout",
@@ -84,6 +87,7 @@ export const ENTERPRISE_TOPICS: readonly EnterpriseTopic[] = [
           "Give agents only the tool access they need; review changes that expand what they can write or send.",
           "Record the owner and fallback for a job tied to a person's subscription or API key.",
         ],
+        related: { before: "For a worked list of how budgets get blown, see ", href: "https://fusebox.agenthiveinc.com/scenarios/?utm_source=agenthiveinc.com&utm_medium=crosslink&utm_campaign=blitz-dec2026&utm_content=inline-ai-spend-governance", anchor: "AI agent cost runaway scenarios", after: " from Fusebox." }
       },
       {
         id: "review",
@@ -122,6 +126,7 @@ export const ENTERPRISE_TOPICS: readonly EnterpriseTopic[] = [
         paragraphs: [
           "A read can often retry safely. A message, charge, or ticket update may already have succeeded when the tool times out. Where a workflow writes to another system, check whether independent retries can duplicate the action. Set retry and step limits, give failures a route to a person, and define when to fall back to manual work.",
         ],
+        related: { before: "Agents that call tools in a loop are easier to contain when you first ", href: "https://mcpgatekeeper.agenthiveinc.com/?utm_source=agenthiveinc.com&utm_medium=crosslink&utm_campaign=blitz-dec2026&utm_content=inline-ai-agent-reliability", anchor: "scan MCP server permissions with MCP Gatekeeper", after: "." }
       },
       {
         id: "change-review",
