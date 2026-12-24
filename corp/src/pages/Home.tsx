@@ -10,7 +10,6 @@ import {
 } from "../../shared/brand";
 import { HOME_FAQS } from "../../shared/faqs";
 import { ASSESSMENT_LABEL, SERVICES, assessmentLinkProps } from "../../shared/commercial";
-import { DANIEL_VERIFIED_TRAINING } from "../../shared/author";
 import FinOpsCalculator from "../components/FinOpsCalculator";
 import InvestorPartnerRequest from "../components/InvestorPartnerRequest";
 import LeakEstimator from "../components/LeakEstimator";
@@ -238,8 +237,8 @@ export default function Home() {
         <div className="container sh-split">
           <div><p className="sh-label">06 / Founder</p><h2 id="sh-founder">Work directly with Daniel Graham.</h2></div>
           <div>
-            <p>AgentHive reports more than 20 years of enterprise IT and telecommunications experience for Daniel. He leads the assessment, implementation, and handoff.</p>
-            <p><a className="sh-link" href={DANIEL_VERIFIED_TRAINING.url}>Verify: {DANIEL_VERIFIED_TRAINING.name}</a></p>
+            <p>Daniel Graham is Founder of AgentHive Inc in Palm Coast, Florida, with 20+ years of enterprise IT, telecom, and production AI delivery. He leads the assessment, implementation, and handoff.</p>
+            <p><a className="sh-link" href="/consult#verified-credentials">See verified credentials</a></p>
             <a className="sh-link" href="/about">About the founder</a>
           </div>
         </div>

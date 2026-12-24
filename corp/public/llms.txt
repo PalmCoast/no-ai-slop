@@ -2,7 +2,7 @@
 
 > AgentHive Inc (AGENTHIVEINCCOM LLC, Palm Coast, Florida) provides AI FinOps, Agent Reliability & Fractional AI Operations for engineering and operations leaders who already run production agents or automated workflows. Typical clients are funded technology teams with 30 to 200 people.
 
-Founder: Daniel Graham, with 20+ years in enterprise IT and telecommunications as reported by AgentHive. See https://agenthiveinc.com/about.
+Founder: Daniel Graham, Founder of AgentHive Inc in Palm Coast, Florida, with 20+ years of enterprise IT, telecom, and production AI delivery. See https://agenthiveinc.com/about and https://agenthiveinc.com/consult#verified-credentials.
 
 ## Enterprise services
 - [AI Spend Assessment](https://agenthiveinc.com/assessment): Free ($0). Share your spend range, providers, and main operational problem. No access, credentials, or bill upload needed.
