@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import FaqList from "../components/FaqList";
 import AuthorCard from "../components/AuthorCard";
+import Certifications from "../components/Certifications";
 import { CONSULT_FAQS } from "../../shared/faqs";
 import {
   CONSULT_DISPLAY,
@@ -52,7 +53,7 @@ const DAYS = [
 
 export default function Consult() {
   return (
-    <>
+    <div className="consult-page">
       <section className="hero consult-hero">
         <div className="hero-media">
           <picture>
@@ -158,7 +159,14 @@ export default function Consult() {
       </section>
 
       <section className="section section-alt" id="credentials">
-        <div className="container"><AuthorCard linked /></div>
+        <div className="container consult-credentials">
+          <div className="section-head">
+            <h2>Who does the work</h2>
+            <p>Daniel Graham leads the sprint. Every credential below has a public verify or badge link.</p>
+          </div>
+          <AuthorCard linked credentialsHref="#verified-credentials" />
+          <Certifications embedded />
+        </div>
       </section>
 
       <section className="section" id="faq">
@@ -197,6 +205,6 @@ export default function Consult() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
