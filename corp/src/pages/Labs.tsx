@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Link } from "react-router-dom";
 import { cardHref, HIVE_SITES, type HiveSite, type SiteCategory } from "../../shared/portfolio";
 
@@ -15,6 +16,18 @@ const GROUPS: readonly CatalogGroup[] = [
   { id: "studio", title: "Voice and interfaces", description: "Projects that explore how people interact with AI.", categories: ["studio"] },
   { id: "experiments", title: "Experiments and prototypes", description: "Projects to explore in their repositories.", categories: ["lab"] },
   { id: "company", title: "Company and services", description: "The company and service sites behind the catalog.", categories: ["flagship", "ops"] },
+];
+
+// Blitz Dec 2026 products (released Dec 23, 2026). Shown as hub cards on /labs only;
+// kept out of HIVE_SITES so rankings and the homepage portfolio stay unchanged.
+const BLITZ_UTM = "utm_source=agenthiveinc.com&utm_medium=crosslink&utm_campaign=blitz-dec2026&utm_content=hub-card-labs";
+
+const BLITZ_PRODUCTS: readonly { name: string; url: string; anchor: string; description: string }[] = [
+  { name: "Fusebox", url: "https://fusebox.agenthiveinc.com/", anchor: "Fusebox: circuit breaker for AI API keys", description: "Bill Autopsy for AI API spend, with hard dollar caps per key so a runaway agent trips the breaker instead of the budget." },
+  { name: "MCP Gatekeeper", url: "https://mcpgatekeeper.agenthiveinc.com/", anchor: "MCP Gatekeeper: MCP server security scanner", description: "Scans MCP server configs and tool permissions, and grades public MCP servers against a published checklist." },
+  { name: "Outclause", url: "https://outclause.agenthiveinc.com/", anchor: "Outclause: vendor auto-renewal trap finder", description: "Finds auto-renewal notice windows in vendor contracts and builds a kill calendar with non-renewal notices." },
+  { name: "ClaimProof", url: "https://claimproof.agenthiveinc.com/", anchor: "ClaimProof: claim denial appeal packets", description: "Decodes health-claim denial letters and prepares a formal appeal packet. Educational self-help." },
+  { name: "SAVE Exit Plan", url: "https://saveexit.agenthiveinc.com/", anchor: "SAVE Exit Plan: repayment transition calculator", description: "Compares federal student loan repayment plans after SAVE and prepares a servicer switch packet. Educational self-help." },
 ];
 
 function CatalogCard({ site }: { site: HiveSite }) {
@@ -38,6 +51,50 @@ function CatalogCard({ site }: { site: HiveSite }) {
   );
 }
 
+function CatalogGroupSection({ group, index }: { group: CatalogGroup; index: number }) {
+  const sites = HIVE_SITES.filter((site) => group.categories.includes(site.category));
+  if (sites.length === 0) return null;
+
+  return (
+    <section
+      className={index % 2 === 0 ? "section section-alt" : "section"}
+      aria-labelledby={"labs-" + group.id}
+    >
+      <div className="container">
+        <div className="section-head">
+          <h2 id={"labs-" + group.id}>{group.title}</h2>
+          <p>{group.description}</p>
+        </div>
+        <div className="card-grid cols-3">
+          {sites.map((site) => <CatalogCard key={site.slug} site={site} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BlitzSection() {
+  return (
+    <section className="section" aria-labelledby="labs-blitz">
+      <div className="container">
+        <div className="section-head">
+          <h2 id="labs-blitz">New in December 2026</h2>
+          <p>Five focused tools AgentHive Inc released this month, each with a free check you can run in the browser.</p>
+        </div>
+        <div className="card-grid cols-3">
+          {BLITZ_PRODUCTS.map((item) => (
+            <article className="card" key={item.name}>
+              <p className="eyebrow">Released</p>
+              <h3><a href={item.url + "?" + BLITZ_UTM}>{item.anchor}</a></h3>
+              <p className="muted">{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Labs() {
   return (
     <>
@@ -48,28 +105,12 @@ export default function Labs() {
           <p className="lede">Browse the tools we’ve released and the prototypes we’re still exploring. This is the product catalog, separate from our enterprise engagements.</p>
         </div>
       </section>
-      {GROUPS.map((group, index) => {
-        const sites = HIVE_SITES.filter((site) => group.categories.includes(site.category));
-        if (sites.length === 0) return null;
-
-        return (
-          <section
-            key={group.id}
-            className={index % 2 === 0 ? "section section-alt" : "section"}
-            aria-labelledby={`labs-${group.id}`}
-          >
-            <div className="container">
-              <div className="section-head">
-                <h2 id={`labs-${group.id}`}>{group.title}</h2>
-                <p>{group.description}</p>
-              </div>
-              <div className="card-grid cols-3">
-                {sites.map((site) => <CatalogCard key={site.slug} site={site} />)}
-              </div>
-            </div>
-          </section>
-        );
-      })}
+      {GROUPS.map((group, index) => (
+        <Fragment key={group.id}>
+          {group.id === "experiments" && <BlitzSection />}
+          <CatalogGroupSection group={group} index={index} />
+        </Fragment>
+      ))}
     </>
   );
 }

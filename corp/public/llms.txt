@@ -31,6 +31,11 @@ Founder: Daniel Graham, with 20+ years in enterprise IT and telecommunications a
 - [Disclosure](https://agenthiveinc.com/disclosure): We earn commissions only on tools we use ourselves. Partner and referral links are marked rel="sponsored".
 - [Bot Lock](https://agenthiveinc.com/bot-lock): Lock down agent and tool access. Policy, audit, and least privilege. Field Kit $49, Pro $149, one-time. Free Bot Lock Check.
 - [Sonaris](https://agenthiveinc.com/sonaris): Real-time voice layer for an AI assistant. Captions, turn-taking, persona voices, and a memory file.
+- [Fusebox](https://fusebox.agenthiveinc.com/): circuit breaker for AI API keys; free AI Bill Autopsy and hard dollar caps per key.
+- [MCP Gatekeeper](https://mcpgatekeeper.agenthiveinc.com/): MCP server security scanner with a public MCP server security leaderboard.
+- [Outclause](https://outclause.agenthiveinc.com/): vendor auto-renewal trap finder with a kill calendar and non-renewal notices.
+- [ClaimProof](https://claimproof.agenthiveinc.com/): claim denial letter decoder and formal appeal packet builder (educational self-help).
+- [SAVE Exit Plan](https://saveexit.agenthiveinc.com/): student loan repayment transition calculator and servicer switch packet (educational self-help).
 
 ## First Deploy AI (an AgentHive Inc service brand)
 - [First Deploy AI](https://firstdeploy.ai/): implementation, deployment, and stabilization services, including a separate prototype path for owner-operated businesses. AgentHive Inc is the canonical source for enterprise FinOps scope and pricing.
