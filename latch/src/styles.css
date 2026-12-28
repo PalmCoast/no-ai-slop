@@ -256,6 +256,10 @@ footer {
   display: grid;
   gap: 0.35rem;
 }
+footer .duns-badge {
+  width: 72px;
+  height: 72px;
+}
 
 .scrim {
   position: fixed;

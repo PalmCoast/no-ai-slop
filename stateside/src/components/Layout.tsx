@@ -62,6 +62,14 @@ export function Layout() {
             <Link to="/policies">Posting rules &amp; non-discrimination policy</Link>
             <Link to="/employer">Employers</Link>
           </div>
+          <img
+            className="duns-badge"
+            src="/duns-registered.png"
+            alt="D-U-N-S Registered"
+            width={72}
+            height={72}
+            loading="lazy"
+          />
         </div>
       </footer>
     </>

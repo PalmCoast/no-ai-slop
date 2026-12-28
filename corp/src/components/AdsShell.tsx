@@ -50,6 +50,14 @@ export default function AdsShell({
         <div className="ads-wrap">
           <p>{ADS_FOOTER_NOTE}</p>
           <p>© 2026 AgentHive Inc</p>
+          <img
+            className="duns-badge"
+            src="/duns-registered.png"
+            alt="D-U-N-S Registered"
+            width={72}
+            height={72}
+            loading="lazy"
+          />
         </div>
       </footer>
     </div>

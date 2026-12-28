@@ -475,6 +475,10 @@ html.ah-lock body { overflow: hidden; }
   color: #b9a888;
 }
 .ah-foot-id strong { color: var(--ink); }
+.ah-foot .duns-badge {
+  width: 72px;
+  height: 72px;
+}
 .ah-foot-fine {
   display: grid;
   gap: 0.35rem;

@@ -488,11 +488,17 @@ footer {
 .footer-bottom {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 1rem;
   color: var(--muted);
   font-size: 0.85rem;
   border-top: 1px solid var(--line);
   padding-top: 1rem;
+}
+.footer-bottom .duns-badge {
+  width: 72px;
+  height: 72px;
 }
 
 @media (max-width: 960px) {
