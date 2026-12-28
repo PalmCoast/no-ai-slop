@@ -419,6 +419,8 @@ export const GO_PRICES: Record<string, { price: number; billing: "once" | "month
   "pq-addon": { price: 750, billing: "once" },
   "readiness-check": { price: 249, billing: "once" },
   "readiness-tabletop": { price: 1500, billing: "once" },
+  "tailnet-review": { price: 99, billing: "once" },
+  "tailnet-lockdown": { price: 399, billing: "once" },
   "booking-setup": { price: 100, billing: "once" },
   "booking-monthly": { price: 10, billing: "month" },
   "first-workflow": { price: 97, billing: "once" },

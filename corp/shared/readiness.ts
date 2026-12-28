@@ -237,4 +237,67 @@ export const RD_CLOSE_HEADLINE = "Put your plan on paper before you need it.";
 export const RD_CLOSE_BODY =
   "Start with the $249 Readiness Check, or book a free 30-minute call and we'll help you pick the right tier.";
 
-export const RD_PRERENDER_HTML = `<main id="route-readiness" class="section"><div class="container"><h1 class="display">${RD_H1}</h1><p class="lede">${RD_SUBHEAD}</p><p><a href="/go/readiness-check?from=readiness-prerender" data-product="readinesscheck249" data-utm-source="dir" data-utm-medium="page" data-utm-content="readiness-prerender-check">${RD_TIERS[0].cta}</a> · <a href="${RD_SCOPE_URL}" data-ph-cta="readiness-scope" data-ph-from="readiness-prerender">${RD_CALL_LABEL}</a></p><h2>Why this matters</h2><p>${RD_WHY_INTRO}</p><ul>${RD_INCIDENTS.map((i) => `<li>${i.date}: ${i.text} <a href="${i.url}">${i.source}</a></li>`).join("")}</ul><p>${RD_WHY_CLOSE}</p><ul>${RD_PROOF.map((p) => `<li>${p}</li>`).join("")}</ul><h2>Three ways to test your plan</h2><ul>${RD_TIERS.map((t) => `<li><strong>${t.name}</strong>, ${t.price} (${t.priceNote}). ${t.blurb}${t.slug ? ` <a href="/go/${t.slug}?from=readiness-prerender" data-product="${t.product}" data-utm-source="dir" data-utm-medium="page" data-utm-content="readiness-prerender-${t.id}">${t.cta}</a>` : ` <a href="${RD_SCOPE_URL}" data-ph-cta="readiness-scope" data-ph-from="readiness-prerender">${t.cta}</a>`}</li>`).join("")}</ul><h2>What the test covers</h2><ul>${RD_COVERS.map((c) => `<li>${c.title} ${c.body}</li>`).join("")}</ul><ul>${RD_GET.map((g) => `<li><strong>${g.title}</strong> ${g.body}</li>`).join("")}</ul><h3>The five scenarios in the Tabletop Test</h3><ol>${RD_SCENARIOS.map((s) => `<li>${s}</li>`).join("")}</ol><h2>How it works</h2><ol>${RD_STEPS.map((s, i) => `<li>${i + 1}. ${s.title}. ${s.body}</li>`).join("")}</ol><h2>Who it's for</h2><ul>${RD_FOR.map((f) => `<li><strong>${f.title}</strong> ${f.body}</li>`).join("")}</ul><h2>What this is, and what it is not</h2><ul>${RD_LIMITS.map((l) => `<li>${l}</li>`).join("")}</ul><h2>FAQ</h2>${RD_FAQS.map((f) => `<p><strong>${f.q}</strong> ${f.a}</p>`).join("")}<h2>${RD_CLOSE_HEADLINE}</h2><p>${RD_CLOSE_BODY}</p><p>Questions? Call (320) 335-6186.</p></div></main>`;
+
+export const RD_TAILNET_REVIEW_URL = "https://buy.stripe.com/3cI9ATa6U5yPePb41Y2ZO2t";
+export const RD_TAILNET_LOCKDOWN_URL = "https://buy.stripe.com/cNieVdfreaT90Yl9mi2ZO2u";
+export const RD_TAILNET_HEADLINE = "Know what your servers can reach, not just how you reach them.";
+export const RD_TAILNET_INTRO =
+  "Tailscale's default policy lets every device on a new tailnet connect to every other device on every port (Tailscale docs). If you never changed it, a cloud server or AI agent box can start connections to your laptop, NAS or office PC.";
+export const RD_TAILNET_LIMIT =
+  "An outside scan cannot see a tailnet policy. For the review, you share your exported policy file and device list, and we change nothing.";
+export const RD_TAILNET_DOCS = "https://tailscale.com/docs/features/access-control/acls";
+
+export type RdTailnetOffer = {
+  id: string;
+  slug: string;
+  product: string;
+  name: string;
+  price: string;
+  priceNote: string;
+  checkout: string;
+  blurb: string;
+  bullets: string[];
+  cta: string;
+};
+
+export const RD_TAILNET: RdTailnetOffer[] = [
+  {
+    id: "review",
+    slug: "tailnet-review",
+    product: "tailnetreview99",
+    name: "Tailnet Access Review",
+    price: "$99",
+    priceNote: "intro, one time",
+    checkout: RD_TAILNET_REVIEW_URL,
+    blurb:
+      "Read-only review of your exported Tailscale policy file and device list. Delivered within 48 hours: device-to-device reachability map, severity-ranked findings, and a drafted least-privilege policy.",
+    bullets: [
+      "We review your tailnet policy, tags, subnet routes, Tailscale SSH rules and device list",
+      "You get a device-to-device access map and findings ranked by severity",
+      "You get a proposed least-privilege policy with tests, ready to apply",
+      "Read-only: you share your policy file and device list, and we change nothing",
+      "Written report within 48 hours",
+    ],
+    cta: "Start the Tailnet Access Review, $99 intro",
+  },
+  {
+    id: "lockdown",
+    slug: "tailnet-lockdown",
+    product: "tailnetlockdown399",
+    name: "Tailnet Lockdown",
+    price: "$399",
+    priceNote: "intro, one time",
+    checkout: RD_TAILNET_LOCKDOWN_URL,
+    blurb:
+      "Hands-on least-privilege Tailscale policy cutover with you after signed authorization. Scheduled within 3 business days; you keep full admin control.",
+    bullets: [
+      "We back up the policy and confirm rollback before any change",
+      "One-way, least-privilege access, with tests and Preview rules checked first",
+      "Applied in stages with you, then we confirm your own access still works",
+      "Changes happen only with your signed authorization, and you keep admin control",
+    ],
+    cta: "Start the Tailnet Lockdown, $399 intro",
+  },
+];
+
+export const RD_PRERENDER_HTML = `<main id="route-readiness" class="section"><div class="container"><h1 class="display">${RD_H1}</h1><p class="lede">${RD_SUBHEAD}</p><p><a href="/go/readiness-check?from=readiness-prerender" data-product="readinesscheck249" data-utm-source="dir" data-utm-medium="page" data-utm-content="readiness-prerender-check">${RD_TIERS[0].cta}</a> · <a href="${RD_SCOPE_URL}" data-ph-cta="readiness-scope" data-ph-from="readiness-prerender">${RD_CALL_LABEL}</a></p><h2>Why this matters</h2><p>${RD_WHY_INTRO}</p><ul>${RD_INCIDENTS.map((i) => `<li>${i.date}: ${i.text} <a href="${i.url}">${i.source}</a></li>`).join("")}</ul><p>${RD_WHY_CLOSE}</p><ul>${RD_PROOF.map((p) => `<li>${p}</li>`).join("")}</ul><h2>Three ways to test your plan</h2><ul>${RD_TIERS.map((t) => `<li><strong>${t.name}</strong>, ${t.price} (${t.priceNote}). ${t.blurb}${t.slug ? ` <a href="/go/${t.slug}?from=readiness-prerender" data-product="${t.product}" data-utm-source="dir" data-utm-medium="page" data-utm-content="readiness-prerender-${t.id}">${t.cta}</a>` : ` <a href="${RD_SCOPE_URL}" data-ph-cta="readiness-scope" data-ph-from="readiness-prerender">${t.cta}</a>`}</li>`).join("")}</ul><h2>What the test covers</h2><ul>${RD_COVERS.map((c) => `<li>${c.title} ${c.body}</li>`).join("")}</ul><ul>${RD_GET.map((g) => `<li><strong>${g.title}</strong> ${g.body}</li>`).join("")}</ul><h3>The five scenarios in the Tabletop Test</h3><ol>${RD_SCENARIOS.map((s) => `<li>${s}</li>`).join("")}</ol><h2>How it works</h2><ol>${RD_STEPS.map((s, i) => `<li>${i + 1}. ${s.title}. ${s.body}</li>`).join("")}</ol><h2>Who it's for</h2><ul>${RD_FOR.map((f) => `<li><strong>${f.title}</strong> ${f.body}</li>`).join("")}</ul><h2>What this is, and what it is not</h2><ul>${RD_LIMITS.map((l) => `<li>${l}</li>`).join("")}</ul><h2>FAQ</h2>${RD_FAQS.map((f) => `<p><strong>${f.q}</strong> ${f.a}</p>`).join("")}<h2>${RD_CLOSE_HEADLINE}</h2><p>${RD_CLOSE_BODY}</p><p>Questions? Call (320) 335-6186.</p><h2>${RD_TAILNET_HEADLINE}</h2><p>${RD_TAILNET_INTRO}</p><ul>${RD_TAILNET.map((t) => `<li><strong>${t.name}, ${t.price} intro</strong>. ${t.blurb} <a href="/go/${t.slug}?from=readiness-prerender-${t.id}" data-product="${t.product}" data-utm-source="dir" data-utm-medium="page" data-utm-content="readiness-prerender-${t.id}" data-checkout="${t.checkout}">${t.cta}</a></li>`).join("")}</ul><p>${RD_TAILNET_LIMIT} <a href="${RD_TAILNET_DOCS}">Tailscale docs</a></p></div></main>`;
