@@ -641,6 +641,11 @@ html.ads-route body {
   color: var(--ads-mute);
 }
 
+.ads-foot .duns-badge {
+  width: 72px;
+  height: 72px;
+}
+
 .ads-thanks {
   flex: 1;
   display: flex;

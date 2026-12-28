@@ -628,6 +628,14 @@ export default function App() {
           Latch does not diagnose or treat ADHD, autism, or CPTSD. In a crisis, call local emergency services or 988 in the
           US.
         </p>
+        <img
+          className="duns-badge"
+          src="/duns-registered.png"
+          alt="D-U-N-S Registered"
+          width={72}
+          height={72}
+          loading="lazy"
+        />
       </footer>
 
       {wander && state.now ? (

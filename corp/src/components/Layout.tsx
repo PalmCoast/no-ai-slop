@@ -198,6 +198,14 @@ export default function Layout() {
               <strong>{BRAND_NAME}</strong> · {LEGAL_NAME} · agenthiveinc.com · {FOOTER_LINE.replace(`${BRAND_NAME} · `, "")}
             </p>
             <p>© 2026 {BRAND_NAME}</p>
+            <img
+              className="duns-badge"
+              src="/duns-registered.png"
+              alt="D-U-N-S Registered"
+              width={72}
+              height={72}
+              loading="lazy"
+            />
           </div>
 
         </div>

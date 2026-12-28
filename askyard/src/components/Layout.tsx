@@ -136,6 +136,14 @@ export default function Layout() {
             © 2026 {BRAND_COMPANY} · {LEGAL_NAME}
           </div>
           <div>{FOOTER_LINE}</div>
+          <img
+            className="duns-badge"
+            src="/duns-registered.png"
+            alt="D-U-N-S Registered"
+            width={72}
+            height={72}
+            loading="lazy"
+          />
         </div>
       </footer>
     </div>
