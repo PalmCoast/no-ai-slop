@@ -38,7 +38,9 @@
       secreview2500: "https://buy.stripe.com/4gM14n1Ao7GX7mJcyu2ZO1Z",
       pqaddon750: "https://buy.stripe.com/cNiaEXdj65yPgXjeGC2ZO20",
       readinesscheck249: "https://buy.stripe.com/8x24gz5QE3qH0Yl5622ZO23",
-      readinesstabletop1500: "https://buy.stripe.com/00weVdenaaT936t0PM2ZO24"
+      readinesstabletop1500: "https://buy.stripe.com/00weVdenaaT936t0PM2ZO24",
+      tailnetreview99: "https://buy.stripe.com/3cI9ATa6U5yPePb41Y2ZO2t",
+      tailnetlockdown399: "https://buy.stripe.com/cNieVdfreaT90Yl9mi2ZO2u"
     };
     var ALLOWED_SOURCE = { x: 1, li: 1, hn: 1, dir: 1, aisearch: 1, phone: 1, pin: 1 };
     var ALLOWED_MEDIUM = { post: 1, reply: 1, comment: 1, listing: 1, page: 1 };
@@ -46,7 +48,8 @@
       sprint2500: 1, retainer3500: 1, audit150: 1, pack1250: 1, deploy1250: 1, consult75: 1, freight2500: 1,
       concierge2000: 1, ainexusTier1: 1, ainexusTier2: 1, bfmerch: 1, cardbutler: 1,
       pqsnap149: 1, pqplan1500: 1, pqmonitor149: 1, secreview2500: 1, pqaddon750: 1,
-      readinesscheck249: 1, readinesstabletop1500: 1
+      readinesscheck249: 1, readinesstabletop1500: 1,
+      tailnetreview99: 1, tailnetlockdown399: 1
     };
 
     function cleanId(s) {
@@ -85,6 +88,7 @@
       pqsnap149: [149, "once"], pqplan1500: [1500, "once"], pqmonitor149: [149, "month"],
       secreview2500: [2500, "once"], pqaddon750: [750, "once"],
       readinesscheck249: [249, "once"], readinesstabletop1500: [1500, "once"],
+      tailnetreview99: [99, "once"], tailnetlockdown399: [399, "once"],
     };
     function resolveUtms(el, product) {
       var qs = q();
@@ -161,6 +165,8 @@
       if (/\/go\/pq-addon(\?|$)/.test(href)) return "pqaddon750";
       if (/\/go\/readiness-check(\?|$)/.test(href)) return "readinesscheck249";
       if (/\/go\/readiness-tabletop(\?|$)/.test(href)) return "readinesstabletop1500";
+      if (/\/go\/tailnet-review(\?|$)/.test(href)) return "tailnetreview99";
+      if (/\/go\/tailnet-lockdown(\?|$)/.test(href)) return "tailnetlockdown399";
       return p || "unknown";
     }
 

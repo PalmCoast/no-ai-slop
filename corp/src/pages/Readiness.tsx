@@ -19,9 +19,15 @@ import {
   RD_SCOPE_URL,
   RD_STEPS,
   RD_SUBHEAD,
+  RD_TAILNET,
+  RD_TAILNET_DOCS,
+  RD_TAILNET_HEADLINE,
+  RD_TAILNET_INTRO,
+  RD_TAILNET_LIMIT,
   RD_TIERS,
   RD_WHY_CLOSE,
   RD_WHY_INTRO,
+  type RdTailnetOffer,
   type RdTier,
 } from "../../shared/readiness";
 
@@ -115,6 +121,37 @@ function TierCard({ tier, featured }: { tier: RdTier; featured?: boolean }) {
       ) : (
         <ScopeButton slot={`readiness-${tier.id}-card`} phCta="readiness-authorized-scope" />
       )}
+    </article>
+  );
+}
+
+
+function TailnetCard({ offer, primary }: { offer: RdTailnetOffer; primary?: boolean }) {
+  return (
+    <article className="trust card rdy-tier" id={`tier-card-tailnet-${offer.id}`}>
+      <p className="eyebrow">{offer.name}</p>
+      <p className="rdy-price">
+        <span className="rate-amt">{offer.price}</span> <span className="muted">{offer.priceNote}</span>
+      </p>
+      <p className="muted">{offer.blurb}</p>
+      <ul className="rdy-list">
+        {offer.bullets.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+      </ul>
+      <a
+        className={`btn ${primary ? "btn-primary" : "btn-outline"}`}
+        href={`/go/${offer.slug}?from=readiness-tailnet-${offer.id}`}
+        data-product={offer.product}
+        data-checkout={offer.checkout}
+        data-utm-source="dir"
+        data-utm-medium="page"
+        data-utm-content={`readiness-tailnet-${offer.id}`}
+        data-ph-cta={`readiness-tailnet-${offer.id}-${offer.price.replace("$", "")}`}
+        data-ph-from={`readiness-tailnet-${offer.id}`}
+      >
+        {offer.cta}
+      </a>
     </article>
   );
 }
@@ -288,6 +325,24 @@ export default function Readiness() {
             <TierCard tier={RD_TIERS[2]} />
           </div>
           <p className="rdy-note">{RD_STEPS[0].body}</p>
+        </div>
+      </section>
+
+
+      <section className="section" id="tailnet">
+        <div className="container">
+          <div className="section-head">
+            <h2>{RD_TAILNET_HEADLINE}</h2>
+            <p>{RD_TAILNET_INTRO}</p>
+          </div>
+          <div className="rdy-tiers rdy-tailnet">
+            <TailnetCard offer={RD_TAILNET[0]} primary />
+            <TailnetCard offer={RD_TAILNET[1]} />
+          </div>
+          <p className="rdy-note">
+            {RD_TAILNET_LIMIT}{" "}
+            <a href={RD_TAILNET_DOCS}>Tailscale docs</a>.
+          </p>
         </div>
       </section>
 

@@ -51,6 +51,9 @@ export const GO_LINKS: Record<string, GoLink> = {
   // Checked with curl -sI only (no browser).
   "readiness-check": { url: "https://buy.stripe.com/8x24gz5QE3qH0Yl5622ZO23", kind: "stripe", label: "Breach & Outage Readiness Check — $249 once" },
   "readiness-tabletop": { url: "https://buy.stripe.com/00weVdenaaT936t0PM2ZO24", kind: "stripe", label: "Breach & Outage Tabletop Test — $1,500 once" },
+  // Tailnet hardening intro pricing (2026-12-27, Daniel approved $99 / $399). Live on Palm Coast AI.
+  "tailnet-review": { url: "https://buy.stripe.com/3cI9ATa6U5yPePb41Y2ZO2t", kind: "stripe", label: "Tailnet Access Review — $99 intro once" },
+  "tailnet-lockdown": { url: "https://buy.stripe.com/cNieVdfreaT90Yl9mi2ZO2u", kind: "stripe", label: "Tailnet Lockdown — $399 intro once" },
 };
 
 export const cleanToken = (s: unknown, max = 40): string =>
