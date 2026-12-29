@@ -6,6 +6,7 @@ import {
   BRAND_NAME,
   BRAND_URL,
   TRIAGE_URL,
+  TRIAGE_SCHEDULE_URL,
   FD_PRICE_LINE_HTML,
   CONSULT_DISPLAY,
   CONSULT_TEL,
@@ -286,7 +287,7 @@ export const PAGE_SEO: SeoPage[] = [
     ogImageAlt: UF_ARTICLE_OG_ALT,
     ogType: "article",
     lastmod: UF_LASTMOD,
-    bodyHtml: `<main id="route-claude-desktop-umber-finch" class="section"><div class="container"><h1 class="display">${UF_ARTICLE_H1}</h1><p>${UF_ARTICLE_DESCRIPTION}</p><p><a href="${UF_OFFER_PATH}">Get the $99 check and cleanup</a></p></div></main>`,
+    bodyHtml: `<main id="route-claude-desktop-umber-finch" class="section"><div class="container"><h1 class="display">${UF_ARTICLE_H1}</h1><p>${UF_ARTICLE_DESCRIPTION}</p></div></main>`,
   },
   {
     path: UF_OFFER_PATH,
@@ -296,7 +297,7 @@ export const PAGE_SEO: SeoPage[] = [
     ogImage: UF_OFFER_OG_IMAGE,
     ogImageAlt: UF_OFFER_OG_ALT,
     lastmod: UF_LASTMOD,
-    bodyHtml: `<main id="route-claude-desktop-cleanup" class="section"><div class="container"><h1 class="display">${UF_OFFER_H1}</h1><p>${UF_OFFER_DESCRIPTION}</p><p><a href="/go/claude-cleanup?from=cleanup-prerender">Pay $99 and book the check</a></p></div></main>`,
+    bodyHtml: `<main id="route-claude-desktop-cleanup" class="section"><div class="container"><h1 class="display">${UF_OFFER_H1}</h1><p>${UF_OFFER_DESCRIPTION}</p></div></main>`,
   },
   {
     path: UF_THANKS_PATH,
@@ -306,7 +307,7 @@ export const PAGE_SEO: SeoPage[] = [
     noindex: true,
     ogImage: UF_OFFER_OG_IMAGE,
     ogImageAlt: UF_OFFER_OG_ALT,
-    bodyHtml: `<main id="route-claude-desktop-cleanup-thanks" class="section"><div class="container"><h1 class="display">${UF_THANKS_H1}</h1><p>${UF_THANKS_DESCRIPTION}</p><p>Book the remote session, join from the computer being checked, and wait for Daniel to email the address used at checkout. We never ask for passwords.</p></div></main>`,
+    bodyHtml: `<main id="route-claude-desktop-cleanup-thanks" class="section"><div class="container"><h1 class="display">${UF_THANKS_H1}</h1><p>${UF_THANKS_DESCRIPTION}</p><p>Join from the computer being checked so Daniel Graham can inspect that machine with you present.</p><p><a href="${TRIAGE_SCHEDULE_URL}">Book the remote session</a></p><p>We never ask for passwords. You type your own sign-in if a sign-in is required.</p><p>Daniel will email you at the address used at checkout.</p></div></main>`,
   },
   {
     path: "/sonaris",

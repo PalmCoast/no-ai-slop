@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { GO_LINKS, goTarget } from "../shared/go-links";
 import { GO_PRICES } from "../shared/go-gate";
 import { applyRouteHtml, jsonLdFor, PAGE_SEO, sitemapXml } from "../shared/seo";
+import { UF_ARTICLE_PRERENDER_HTML, UF_OFFER_PRERENDER_HTML } from "../shared/umberFinchPrerender";
 import {
   UF_ARTICLE_H1,
   UF_ARTICLE_PATH,
@@ -86,8 +87,11 @@ describe("Umber Finch article and $99 cleanup", () => {
   it("ships the offer copy, one $99 button, and the remote-session line", () => {
     const text = offer.replaceAll("&amp;", "&").replaceAll("<!-- -->", "").replaceAll("&#x27;", "'");
     expect(text).toContain(UF_OFFER_H1);
-    expect(text).toContain("This is a remote session run by Daniel Graham with the customer present.");
-    expect(text).toContain("We will not ask for your passwords.");
+    expect(text).toContain("This is a remote session run by Daniel Graham with you present.");
+    expect(text).toContain("We never ask for passwords.");
+    expect(text).not.toContain("with the customer present");
+    expect(text).not.toContain("We will not ask for your passwords.");
+    expect(text.split(/never ask for passwords|will not ask for your passwords/i).length - 1).toBe(1);
     expect(text).toContain(UF_PAY_LABEL);
     expect(offer.split(UF_PAY_LABEL).length - 1).toBe(1);
     expect(offer).toContain("/go/claude-cleanup?from=cleanup-hero");
@@ -121,10 +125,40 @@ describe("Umber Finch article and $99 cleanup", () => {
     expect(text).toContain("Join from the computer being checked");
     expect(text).toContain("We never ask for passwords.");
     expect(text).toContain("Daniel will email you at the address used at checkout.");
+    expect(text).not.toContain("same calendar AgentHive uses for consultations");
+    expect(text).not.toContain("intake form");
     expect(thanks).toContain(TRIAGE_SCHEDULE_URL);
+    expect(thanks).toContain('data-ph-cta="claude-cleanup-book"');
+    expect(thanks).not.toContain('data-ph-cta="triage"');
     expect(thanks).not.toMatch(/<form/i);
     const headed = applyRouteHtml(readFileSync(join(root, "index.html"), "utf8"), page!);
     expect(headed).toContain('name="robots" content="noindex, follow"');
+  });
+
+  it("puts the full article and offer copy into prerender bodyHtml", () => {
+    const articlePage = { ...PAGE_SEO.find((p) => p.path === UF_ARTICLE_PATH)!, bodyHtml: UF_ARTICLE_PRERENDER_HTML };
+    const offerPage = { ...PAGE_SEO.find((p) => p.path === UF_OFFER_PATH)!, bodyHtml: UF_OFFER_PRERENDER_HTML };
+    const shell = readFileSync(join(root, "index.html"), "utf8");
+    const articleHtml = applyRouteHtml(shell, articlePage).replaceAll("&quot;", '"').replaceAll("&amp;", "&");
+    const offerHtml = applyRouteHtml(shell, offerPage).replaceAll("&quot;", '"').replaceAll("&amp;", "&");
+    for (const phrase of [
+      "What shipped, and how quietly",
+      "What the researchers found inside",
+      "Anthropic's answer, and the removal",
+      "What you can know about your own computer",
+      "Our view",
+      "If you want someone to check the machine for you",
+      "Sources",
+      UF_DISCLAIMER,
+      "https://symbolic.software/blog/2026-12-29-umber-finch/",
+    ]) {
+      expect(articleHtml).toContain(phrase);
+    }
+    expect(articleHtml).toContain(UF_ARTICLE_H1);
+    expect(offerHtml).toContain("with you present");
+    expect(offerHtml).toContain("What this service does not do");
+    expect(offerHtml).toContain("See whether Claude Desktop is installed");
+    expect(offerHtml).toContain(UF_PAY_LABEL);
   });
 
   it("adds footer and Buzz links, and prerender redirects", () => {

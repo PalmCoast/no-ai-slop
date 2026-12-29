@@ -25,8 +25,8 @@ export default function ClaudeDesktopCleanup() {
           module.
         </p>
         <p>
-          This is a remote session run by Daniel Graham with the customer present. You join from the computer being
-          checked. We never ask for passwords.
+          This is a remote session run by Daniel Graham with you present. You join from the computer being checked. We
+          never ask for passwords.
         </p>
         <p>If you want a person to check one computer, we will:</p>
         <ul className="takeaways">
@@ -34,7 +34,7 @@ export default function ClaudeDesktopCleanup() {
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <p>We cannot delete data already sent to Anthropic. We will not ask for your passwords.</p>
+        <p>We cannot delete data already sent to Anthropic.</p>
         <p>
           <strong>Price: $99 one time.</strong>
         </p>

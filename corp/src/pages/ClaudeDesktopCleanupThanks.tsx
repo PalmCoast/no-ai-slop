@@ -12,14 +12,13 @@ export default function ClaudeDesktopCleanupThanks() {
           remote session.
         </p>
         <p>
-          Book the session on the same calendar AgentHive uses for consultations. Join from the computer being checked so
-          Daniel Graham can inspect that machine with you present.
+          Join from the computer being checked so Daniel Graham can inspect that machine with you present.
         </p>
         <p className="uf-cta">
           <a
             className="btn btn-primary"
             href={TRIAGE_SCHEDULE_URL}
-            data-ph-cta="triage"
+            data-ph-cta="claude-cleanup-book"
             data-ph-from="cleanup-thanks"
             rel="noopener"
           >
@@ -28,10 +27,6 @@ export default function ClaudeDesktopCleanupThanks() {
         </p>
         <p>We never ask for passwords. You type your own sign-in if a sign-in is required.</p>
         <p>Daniel will email you at the address used at checkout.</p>
-        <p className="fine">
-          Stripe already collected the operating system and cleanup preference at checkout, so there is no intake form on
-          this page.
-        </p>
       </div>
     </article>
   );
