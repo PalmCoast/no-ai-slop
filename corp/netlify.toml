@@ -153,6 +153,42 @@
   force = true
 
 [[redirects]]
+  from = "/claude-desktop-umber-finch"
+  to = "/claude-desktop-umber-finch/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/claude-desktop-umber-finch/"
+  to = "/claude-desktop-umber-finch/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/claude-desktop-cleanup"
+  to = "/claude-desktop-cleanup/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/claude-desktop-cleanup/"
+  to = "/claude-desktop-cleanup/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/claude-desktop-cleanup/thanks"
+  to = "/claude-desktop-cleanup/thanks/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/claude-desktop-cleanup/thanks/"
+  to = "/claude-desktop-cleanup/thanks/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/disclosure"
   to = "/disclosure/index.html"
   status = 200

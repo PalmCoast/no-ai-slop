@@ -172,6 +172,24 @@ PAGES = [
         "sub": "Redacted bill under mutual NDA. Written cost read and teardown video.",
         "chips": ["Mutual NDA", "Deleted within 7 days of delivery"],
     },
+    {
+        "file": "og-umber-finch.png",
+        "eyebrow": "CLAUDE DESKTOP DEVICE CHECK",
+        "headline": "Researchers called Umber Finch spyware.",
+        "headline_size": 52,
+        "gold_last_line": True,
+        "sub": "What the encrypted module could inspect, what Anthropic said, and which builds removed it.",
+        "chips": ["December 29, 2026", "$99 check for one computer"],
+    },
+    {
+        "file": "og-claude-cleanup.png",
+        "eyebrow": "ONE COMPUTER · ONE-TIME SERVICE",
+        "headline": "Claude Desktop check and cleanup.",
+        "headline_size": 52,
+        "gold_last_line": True,
+        "sub": "A remote session run by Daniel Graham, with you present. Short written report.",
+        "chips": ["$99 one time", "No passwords requested"],
+    },
 ]
 
 

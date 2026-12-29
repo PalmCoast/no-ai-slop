@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { BUZZ_SEED, scrubBuzzEdition, type BuzzEdition } from "../../shared/buzz-seed";
 import { ASSESSMENT_LABEL, assessmentLinkProps } from "../../shared/commercial";
 
@@ -76,6 +77,10 @@ export default function Buzz() {
 
         <p className="muted" style={{ marginTop: 24 }}>
           {edition.hiveNote}
+        </p>
+        <p className="muted" style={{ marginTop: 16 }}>
+          Researchers say Claude Desktop shipped an encrypted device check called Umber Finch.{" "}
+          <Link to="/claude-desktop-umber-finch">Read the AgentHive write-up</Link>.
         </p>
         <aside className="panel" style={{ marginTop: 24 }}>
           <h2>Apply this to your own AI workload</h2>

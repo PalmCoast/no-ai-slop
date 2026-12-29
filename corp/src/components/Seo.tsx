@@ -40,6 +40,7 @@ export default function Seo() {
     } else {
       upsertLink("canonical", canonical);
     }
+    upsertMeta("property", "og:type", page.ogType ?? "website");
     upsertMeta("property", "og:title", page.title);
     upsertMeta("property", "og:description", page.description);
     if (page.noindex) {
