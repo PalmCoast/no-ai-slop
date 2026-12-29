@@ -130,6 +130,10 @@ export default function Layout() {
           <a href="https://join.netlify.com/mn6b2zkzsv2b" target="_blank" rel="sponsored noopener">
             Hosted on Netlify
           </a>
+          {" · "}
+          <a href="https://agenthiveinc.com/claude-desktop-umber-finch?utm_source=netyard.firstdeploy.ai&utm_medium=crosslink&utm_campaign=umber-finch-202612&utm_content=footer">
+            Claude Desktop device check
+          </a>
         </p>
         <div className="container footer-bottom">
           <div>

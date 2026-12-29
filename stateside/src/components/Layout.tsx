@@ -61,6 +61,9 @@ export function Layout() {
           <div className="row">
             <Link to="/policies">Posting rules &amp; non-discrimination policy</Link>
             <Link to="/employer">Employers</Link>
+            <a href="https://agenthiveinc.com/claude-desktop-umber-finch?utm_source=stateside-jobs&utm_medium=crosslink&utm_campaign=umber-finch-202612&utm_content=footer">
+              Claude Desktop device check
+            </a>
           </div>
           <img
             className="duns-badge"

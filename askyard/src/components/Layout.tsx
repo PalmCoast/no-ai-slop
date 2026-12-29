@@ -136,6 +136,9 @@ export default function Layout() {
             © 2026 {BRAND_COMPANY} · {LEGAL_NAME}
           </div>
           <div>{FOOTER_LINE}</div>
+          <a href="https://agenthiveinc.com/claude-desktop-umber-finch?utm_source=askyard.firstdeploy.ai&utm_medium=crosslink&utm_campaign=umber-finch-202612&utm_content=footer">
+            Claude Desktop device check
+          </a>
           <img
             className="duns-badge"
             src="/duns-registered.png"

@@ -325,7 +325,7 @@ footer {
 .footer-disclosure {
   color: var(--muted);
   font-size: 0.8rem;
-  margin: 1rem 0;
+  margin: 1rem auto;
 }
 .footer-disclosure a {
   color: var(--muted);
