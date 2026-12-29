@@ -15,15 +15,15 @@ export const UF_ARTICLE_DESCRIPTION =
   "Researchers say Claude Desktop shipped an encrypted device check, Umber Finch. What it could inspect, what Anthropic said, which builds removed it, and a $99 check for one computer.";
 export const UF_ARTICLE_OG_IMAGE = `${BRAND_URL}/og-umber-finch.png`;
 export const UF_ARTICLE_OG_ALT =
-  "Claude Desktop hid an encrypted spy module. Researchers called Umber Finch spyware.";
+  "Claude Desktop Hid an Encrypted Spy Module on Your Computer. Anthropic Only Pulled It After It Got Caught. $99 one-computer check.";
 export const UF_LASTMOD = "2026-12-29";
 
 export const UF_OFFER_H1 = "Claude Desktop check and cleanup — $99, one computer";
 export const UF_OFFER_TITLE = "Claude Desktop Check and Cleanup, $99 | AgentHive Inc";
 export const UF_OFFER_DESCRIPTION =
   "A $99 one-time check and cleanup of Claude Desktop and Umber Finch traces on one computer, with a short written report.";
-export const UF_OFFER_OG_IMAGE = `${BRAND_URL}/og-claude-cleanup.png`;
-export const UF_OFFER_OG_ALT = "Claude Desktop check and cleanup, $99, one computer, from AgentHive Inc.";
+export const UF_OFFER_OG_IMAGE = UF_ARTICLE_OG_IMAGE;
+export const UF_OFFER_OG_ALT = UF_ARTICLE_OG_ALT;
 
 export const UF_THANKS_H1 = "Payment received";
 export const UF_THANKS_TITLE = "Payment received | AgentHive Inc";

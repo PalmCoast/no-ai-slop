@@ -33,6 +33,8 @@ describe("Umber Finch article and $99 cleanup", () => {
     expect(page?.title).toBe("Claude Desktop's Hidden Device Check, Called Spyware by Researchers | AgentHive Inc");
     expect(page?.ogType).toBe("article");
     expect(page?.ogImage).toBe("https://agenthiveinc.com/og-umber-finch.png");
+    const offerPage = PAGE_SEO.find((p) => p.path === UF_OFFER_PATH);
+    expect(offerPage?.ogImage).toBe("https://agenthiveinc.com/og-umber-finch.png");
     const ld = JSON.stringify(jsonLdFor(page!));
     expect(ld).toContain('"@type":"Article"');
     expect(ld).toContain(UF_ARTICLE_H1);
@@ -48,6 +50,9 @@ describe("Umber Finch article and $99 cleanup", () => {
     expect(headed).toContain('name="twitter:card" content="summary_large_image"');
     expect(headed).toContain('property="og:image" content="https://agenthiveinc.com/og-umber-finch.png"');
     expect(headed).toContain('name="twitter:image" content="https://agenthiveinc.com/og-umber-finch.png"');
+    const offerHeaded = applyRouteHtml(shell, offerPage!);
+    expect(offerHeaded).toContain('property="og:image" content="https://agenthiveinc.com/og-umber-finch.png"');
+    expect(offerHeaded).toContain('name="twitter:image" content="https://agenthiveinc.com/og-umber-finch.png"');
     expect(sitemapXml()).toContain("<loc>https://agenthiveinc.com/claude-desktop-umber-finch</loc>");
     expect(sitemapXml()).toContain("<loc>https://agenthiveinc.com/claude-desktop-cleanup</loc>");
     expect(sitemapXml()).not.toContain("/claude-desktop-cleanup/thanks");
