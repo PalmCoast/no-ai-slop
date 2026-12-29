@@ -54,6 +54,9 @@ export const GO_LINKS: Record<string, GoLink> = {
   // Tailnet hardening intro pricing (2026-12-27, Daniel approved $99 / $399). Live on Palm Coast AI.
   "tailnet-review": { url: "https://buy.stripe.com/3cI9ATa6U5yPePb41Y2ZO2t", kind: "stripe", label: "Tailnet Access Review — $99 intro once" },
   "tailnet-lockdown": { url: "https://buy.stripe.com/cNieVdfreaT90Yl9mi2ZO2u", kind: "stripe", label: "Tailnet Lockdown — $399 intro once" },
+  // Claude Desktop check and cleanup (2026-12-29, Daniel approved). Live Payment Link on Palm Coast AI.
+  // Product prod_VtuAc7LeHA0cRd, $99 one-time. Do not open buy.stripe.com in a browser to verify.
+  "claude-cleanup": { url: "https://buy.stripe.com/5kQ9ATbaY0ev4ax9mi2ZO2v", kind: "stripe", label: "Claude Desktop Check and Cleanup — $99 once" },
 };
 
 export const cleanToken = (s: unknown, max = 40): string =>

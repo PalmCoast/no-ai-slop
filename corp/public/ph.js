@@ -98,6 +98,7 @@
       "readiness-check": [249, "once"], "readiness-tabletop": [1500, "once"],
       "booking-setup": [100, "once"], "booking-monthly": [10, "month"], "first-workflow": [97, "once"],
       "indexme-pro": [19.99, "once"], "indexme-studio": [29.99, "once"], "ainexus-tier2": [6500, "once"],
+      "tailnet-review": [99, "once"], "tailnet-lockdown": [399, "once"], "claude-cleanup": [99, "once"],
     };
 
     // 2026-12-07: generic cta_click, same shape as firstdeploy.ai: checkout (/go/*, buy.stripe.com), booking (calendly.com, mailto:),

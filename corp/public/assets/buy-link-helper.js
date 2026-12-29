@@ -40,7 +40,8 @@
       readinesscheck249: "https://buy.stripe.com/8x24gz5QE3qH0Yl5622ZO23",
       readinesstabletop1500: "https://buy.stripe.com/00weVdenaaT936t0PM2ZO24",
       tailnetreview99: "https://buy.stripe.com/3cI9ATa6U5yPePb41Y2ZO2t",
-      tailnetlockdown399: "https://buy.stripe.com/cNieVdfreaT90Yl9mi2ZO2u"
+      tailnetlockdown399: "https://buy.stripe.com/cNieVdfreaT90Yl9mi2ZO2u",
+      umberfinch99: "https://buy.stripe.com/5kQ9ATbaY0ev4ax9mi2ZO2v"
     };
     var ALLOWED_SOURCE = { x: 1, li: 1, hn: 1, dir: 1, aisearch: 1, phone: 1, pin: 1 };
     var ALLOWED_MEDIUM = { post: 1, reply: 1, comment: 1, listing: 1, page: 1 };
@@ -49,7 +50,7 @@
       concierge2000: 1, ainexusTier1: 1, ainexusTier2: 1, bfmerch: 1, cardbutler: 1,
       pqsnap149: 1, pqplan1500: 1, pqmonitor149: 1, secreview2500: 1, pqaddon750: 1,
       readinesscheck249: 1, readinesstabletop1500: 1,
-      tailnetreview99: 1, tailnetlockdown399: 1
+      tailnetreview99: 1, tailnetlockdown399: 1, umberfinch99: 1
     };
 
     function cleanId(s) {
@@ -89,6 +90,7 @@
       secreview2500: [2500, "once"], pqaddon750: [750, "once"],
       readinesscheck249: [249, "once"], readinesstabletop1500: [1500, "once"],
       tailnetreview99: [99, "once"], tailnetlockdown399: [399, "once"],
+      umberfinch99: [99, "once"],
     };
     function resolveUtms(el, product) {
       var qs = q();
@@ -167,6 +169,7 @@
       if (/\/go\/readiness-tabletop(\?|$)/.test(href)) return "readinesstabletop1500";
       if (/\/go\/tailnet-review(\?|$)/.test(href)) return "tailnetreview99";
       if (/\/go\/tailnet-lockdown(\?|$)/.test(href)) return "tailnetlockdown399";
+      if (/5kQ9ATbaY0ev4ax9mi2ZO2v/.test(href) || /\/go\/claude-cleanup(\?|$)/.test(href)) return "umberfinch99";
       return p || "unknown";
     }
 
