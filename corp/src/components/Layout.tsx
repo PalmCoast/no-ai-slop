@@ -179,6 +179,7 @@ export default function Layout() {
                 <p className="ah-foot-h">More</p>
                 <Link to="/readiness">Readiness test</Link>
                 <Link to="/post-quantum">Post-quantum</Link>
+                <Link to="/claude-desktop-umber-finch">Claude Desktop check</Link>
                 <Link to="/rankings">Rankings</Link>
                 <Link to={DISCLOSURE_PATH}>Disclosure</Link>
               </div>

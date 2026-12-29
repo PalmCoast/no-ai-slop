@@ -25,6 +25,9 @@ import EnterpriseTopic from "./pages/EnterpriseTopic";
 import Evidence from "./pages/Evidence";
 import Labs from "./pages/Labs";
 import Trust from "./pages/Trust";
+import UmberFinchArticle from "./pages/UmberFinchArticle";
+import ClaudeDesktopCleanup from "./pages/ClaudeDesktopCleanup";
+import ClaudeDesktopCleanupThanks from "./pages/ClaudeDesktopCleanupThanks";
 import { BUILD_FIRST_PAGES } from "../shared/buildFirst";
 import { ENTERPRISE_TOPICS } from "../shared/enterpriseTopics";
 import { ASSESSMENT_PATH } from "../shared/commercial";
@@ -62,6 +65,9 @@ export default function App() {
         <Route path="/disclosure" element={<Disclosure />} />
         <Route path="/bot-lock" element={<BotLock />} />
         <Route path="/sonaris" element={<Sonaris />} />
+        <Route path="/claude-desktop-umber-finch" element={<UmberFinchArticle />} />
+        <Route path="/claude-desktop-cleanup" element={<ClaudeDesktopCleanup />} />
+        <Route path="/claude-desktop-cleanup/thanks" element={<ClaudeDesktopCleanupThanks />} />
         <Route path="/hive" element={<Navigate to="/rankings" replace />} />
         <Route path="*" element={<NotFound />} />
       </Route>

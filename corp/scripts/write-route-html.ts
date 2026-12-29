@@ -10,6 +10,8 @@ import { applyRouteHtml, ENTERPRISE_PAGE_SEO, NOT_FOUND_SEO, PAGE_SEO, sitemapIn
 import { AEO_PAGES, RETIRED_AEO_PAGES } from "../shared/aeo.ts";
 import { BUILD_FIRST_PAGES } from "../shared/buildFirst.ts";
 import { CONSULT_COMPARE_PAGES, RETIRED_CONSULT_PATHS } from "../shared/consultCompare.ts";
+import { UF_ARTICLE_PATH, UF_OFFER_PATH } from "../shared/umberFinch.ts";
+import { UF_ARTICLE_PRERENDER_HTML, UF_OFFER_PRERENDER_HTML } from "../shared/umberFinchPrerender.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -53,7 +55,15 @@ for (const page of PAGE_SEO) {
   const rendered = render(page.path);
   const words = rendered.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   if (words < 80) throw new Error(`Prerender for ${page.path} is only ${words} words`);
-  const html = applyRouteHtml(template, page, rendered);
+  const prerenderPage =
+    page.path === UF_ARTICLE_PATH
+      ? { ...page, bodyHtml: UF_ARTICLE_PRERENDER_HTML }
+      : page.path === UF_OFFER_PATH
+        ? { ...page, bodyHtml: UF_OFFER_PRERENDER_HTML }
+        : page;
+  // SSR already includes the full article and offer copy plus site chrome.
+  // bodyHtml carries the same copy for applyRouteHtml callers that do not pass a render.
+  const html = applyRouteHtml(template, prerenderPage, rendered);
   const out = page.path === "/" ? join(dist, "index.html") : join(dist, page.path.replace(/^\//, ""), "index.html");
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
@@ -119,6 +129,12 @@ writeFileSync(
     "/post-quantum/ /post-quantum/index.html 200!",
     "/readiness /readiness/index.html 200!",
     "/readiness/ /readiness/index.html 200!",
+    "/claude-desktop-umber-finch /claude-desktop-umber-finch/index.html 200!",
+    "/claude-desktop-umber-finch/ /claude-desktop-umber-finch/index.html 200!",
+    "/claude-desktop-cleanup /claude-desktop-cleanup/index.html 200!",
+    "/claude-desktop-cleanup/ /claude-desktop-cleanup/index.html 200!",
+    "/claude-desktop-cleanup/thanks /claude-desktop-cleanup/thanks/index.html 200!",
+    "/claude-desktop-cleanup/thanks/ /claude-desktop-cleanup/thanks/index.html 200!",
     ...BUILD_FIRST_PAGES.flatMap((page) => [`${page.path} ${page.path}/index.html 200!`, `${page.path}/ ${page.path}/index.html 200!`]),
     "/disclosure /disclosure/index.html 200!",
     "/disclosure/ /disclosure/index.html 200!",

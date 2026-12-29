@@ -6,6 +6,7 @@ import {
   BRAND_NAME,
   BRAND_URL,
   TRIAGE_URL,
+  TRIAGE_SCHEDULE_URL,
   FD_PRICE_LINE_HTML,
   CONSULT_DISPLAY,
   CONSULT_TEL,
@@ -34,6 +35,27 @@ import {
 import { DANIEL_BIO, DANIEL_ID, DANIEL_JOB_TITLE, DANIEL_NAME, DANIEL_SAME_AS, DANIEL_URL, DANIEL_VERIFIED_TRAINING } from "./author.ts";
 import { PQ_BUNDLES, PQ_DESCRIPTION, PQ_FAQS, PQ_H1, PQ_LASTMOD, PQ_NAME, PQ_OG_ALT, PQ_OG_IMAGE, PQ_PATH, PQ_PRERENDER_HTML, PQ_TIERS, PQ_TITLE, PQ_URL } from "./postQuantum.ts";
 import { RD_DESCRIPTION, RD_FAQS, RD_H1, RD_LASTMOD, RD_NAME, RD_OG_ALT, RD_OG_IMAGE, RD_PATH, RD_PRERENDER_HTML, RD_TIERS, RD_TITLE, RD_URL } from "./readiness.ts";
+import {
+  UF_ARTICLE_DESCRIPTION,
+  UF_ARTICLE_H1,
+  UF_ARTICLE_OG_ALT,
+  UF_ARTICLE_OG_IMAGE,
+  UF_ARTICLE_PATH,
+  UF_ARTICLE_TITLE,
+  UF_ARTICLE_URL,
+  UF_LASTMOD,
+  UF_OFFER_DESCRIPTION,
+  UF_OFFER_H1,
+  UF_OFFER_OG_ALT,
+  UF_OFFER_OG_IMAGE,
+  UF_OFFER_PATH,
+  UF_OFFER_TITLE,
+  UF_OFFER_URL,
+  UF_THANKS_DESCRIPTION,
+  UF_THANKS_H1,
+  UF_THANKS_PATH,
+  UF_THANKS_TITLE,
+} from "./umberFinch.ts";
 import { CONCIERGE_NAME, CONCIERGE_PRICE, CONCIERGE_PRICE_AMOUNT, CONCIERGE_URL } from "./concierge.ts";
 import { ASSESSMENT_FAQS, CONCIERGE_FAQS, CONSULT_COST_FAQS, CONSULT_FAQS, HIRING_FAQS, HOME_FAQS } from "./faqs.ts";
 import { CONSULT_COST_CHECKED_ISO, CONSULT_COST_URL } from "./consult.ts";
@@ -68,6 +90,7 @@ export type SeoPage = {
   noindex?: boolean;
   ogImage?: string;
   ogImageAlt?: string;
+  ogType?: "website" | "article";
   icon?: string;
   lastmod?: string;
 };
@@ -254,6 +277,37 @@ export const PAGE_SEO: SeoPage[] = [
     h1: "Lock down what your bots can do.",
     lastmod: "2026-12-06",
     bodyHtml: `<main id="route-botlock" class="section"><div class="container"><h1 class="display">Lock down what your bots can do.</h1><p class="lede">Bot Lock is AgentHive Inc's control layer for agent and tool access: policy, audit, and least privilege, so a bot only does what you allowed.</p><p>The public site includes a free Bot Lock Check, a browser self-assessment, plus the Field Kit at $49 and Pro at $149, both one-time. The Field Kit and Pro include the Bot Lock Playbook and policy YAML templates.</p><p>There is also a free, MIT-licensed Bot Lock MCP server for local use: an Ed25519 agent identity, an AES-256-GCM vault, a signed hash-chained audit log, deny-by-default scope checks, and a kill switch.</p><p>Bot Lock does not have a custom domain yet, so this page is the listing on agenthiveinc.com. The live app is on our Netlify site.</p><p><a href="https://bot-lock.netlify.app/">Open the live Bot Lock app</a> · <a href="https://bot-lock.netlify.app/check">Free Bot Lock Check</a> · <a href="/consult">The $2,500 sprint</a> · <a href="/rankings">All public apps</a></p></div></main>`,
+  },
+  {
+    path: UF_ARTICLE_PATH,
+    title: UF_ARTICLE_TITLE,
+    description: UF_ARTICLE_DESCRIPTION,
+    h1: UF_ARTICLE_H1,
+    ogImage: UF_ARTICLE_OG_IMAGE,
+    ogImageAlt: UF_ARTICLE_OG_ALT,
+    ogType: "article",
+    lastmod: UF_LASTMOD,
+    bodyHtml: `<main id="route-claude-desktop-umber-finch" class="section"><div class="container"><h1 class="display">${UF_ARTICLE_H1}</h1><p>${UF_ARTICLE_DESCRIPTION}</p></div></main>`,
+  },
+  {
+    path: UF_OFFER_PATH,
+    title: UF_OFFER_TITLE,
+    description: UF_OFFER_DESCRIPTION,
+    h1: UF_OFFER_H1,
+    ogImage: UF_OFFER_OG_IMAGE,
+    ogImageAlt: UF_OFFER_OG_ALT,
+    lastmod: UF_LASTMOD,
+    bodyHtml: `<main id="route-claude-desktop-cleanup" class="section"><div class="container"><h1 class="display">${UF_OFFER_H1}</h1><p>${UF_OFFER_DESCRIPTION}</p></div></main>`,
+  },
+  {
+    path: UF_THANKS_PATH,
+    title: UF_THANKS_TITLE,
+    description: UF_THANKS_DESCRIPTION,
+    h1: UF_THANKS_H1,
+    noindex: true,
+    ogImage: UF_OFFER_OG_IMAGE,
+    ogImageAlt: UF_OFFER_OG_ALT,
+    bodyHtml: `<main id="route-claude-desktop-cleanup-thanks" class="section"><div class="container"><h1 class="display">${UF_THANKS_H1}</h1><p>${UF_THANKS_DESCRIPTION}</p><p>Join from the computer being checked so Daniel Graham can inspect that machine with you present.</p><p><a href="${TRIAGE_SCHEDULE_URL}">Book the remote session</a></p><p>We never ask for passwords. You type your own sign-in if a sign-in is required.</p><p>Daniel will email you at the address used at checkout.</p></div></main>`,
   },
   {
     path: "/sonaris",
@@ -618,6 +672,61 @@ export function jsonLdFor(page: SeoPage): object | null {
       ],
     };
   }
+  if (page.path === UF_ARTICLE_PATH) {
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        organizationNode(),
+        danielPerson(),
+        {
+          "@type": "Article",
+          "@id": `${UF_ARTICLE_URL}#article`,
+          headline: UF_ARTICLE_H1,
+          description: UF_ARTICLE_DESCRIPTION,
+          url: UF_ARTICLE_URL,
+          image: UF_ARTICLE_OG_IMAGE,
+          datePublished: UF_LASTMOD,
+          dateModified: UF_LASTMOD,
+          author: { "@id": DANIEL_ID },
+          publisher: { "@id": `${BRAND_URL}/#organization` },
+          mainEntityOfPage: UF_ARTICLE_URL,
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "AgentHive Inc", item: `${BRAND_URL}/` },
+            { "@type": "ListItem", position: 2, name: UF_ARTICLE_H1, item: UF_ARTICLE_URL },
+          ],
+        },
+      ],
+    };
+  }
+  if (page.path === UF_OFFER_PATH) {
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        organizationNode(),
+        {
+          "@type": "Service",
+          "@id": `${UF_OFFER_URL}#service`,
+          name: "Claude Desktop Check and Cleanup",
+          description: UF_OFFER_DESCRIPTION,
+          serviceType: "Claude Desktop check and cleanup",
+          url: UF_OFFER_URL,
+          provider: { "@id": `${BRAND_URL}/#organization` },
+          areaServed: { "@type": "Country", name: "United States" },
+          offers: {
+            "@type": "Offer",
+            name: "Claude Desktop Check and Cleanup",
+            price: "99.00",
+            priceCurrency: "USD",
+            url: `${BRAND_URL}/go/claude-cleanup`,
+            availability: "https://schema.org/InStock",
+          },
+        },
+      ],
+    };
+  }
   if (page.path === RD_PATH) {
     const offers = RD_TIERS.filter((t) => t.slug || t.id === "authorized").map((t) =>
       t.id === "authorized"
@@ -931,6 +1040,7 @@ export function applyRouteHtml(html: string, page: SeoPage, renderedBody?: strin
     next = replaceLink(next, "canonical", canonical);
     next = replaceMeta(next, "property", "og:url", canonical);
   }
+  next = replaceMeta(next, "property", "og:type", page.ogType ?? "website");
   next = replaceMeta(next, "property", "og:title", page.title);
   next = replaceMeta(next, "property", "og:description", page.description);
   next = replaceMeta(next, "name", "twitter:title", page.title);
