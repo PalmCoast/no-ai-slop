@@ -76,7 +76,7 @@ describe("consult rails", () => {
     expect(CONSULT_STRIPE_RATES.map((rate) => rate.href)).toEqual(["/triage?from=consult-rates-sprint", "/triage?from=consult-rates-retainer"]);
     expect(CONSULT_STRIPE_RATES.map((rate) => rate.amount)).toEqual(["$2,500", "$3,500/mo"]);
     expect(CONCIERGE_PRICE).toBe("$3,500/mo");
-    expect(CONCIERGE_STRIPE_URL).toBe("https://buy.stripe.com/eVq5kD3Iw4uLePbfKG2ZO1W");
+    expect(CONCIERGE_STRIPE_URL).toBe("https://firstdeploy.ai/triage");
   });
 });
 

@@ -77,16 +77,19 @@ describe("/go tracker", () => {
     expect(u.origin + u.pathname + u.hash).toBe("https://firstdeploy.ai/#pay");
   });
 
-  it("tags the new sprint and retainer Stripe links with client_reference_id and utm_source=x", () => {
-    const sprint = new URL(goTarget("sprint", "x")!);
-    expect(sprint.origin + sprint.pathname).toBe("https://buy.stripe.com/6oU14n2Es6CTfTf7ea2ZO1V");
-    expect(sprint.searchParams.get("client_reference_id")).toBe("ah_x_sprint");
-    expect(sprint.searchParams.get("utm_source")).toBe("x");
-    const retainer = new URL(goTarget("retainer", "x")!);
-    expect(retainer.origin + retainer.pathname).toBe("https://buy.stripe.com/eVq5kD3Iw4uLePbfKG2ZO1W");
-    expect(retainer.searchParams.get("client_reference_id")).toBe("ah_x_retainer");
-    expect(GO_LINKS.sprint.kind).toBe("stripe");
-    expect(GO_LINKS.retainer.kind).toBe("stripe");
+  it("sends retired sprint and retainer checkout routes to free triage", async () => {
+    for (const name of ["sprint", "retainer"] as const) {
+      const target = new URL(goTarget(name, "x")!);
+      expect(target.origin + target.pathname).toBe("https://firstdeploy.ai/triage");
+      expect(GO_LINKS[name].kind).toBe("page");
+      for (const method of ["GET", "POST"]) {
+        for (const ua of [BROWSER_UA, "curl/8.14.1"]) {
+          const response = await handler(req(`/go/${name}?utm_source=x`, { method, headers: { "user-agent": ua } }), context(name) as never);
+          expect(response.status).toBe(301);
+          expect(response.headers.get("location")).toBe("https://firstdeploy.ai/triage");
+        }
+      }
+    }
     expect(GO_LINKS.sprint.label).toContain("$2,500");
     expect(GO_LINKS.retainer.label).toContain("$3,500/mo");
   });
@@ -544,10 +547,10 @@ describe("2026-11-27 traffic fixes", () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal("fetch", fetchMock);
     const waits: Promise<unknown>[] = [];
-    const res = await handler(req("/go/sprint", { method: "POST", headers: { "user-agent": BROWSER_UA } }), context("sprint", waits) as never);
+    const res = await handler(req("/go/deposit", { method: "POST", headers: { "user-agent": BROWSER_UA } }), context("deposit", waits) as never);
     await Promise.all(waits);
     expect(res.status).toBe(302);
-    expect(noTok(res.headers.get("location"))).toBe(goTarget("sprint", "direct"));
+    expect(noTok(res.headers.get("location"))).toBe(goTarget("deposit", "direct"));
     expect(postedEvents(fetchMock)).toEqual(["buy_click"]);
   });
 
@@ -567,38 +570,31 @@ describe("2026-11-27 traffic fixes", () => {
     ["utm_source=email", "/go/sprint?utm_source=email", {}],
     ["t.co referer", "/go/sprint", { referer: "https://t.co/xyz" }],
     ["gmail referer", "/go/sprint", { referer: "https://mail.google.com/" }],
-  ])("302s /go/sprint straight to Stripe for %s, same client_reference_id", async (_l, path, extra) => {
+  ])("301s /go/sprint to free triage for %s", async (_l, path, extra) => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal("fetch", fetchMock);
     const waits: Promise<unknown>[] = [];
     const headers = { "user-agent": BROWSER_UA, ...(extra as Record<string, string>) };
-    const res = await handler(req(path, { headers }), context("sprint", waits) as never);
+    const res = await handler(req(path as string, { headers }), context("sprint", waits) as never);
     await Promise.all(waits);
-    expect(res.status).toBe(302);
-    const loc = new URL(res.headers.get("location")!);
-    expect(loc.host).toBe("buy.stripe.com");
-    const url = new URL(`https://agenthiveinc.com${path}`);
-    const referer = (extra as Record<string, string>).referer || "";
-    const from = referer.includes("t.co") ? "x" : referer ? "ext-mail-google-com" : "direct";
-    expect(noTok(res.headers.get("location"))).toBe(goTarget("sprint", from));
-    expect(noTokRef(loc.searchParams.get("client_reference_id"))).toBe(`ah_${from}_sprint`);
-    expect(url.pathname).toBe("/go/sprint");
-    expect(postedEvents(fetchMock)).toEqual(["go_click"]);
+    expect(res.status).toBe(301);
+    expect(res.headers.get("location")).toBe("https://firstdeploy.ai/triage");
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("still shows the interstitial for retainer from X, and 403s bots from X (scanner UAs keep the 403, 2026-12-15)", async () => {
+  it("still shows the interstitial for pack from X, and 403s bots from X (scanner UAs keep the 403, 2026-12-15)", async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal("fetch", fetchMock);
     const waits: Promise<unknown>[] = [];
-    const r1 = await handler(req("/go/retainer?utm_source=x", { headers: { "user-agent": BROWSER_UA } }), context("retainer", waits) as never);
+    const r1 = await handler(req("/go/pack?utm_source=x", { headers: { "user-agent": BROWSER_UA } }), context("pack", waits) as never);
     await Promise.all(waits);
     expect(r1.status).toBe(200);
     // Scanner UA or not, a bot-classified UA keeps today's 403 on Stripe slugs.
-    const r2 = await handler(req("/go/sprint?utm_source=x", { headers: { "user-agent": "curl/8.14.1", referer: "https://t.co/x" } }), context("sprint", waits) as never);
+    const r2 = await handler(req("/go/deposit?utm_source=x", { headers: { "user-agent": "curl/8.14.1", referer: "https://t.co/x" } }), context("deposit", waits) as never);
     await Promise.all(waits);
     expect(r2.status).toBe(403);
     expect(r2.headers.get("location")).toBeNull();
-    const r3 = await handler(req("/go/sprint?utm_source=x", { headers: { "user-agent": "Twitterbot/1.0" } }), context("sprint") as never);
+    const r3 = await handler(req("/go/deposit?utm_source=x", { headers: { "user-agent": "Twitterbot/1.0" } }), context("deposit") as never);
     expect(r3.status).toBe(403);
   });
 
@@ -616,10 +612,10 @@ describe("2026-11-27 traffic fixes", () => {
     vi.stubGlobal("fetch", fetchMock);
     const waits: Promise<unknown>[] = [];
     const a = await handler(
-      req("/go/sprint", { method: "POST", headers: { "user-agent": BROWSER_UA, "x-forwarded-for": "104.28.33.1" } }),
-      context("sprint", waits) as never,
+      req("/go/deposit", { method: "POST", headers: { "user-agent": BROWSER_UA, "x-forwarded-for": "104.28.33.1" } }),
+      context("deposit", waits) as never,
     );
-    const b = await handler(req("/go/sprint", { method: "POST", headers: { "user-agent": "ah-clicktest" } }), context("sprint", waits) as never);
+    const b = await handler(req("/go/deposit", { method: "POST", headers: { "user-agent": "ah-clicktest" } }), context("deposit", waits) as never);
     await Promise.all(waits);
     expect(a.status).toBe(302);
     expect(b.status).toBe(302);

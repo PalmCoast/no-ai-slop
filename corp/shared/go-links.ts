@@ -10,8 +10,8 @@ export type GoLink = { url: string; kind: "stripe" | "page"; label: string };
 
 export const GO_LINKS: Record<string, GoLink> = {
   // B2B reset 2026-11-24: new ladder. Rechecked with curl -sI only (no browser, redirects not followed).
-  sprint: { url: "https://buy.stripe.com/6oU14n2Es6CTfTf7ea2ZO1V", kind: "stripe", label: "Agent Audit & Stabilization Sprint — $2,500" },
-  retainer: { url: "https://buy.stripe.com/eVq5kD3Iw4uLePbfKG2ZO1W", kind: "stripe", label: "Fractional AI Ops Retainer — $3,500/mo" },
+  sprint: { url: "https://firstdeploy.ai/triage", kind: "page", label: "Agent Audit & Stabilization Sprint — $2,500" },
+  retainer: { url: "https://firstdeploy.ai/triage", kind: "page", label: "Fractional AI Ops Retainer — $3,500/mo" },
   // First Deploy pricing section.
   "first-deploy": { url: "https://firstdeploy.ai/#pay", kind: "page", label: "First Deploy — pricing" },
   // /go/concierge was the $2,000/mo AI Concierge. That offer is retired; old links land on the retainer page.

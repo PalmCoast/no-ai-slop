@@ -107,7 +107,7 @@ describe("per-route SEO", () => {
     const ids = pages.map((html) => html.match(/id="route-[a-z-]+"/)?.[0]);
     expect(new Set(hashes).size).toBe(PAGE_SEO.length);
     expect(new Set(ids).size).toBe(PAGE_SEO.length);
-    expect(pages[0]).toContain("Buy the sprint — $2,500");
+    expect(pages[0]).toContain("Start with free triage");
     expect(pages.join("")).not.toContain("/go/retainer");
     expect(pages[0]).not.toContain("https://buy.stripe.com/eVq9ATbaY6CT6iF7ea2ZO1g");
     // COPY.md FAQ "If you spend under about $2,000 a month on AI" is a spend threshold, not the retired $2,000 offer.

@@ -50,12 +50,12 @@ export function triageGoLinkProps(from: string) {
   return triageDirectLinkProps(from);
 }
 /** Stripe Payment Link for the $2,500 Agent Audit & Stabilization Sprint. Destination of /go/sprint. */
-export const SPRINT_STRIPE_URL = "https://buy.stripe.com/6oU14n2Es6CTfTf7ea2ZO1V";
+export const SPRINT_STRIPE_URL = "https://firstdeploy.ai/triage";
 export const SPRINT_GO_HREF = "/go/sprint";
 export const SPRINT_NAME = SERVICES.sprint.name;
 export const SPRINT_PRICE = SERVICES.sprint.priceLabel;
 export const SPRINT_PRICE_AMOUNT = SERVICES.sprint.price.toFixed(2);
-export const SPRINT_BUY_LABEL = `Buy the sprint — ${SPRINT_PRICE}`;
+export const SPRINT_BUY_LABEL = "Start with free triage";
 export const SPRINT_NEXT_STEP = "After checkout, we’ll email you to arrange kickoff. The five business days start at kickoff.";
 export function sprintCheckoutProps(from: string) {
   return {

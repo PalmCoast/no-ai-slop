@@ -85,18 +85,18 @@ describe("click token + reference id", () => {
     const t = newClickToken();
     expect(t).toMatch(/^[a-f0-9]{16}$/);
     expect(newClickToken()).not.toBe(t);
-    const url = new URL(goTarget("sprint", "ext-mail-google-com", t)!);
+    const url = new URL(goTarget("deposit", "ext-mail-google-com", t)!);
     const ref = url.searchParams.get("client_reference_id")!;
-    expect(ref).toBe(`ah_ext-mail-google-com_sprint_${t}`);
+    expect(ref).toBe(`ah_ext-mail-google-com_deposit_${t}`);
     expect(tokenFromReference(ref)).toBe(t);
   });
   it("does not read a token from foreign, slug-only, or empty references", () => {
-    for (const r of ["ah_direct_sprint", "ph_undefined", "botlock_pq-snapshot", "", null, "ah_x_sprint_ZZZZZZZZZZZZZZZZ"]) {
+    for (const r of ["ah_direct_deposit", "ph_undefined", "botlock_pq-snapshot", "", null, "ah_x_deposit_ZZZZZZZZZZZZZZZZ"]) {
       expect(tokenFromReference(r as string | null)).toBeNull();
     }
   });
   it("goTarget without a token is unchanged (old reference format)", () => {
-    expect(new URL(goTarget("sprint", "x")!).searchParams.get("client_reference_id")).toBe("ah_x_sprint");
+    expect(new URL(goTarget("deposit", "x")!).searchParams.get("client_reference_id")).toBe("ah_x_deposit");
   });
 });
 
@@ -122,10 +122,10 @@ describe("/go mints and stores the click token (bot gate unchanged)", () => {
     vi.stubGlobal("fetch", fetchMock);
     const waits: Promise<unknown>[] = [];
     const res = await go(
-      new Request("https://agenthiveinc.com/go/sprint?utm_source=x&utm_campaign=launch", {
+      new Request("https://agenthiveinc.com/go/deposit?utm_source=x&utm_campaign=launch", {
         headers: { "user-agent": BROWSER_UA, referer: SITE_REFERER, cookie: phCookie("ph-person-777") },
       }),
-      ctx("sprint", waits),
+      ctx("deposit", waits),
     );
     await Promise.all(waits);
     expect(res.status).toBe(302);
@@ -135,8 +135,8 @@ describe("/go mints and stores the click token (bot gate unchanged)", () => {
     expect(token).toMatch(/^[a-f0-9]{16}$/);
     expect(loc.toString()).not.toMatch(/ph-person-777|ses-abc-123/);
     const rec = stores.get("go-tokens")!.get(`tok/${token}`) as Record<string, unknown>;
-    expect(rec).toMatchObject({ distinct_id: "ph-person-777", session_id: "ses-abc-123", slug: "sprint", internal: false });
-    expect(rec.utms).toMatchObject({ utm_campaign: "sprint", utm_source: "agenthiveinc.com" });
+    expect(rec).toMatchObject({ distinct_id: "ph-person-777", session_id: "ses-abc-123", slug: "deposit", internal: false });
+    expect(rec.utms).toMatchObject({ utm_campaign: "deposit", utm_source: "agenthiveinc.com" });
     // the buy/go click event carries the same reference
     expect(posted(fetchMock)[0].batch[0].properties.client_reference_id).toBe(ref);
   });
@@ -147,8 +147,8 @@ describe("/go mints and stores the click token (bot gate unchanged)", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }));
     const waits: Promise<unknown>[] = [];
     const res = await go(
-      new Request("https://agenthiveinc.com/go/sprint", { headers: { "user-agent": "curl/8.4.0", referer: SITE_REFERER } }),
-      ctx("sprint", waits),
+      new Request("https://agenthiveinc.com/go/deposit", { headers: { "user-agent": "curl/8.4.0", referer: SITE_REFERER } }),
+      ctx("deposit", waits),
     );
     await Promise.all(waits);
     expect(res.status).toBe(403);
@@ -162,7 +162,7 @@ describe("/go mints and stores the click token (bot gate unchanged)", () => {
     ["GPTBot", "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.1)"],
     ["empty UA", ""],
   ])("bot %s still gets 403, no Location, no token minted, nothing stored", async (_n, ua) => {
-    const res = await go(new Request("https://agenthiveinc.com/go/sprint", { headers: { "user-agent": ua, referer: SITE_REFERER } }), ctx("sprint"));
+    const res = await go(new Request("https://agenthiveinc.com/go/deposit", { headers: { "user-agent": ua, referer: SITE_REFERER } }), ctx("deposit"));
     expect(res.status).toBe(403);
     expect(res.headers.get("location")).toBeNull();
     expect(await res.text()).toBe(BOT_FORBIDDEN_BODY);
@@ -171,7 +171,7 @@ describe("/go mints and stores the click token (bot gate unchanged)", () => {
 
   it("a bare human hit (no referer/cookie) gets the interstitial: 200, no Location, no token, nothing stored", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }));
-    const res = await go(new Request("https://agenthiveinc.com/go/sprint", { headers: { "user-agent": BROWSER_UA } }), ctx("sprint"));
+    const res = await go(new Request("https://agenthiveinc.com/go/deposit", { headers: { "user-agent": BROWSER_UA } }), ctx("deposit"));
     expect(res.status).toBe(200);
     expect(res.headers.get("location")).toBeNull();
     expect(writes.filter((w) => w.startsWith("go-tokens"))).toEqual([]);
@@ -180,7 +180,7 @@ describe("/go mints and stores the click token (bot gate unchanged)", () => {
   it("QA user agent is stored flagged internal; page links (301) never mint a token", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }));
     const waits: Promise<unknown>[] = [];
-    const res = await go(new Request("https://agenthiveinc.com/go/sprint", { headers: { "user-agent": "ah-clicktest", referer: SITE_REFERER } }), ctx("sprint", waits));
+    const res = await go(new Request("https://agenthiveinc.com/go/deposit", { headers: { "user-agent": "ah-clicktest", referer: SITE_REFERER } }), ctx("deposit", waits));
     await Promise.all(waits);
     const token = tokenFromReference(new URL(res.headers.get("location")!).searchParams.get("client_reference_id"))!;
     expect((stores.get("go-tokens")!.get(`tok/${token}`) as { internal: boolean }).internal).toBe(true);
@@ -196,10 +196,10 @@ describe("Stripe webhook -> PostHog paid", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }));
     const waits: Promise<unknown>[] = [];
     const res = await go(
-      new Request("https://agenthiveinc.com/go/sprint?utm_source=x", {
+      new Request("https://agenthiveinc.com/go/deposit?utm_source=x", {
         headers: { "user-agent": BROWSER_UA, referer: SITE_REFERER, cookie: phCookie(distinct) },
       }),
-      ctx("sprint", waits),
+      ctx("deposit", waits),
     );
     await Promise.all(waits);
     return new URL(res.headers.get("location")!).searchParams.get("client_reference_id")!;
@@ -221,10 +221,10 @@ describe("Stripe webhook -> PostHog paid", () => {
       amount: 2500,
       amount_minor: 250000,
       currency: "usd",
-      product: "sprint",
+      product: "deposit",
       via: "stitched",
       utm_source: "agenthiveinc.com",
-      utm_campaign: "sprint",
+      utm_campaign: "deposit",
       stripe_session_id: "cs_live_test_1",
       client_reference_id: ref,
       $session_id: "ses-abc-123",
@@ -286,7 +286,7 @@ describe("Stripe webhook -> PostHog paid", () => {
   it("our own QA click (internal) never reaches PostHog", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }));
     const waits: Promise<unknown>[] = [];
-    const r = await go(new Request("https://agenthiveinc.com/go/sprint", { headers: { "user-agent": "ah-clicktest", referer: SITE_REFERER } }), ctx("sprint", waits));
+    const r = await go(new Request("https://agenthiveinc.com/go/deposit", { headers: { "user-agent": "ah-clicktest", referer: SITE_REFERER } }), ctx("deposit", waits));
     await Promise.all(waits);
     const ref = new URL(r.headers.get("location")!).searchParams.get("client_reference_id")!;
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });

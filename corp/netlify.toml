@@ -18,6 +18,19 @@
   port = 8888
   framework = "#custom"
 
+# Direct checkout retired 2026-11-27; both offers remain available via free triage + invoice.
+[[redirects]]
+  from = "/go/sprint"
+  to = "https://firstdeploy.ai/triage"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/go/retainer"
+  to = "https://firstdeploy.ai/triage"
+  status = 301
+  force = true
+
 # Clean URL aliases from the previous static site.
 [[redirects]]
   from = "/about.html"

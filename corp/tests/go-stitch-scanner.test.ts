@@ -244,7 +244,7 @@ describe("2026-12-15 scanner filtering", () => {
       cookie: `${GO_OK_COOKIE}=1`,
       "x-forwarded-for": "203.0.113.99",
     };
-    const r1 = await handler(req("/go/sprint", { headers }), context("sprint", waits) as never);
+    const r1 = await handler(req("/go/burn-book", { headers }), context("burn-book", waits) as never);
     const r2 = await handler(req("/go/deposit", { headers }), context("deposit", waits) as never);
     const r3 = await handler(req("/go/pack", { headers }), context("pack", waits) as never);
     await Promise.all(waits);

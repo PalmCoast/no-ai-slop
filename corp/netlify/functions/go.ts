@@ -149,6 +149,11 @@ async function captureScannerHit(
 export default async (req: Request, context: Context) => {
   const url = new URL(req.url);
   const name = cleanToken(context.params?.name || url.pathname.split("/").pop(), 60);
+  // Direct checkout retired 2026-11-27: sprint and retainer are triage-first, then invoiced.
+  if (name === "sprint" || name === "retainer") {
+    return new Response(null, { status: 301, headers: { ...noStore, location: "https://firstdeploy.ai/triage" } });
+  }
+
   const referer = req.headers.get("referer") || "";
   const from = fromOf(url, referer);
 

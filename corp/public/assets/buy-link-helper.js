@@ -22,8 +22,8 @@
   "use strict";
   try {
     var PRODUCT_URLS = {
-      sprint2500: "https://buy.stripe.com/6oU14n2Es6CTfTf7ea2ZO1V",
-      retainer3500: "https://buy.stripe.com/eVq5kD3Iw4uLePbfKG2ZO1W",
+      sprint2500: "https://firstdeploy.ai/triage",
+      retainer3500: "https://firstdeploy.ai/triage",
       audit150: "https://buy.stripe.com/eVq9ATbaY6CT6iF7ea2ZO1g",
       pack1250: "https://buy.stripe.com/7sY9ATenabXd7mJ7ea2ZO1i",
       deploy1250: "https://buy.stripe.com/7sY9ATenabXd7mJ7ea2ZO1i",
@@ -149,6 +149,7 @@
       var p = cleanUtm(el.getAttribute("data-product") || "");
       if (ALLOWED_CAMPAIGN[p]) return p;
       for (var key in PRODUCT_URLS) {
+        if (key === "sprint2500" || key === "retainer3500") continue;
         if (PRODUCT_URLS[key] && href.indexOf(PRODUCT_URLS[key].split("/").pop()) !== -1) return key;
       }
       if (/6oU14n2Es6CTfTf7ea2ZO1V/.test(href) || /\/go\/sprint(\?|$)/.test(href)) return "sprint2500";
@@ -185,6 +186,10 @@
         var raw = a.getAttribute("href") || "";
         if (!isBuyHref(raw) && !a.getAttribute("data-product")) return;
         var product = productOf(a, raw);
+        if (product === "sprint2500" || product === "retainer3500") {
+          if (!/^\/go\/(sprint|retainer)(\?|$)/.test(raw)) a.setAttribute("href", "https://firstdeploy.ai/triage");
+          return;
+        }
         var base = PRODUCT_URLS[product] || raw;
         if (!/^https?:/i.test(base)) {
           try { base = new URL(base, location.href).toString(); } catch (e) { return; }
@@ -203,6 +208,11 @@
       for (var i = 0; i < nodes.length; i++) {
         var a = nodes[i];
         var product = productOf(a, a.getAttribute("href") || "");
+        if (product === "sprint2500" || product === "retainer3500") {
+          var original = a.getAttribute("href") || "";
+          if (!/^\/go\/(sprint|retainer)(\?|$)/.test(original)) a.setAttribute("href", "https://firstdeploy.ai/triage");
+          continue;
+        }
         var base = PRODUCT_URLS[product] || a.getAttribute("href");
         if (!base || !/buy\.stripe\.com\//i.test(base) && !PRODUCT_URLS[product]) continue;
         if (PRODUCT_URLS[product]) base = PRODUCT_URLS[product];

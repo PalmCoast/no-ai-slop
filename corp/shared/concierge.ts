@@ -6,7 +6,7 @@ import { SERVICES } from "./commercial.ts";
  * Constant names keep the old CONCIERGE_* prefix so existing imports and the /concierge URL stay put.
  */
 /** Live Stripe Payment Link for the $3,500/mo retainer (plink_1UfPTSFJWYd4pYuxGXdMUAT3). Destination of /go/retainer. */
-export const CONCIERGE_STRIPE_URL = "https://buy.stripe.com/eVq5kD3Iw4uLePbfKG2ZO1W";
+export const CONCIERGE_STRIPE_URL = "https://firstdeploy.ai/triage";
 /** Live CTA href. /go/retainer 302s to CONCIERGE_STRIPE_URL. */
 export const CONCIERGE_GO_HREF = "/go/retainer";
 export const CONCIERGE_NAME = SERVICES.retainer.name;
