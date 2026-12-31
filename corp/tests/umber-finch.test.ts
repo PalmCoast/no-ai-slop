@@ -129,8 +129,9 @@ describe("Umber Finch article and $99 cleanup", () => {
     expect(text).not.toContain("intake form");
     expect(thanks).toContain(TRIAGE_SCHEDULE_URL);
     expect(thanks).toContain('data-ph-cta="claude-cleanup-book"');
-    expect(thanks).not.toContain('data-ph-cta="triage"');
-    expect(thanks).not.toMatch(/<form/i);
+    const thanksMain = thanks.split("<main>")[1]?.split("</main>")[0] ?? "";
+    expect(thanksMain).not.toContain('data-ph-cta="triage"');
+    expect(thanksMain).not.toMatch(/<form/i);
     const headed = applyRouteHtml(readFileSync(join(root, "index.html"), "utf8"), page!);
     expect(headed).toContain('name="robots" content="noindex, follow"');
   });
@@ -163,7 +164,7 @@ describe("Umber Finch article and $99 cleanup", () => {
 
   it("adds footer and Buzz links, and prerender redirects", () => {
     const home = render("/");
-    expect(home).toContain('href="/claude-desktop-umber-finch"');
+    expect(home).not.toContain('href="/claude-desktop-umber-finch"');
     const buzz = render("/buzz");
     expect(buzz).toContain('href="/claude-desktop-umber-finch"');
     const routes = readFileSync(join(root, "scripts/write-route-html.ts"), "utf8");

@@ -24,8 +24,8 @@ describe("AI-bill form (B2B invoice swap 2026-11-27)", () => {
   });
   it("keeps the bill form on its dedicated route, separate from the assessment", () => {
     expect(read("src/pages/Home.tsx")).not.toContain("<BillForm");
-    expect(read("src/pages/Home.tsx")).toContain('href="/send-your-bill/?from=home-close"');
-    expect(read("src/pages/Home.tsx")).toContain('assessmentLinkProps("home-hero")');
+    expect(read("src/pages/Home.tsx")).toContain("fdStarterCheckoutProps");
+    expect(read("src/pages/SendYourBill.tsx")).toContain("<BillForm");
     expect(read("src/pages/Consult.tsx")).not.toContain("<BillForm");
     const billPage = read("src/pages/SendYourBill.tsx");
     expect(billPage).toContain('<BillForm from="bill-page" />');

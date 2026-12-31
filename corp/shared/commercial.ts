@@ -1,4 +1,4 @@
-export const POSITIONING = "AI FinOps, Agent Reliability & Fractional AI Operations";
+export const POSITIONING = "Done-for-you AI builds and automations";
 export const ASSESSMENT_PATH = "/assessment";
 export const ASSESSMENT_THANKS_PATH = `${ASSESSMENT_PATH}/thanks`;
 export const ASSESSMENT_LABEL = "Get your free AI spend assessment";

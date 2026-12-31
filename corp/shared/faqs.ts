@@ -1,4 +1,3 @@
-import { SPRINT_NEXT_STEP } from "./brand.ts";
 import { RETAINER_TERMS } from "./commercial.ts";
 import { CONCIERGE_NAME, CONCIERGE_PRICE } from "./concierge.ts";
 
@@ -109,24 +108,24 @@ export const HIRING_FAQS: Faq[] = [
 /** Keep the homepage's visible answers and FAQPage JSON-LD in sync. */
 export const HOME_FAQS: Faq[] = [
   {
+    q: "What is First Deploy Starter?",
+    a: "One working AI automation for $397, one time. We put it live in 5 business days. Learn more at firstdeploy.ai.",
+  },
+  {
     q: "What happens after I pay?",
-    a: SPRINT_NEXT_STEP,
+    a: "Checkout is on Stripe. We email you to confirm the job, then we build the automation and put it live.",
   },
   {
-    q: "What access do you need?",
-    a: "Scoped access to billing, run logs, and the settings for the workflows we agree to review. You can revoke it, and we ask before changing anything in production.",
+    q: "When do I need AgentHive Build?",
+    a: "When one automation is not enough. Build is a custom AI system around how the business runs: intake, quoting, customer chat, back-office workflows, or an internal dashboard. Builds start at $2,500. Book a free 30-minute call and we scope it.",
   },
   {
-    q: "How much will we save?",
-    a: "That depends on what is running and how often. We agree on a baseline, flag the biggest drivers, and report what changed. If you’re unsure the sprint is worth it, start with the free bill review.",
-  },
-  {
-    q: "Do we need a retainer?",
-    a: "No. The sprint is a one-time purchase. You keep the changes, report, and runbook.",
+    q: "What does monthly care cover?",
+    a: "We run, monitor, and improve what we built. Care starts at $500 a month. Same free call.",
   },
   {
     q: "Where are you based?",
-    a: "Palm Coast, Florida. We work remotely with teams anywhere in the US.",
+    a: "Palm Coast, Florida. We start with local Northeast Florida businesses and work with small and mid-size companies beyond that.",
   },
 ];
 

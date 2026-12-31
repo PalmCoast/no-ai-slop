@@ -50,13 +50,14 @@ describe("per-route SEO", () => {
     expect(about).toContain("<h1 class=\"display\">About AgentHive Inc</h1>");
     expect(about).not.toContain("@agenthiveinc.com");
     expect(home).toContain('id="route-home"');
-    expect(home).toContain("AI FinOps");
+    expect(home).toContain("Done-for-you AI builds");
     expect(home).not.toContain("70+ live AI apps in production");
     expect(home).not.toMatch(/field operations|dirt, plants|HVAC|plumb|roofing|Flagler|Volusia/i);
     expect(home).not.toMatch(/href="\/picks\/"|AI Ad Sprint|RAM &amp; rig|\$75|\$150 |\$2,000|whop/i);
-    expect(home).toContain('href="/go/sprint?from=home-prerender"');
-    expect(home).toContain('href="/assessment"');
-    expect(home).toContain("$2,500");
+    expect(home).toContain("https://buy.stripe.com/28E4gz2Es5yPdL7gOK2ZO2w");
+    expect(home).toContain("$397");
+    expect(home).not.toContain("$3,500");
+    expect(home).not.toContain("/go/sprint");
     expect(home).not.toContain("Products:");
     expect(about).toContain("tel:+13203356186");
     expect(about).not.toMatch(/calendly/i);
@@ -107,7 +108,7 @@ describe("per-route SEO", () => {
     const ids = pages.map((html) => html.match(/id="route-[a-z-]+"/)?.[0]);
     expect(new Set(hashes).size).toBe(PAGE_SEO.length);
     expect(new Set(ids).size).toBe(PAGE_SEO.length);
-    expect(pages[0]).toContain("Start with free triage");
+    expect(pages[0]).toContain("First Deploy Starter");
     expect(pages.join("")).not.toContain("/go/retainer");
     expect(pages[0]).not.toContain("https://buy.stripe.com/eVq9ATbaY6CT6iF7ea2ZO1g");
     // COPY.md FAQ "If you spend under about $2,000 a month on AI" is a spend threshold, not the retired $2,000 offer.
@@ -175,7 +176,8 @@ describe("per-route SEO", () => {
     expect(txt).not.toContain("1" + ",750");
     expect(txt).not.toContain("$" + "250/mo");
     expect(txt).toContain("IndexNow");
-    expect(txt).toContain("funded technology teams with 30 to 200 people");
+    expect(txt).toContain("small and mid-size businesses");
+    expect(txt).toContain("First Deploy Starter");
     expect(txt).not.toContain("70+ live AI apps in production");
     expect(txt).not.toMatch(/\$75(?![\d,])|\$150(?![\d,])|\$2,000|10-hour pack|burn-audit/);
     expect(txt).toContain("https://agenthiveinc.com/concierge");
@@ -267,8 +269,10 @@ describe("per-route SEO", () => {
     expect(homeLd).toContain("Organization");
     expect(homeLd).toContain("Palm Coast");
     expect(homeLd).toContain("OfferCatalog");
+    expect(homeLd).toContain("397.00");
     expect(homeLd).toContain("2500.00");
-    expect(homeLd).toContain("3500.00");
+    expect(homeLd).toContain("500.00");
+    expect(homeLd).not.toContain("3500.00");
   });
 
   it("prerenders the main copy into static HTML", () => {
@@ -389,13 +393,14 @@ describe("homepage structured data", () => {
     expect(types).toEqual(expect.arrayContaining(["Organization", "LocalBusiness", "Person", "WebSite", "Service", "FAQPage"]));
     const services = home["@graph"].filter((node) => node["@type"] === "Service");
     expect(services).toHaveLength(1);
-    expect(services[0]?.offers).toMatchObject({ price: "2500.00", priceCurrency: "USD", url: "https://agenthiveinc.com/go/sprint" });
+    expect(services[0]?.offers).toMatchObject({ price: "397.00", priceCurrency: "USD", url: "https://buy.stripe.com/28E4gz2Es5yPdL7gOK2ZO2w" });
     const person = home["@graph"].find((n) => n["@type"] === "Person")!;
     expect(person.hasCredential).toMatchObject({ name: "Google Cloud Agent Governance and Security skill badge" });
     const json = JSON.stringify(home);
     expect(json).toContain("skills.google/public_profiles/c4f723a3-ba92-44f1-bca0-4a4a4e62e825");
     expect(json).not.toContain("huggingface.co/datasets/agents-course/certificates");
     expect(json).not.toMatch(/OpenAI Academy|Cisco|SAFe|\$70k|14 apps|guarantee/i);
+    expect(json).toContain("What is First Deploy Starter?");
     expect(json).toContain("What happens after I pay?");
   });
 });

@@ -3,31 +3,22 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import Seo from "./Seo";
 import {
   BRAND_NAME,
-  CONTACT_EMAIL,
-  FD_NAME,
+  CALL_CTA_LABEL,
+  CONSULT_DISPLAY,
+  CONSULT_TEL,
   FD_URL,
   LEGAL_NAME,
   FOOTER_LINE,
+  triageDirectLinkProps,
   triageFrom,
 } from "../../shared/brand";
-import { ASSESSMENT_LABEL, POSITIONING, assessmentLinkProps } from "../../shared/commercial";
+import { POSITIONING } from "../../shared/commercial";
 import { DISCLOSURE_PATH } from "../../shared/disclosure";
-import { ENTERPRISE_TOPICS } from "../../shared/enterpriseTopics";
 
 const NAV = [
-  { to: "/consult", label: "Sprint" },
-  { to: "/concierge", label: "Retainer" },
-  { to: "/trust", label: "Trust" },
-  { to: "/buzz", label: "The Buzz" },
-];
-
-const HIVE_LINKS = [
+  { to: "/#offers", label: "Offers" },
   { to: "/about", label: "About" },
-  { to: "/evidence", label: "Evidence & samples" },
-  { to: "/buzz", label: "The Buzz" },
-  { to: "/labs", label: "Application portfolio" },
-  { to: "/bot-lock", label: "Bot Lock" },
-  { to: "/sonaris", label: "Sonaris" },
+  { to: "/triage", label: "Book a call" },
 ];
 
 const ARROW = (
@@ -83,13 +74,17 @@ export default function Layout() {
           </Link>
           <nav className="ah-nav" aria-label="Primary">
             {NAV.map((item) => (
-              <NavLink key={item.label} to={item.to}>
-                {item.label}
-              </NavLink>
+              item.to.startsWith("/#") ? (
+                <a key={item.label} href={item.to}>{item.label}</a>
+              ) : (
+                <NavLink key={item.label} to={item.to}>
+                  {item.label}
+                </NavLink>
+              )
             ))}
           </nav>
           <div className="ah-actions">
-            <a className="ah-cta" {...assessmentLinkProps(triageFrom(pathname, "nav"))}>Free assessment</a>
+            <a className="ah-cta" {...triageDirectLinkProps(triageFrom(pathname, "nav"))}>{CALL_CTA_LABEL}</a>
             <button
               ref={menuButton}
               type="button"
@@ -109,20 +104,29 @@ export default function Layout() {
         <div className="ah-menu" id="ah-menu" hidden={!open}>
           <nav className="container ah-menu-in" aria-label="Menu">
             {NAV.map((item, index) => (
-              <NavLink key={item.label} to={item.to} className="ah-m" onClick={() => setOpen(false)}>
-                <span className="ah-m-i" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {item.label}
-              </NavLink>
+              item.to.startsWith("/#") ? (
+                <a key={item.label} href={item.to} className="ah-m" onClick={() => setOpen(false)}>
+                  <span className="ah-m-i" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {item.label}
+                </a>
+              ) : (
+                <NavLink key={item.label} to={item.to} className="ah-m" onClick={() => setOpen(false)}>
+                  <span className="ah-m-i" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {item.label}
+                </NavLink>
+              )
             ))}
             <div className="ah-menu-foot">
               <a
                 className="ah-cta ah-cta--lg"
                 onClick={() => setOpen(false)}
-                {...assessmentLinkProps(triageFrom(pathname, "nav-menu"))}
+                {...triageDirectLinkProps(triageFrom(pathname, "nav-menu"))}
               >
-                {ASSESSMENT_LABEL} {ARROW}
+                {CALL_CTA_LABEL} {ARROW}
               </a>
             </div>
           </nav>
@@ -141,64 +145,42 @@ export default function Layout() {
                   Agent<span className="gold">Hive</span> <span className="ah-inc">Inc</span>
                 </span>
               </Link>
-              <p>{POSITIONING} for teams running AI in production.</p>
+              <p>{POSITIONING} for small and mid-size businesses. Local Northeast Florida first.</p>
+              <p>
+                <a href={`tel:${CONSULT_TEL}`}>{CONSULT_DISPLAY}</a>
+              </p>
             </div>
             <nav className="ah-foot-cols" aria-label="Footer">
               <div>
-                <p className="ah-foot-h">Services</p>
-                <a {...assessmentLinkProps(triageFrom(pathname, "footer"))}>Free assessment</a>
-                <Link to="/consult">Stabilization sprint</Link>
-                <Link to="/concierge">Fractional AI operations</Link>
-                <Link to="/concierge/vs-hiring">Fractional vs hiring</Link>
-                <Link to="/send-your-bill">Bill-only review</Link>
+                <p className="ah-foot-h">Offers</p>
+                <a href="/#offers">First Deploy Starter</a>
+                <a href="/#offers">AgentHive Build</a>
+                <a href="/#offers">Monthly care</a>
+                <a {...triageDirectLinkProps(triageFrom(pathname, "footer"))}>{CALL_CTA_LABEL}</a>
               </div>
               <div>
                 <p className="ah-foot-h">Company</p>
-                {HIVE_LINKS.map((link) => (
-                  <Link key={link.to} to={link.to}>
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-              <div>
-                <p className="ah-foot-h">Expertise</p>
-                {ENTERPRISE_TOPICS.map((topic) => (
-                  <Link key={topic.path} to={topic.path}>{topic.label}</Link>
-                ))}
-              </div>
-              <div>
-                <p className="ah-foot-h">Contact &amp; policies</p>
-                <a href={`mailto:${CONTACT_EMAIL}`}>Email us</a>
-                <a href={FD_URL}>{FD_NAME}</a>
-                <Link to="/website-redesign-see-it-before-you-pay">Small-business guides</Link>
+                <Link to="/about">About</Link>
+                <Link to="/buzz">The Buzz</Link>
                 <Link to="/trust">Trust &amp; Security</Link>
                 <Link to="/trust#privacy">Privacy</Link>
+                <Link to={DISCLOSURE_PATH}>Disclosure</Link>
                 <a href="/#investors">Investors &amp; Partners (By Request)</a>
               </div>
               <div>
-                <p className="ah-foot-h">More</p>
-                <Link to="/readiness">Readiness test</Link>
-                <Link to="/post-quantum">Post-quantum</Link>
-                <Link to="/claude-desktop-umber-finch">Claude Desktop check</Link>
-                <Link to="/rankings">Rankings</Link>
-                <Link to={DISCLOSURE_PATH}>Disclosure</Link>
+                <p className="ah-foot-h">Contact</p>
+                <a href={`tel:${CONSULT_TEL}`}>{CONSULT_DISPLAY}</a>
+                <a href={FD_URL}>firstdeploy.ai</a>
+                <Link to="/about">Palm Coast, FL</Link>
               </div>
             </nav>
           </div>
 
           <div className="ah-foot-id">
-            <p className="ah-foot-products">
-              AgentHive products:{" "}
-              <a href="https://fusebox.agenthiveinc.com/?utm_source=agenthiveinc.com&utm_medium=crosslink&utm_campaign=blitz-dec2026&utm_content=footer-strip">Fusebox</a> ·{" "}
-              <a href="https://mcpgatekeeper.agenthiveinc.com/?utm_source=agenthiveinc.com&utm_medium=crosslink&utm_campaign=blitz-dec2026&utm_content=footer-strip">MCP Gatekeeper</a> ·{" "}
-              <a href="https://outclause.agenthiveinc.com/?utm_source=agenthiveinc.com&utm_medium=crosslink&utm_campaign=blitz-dec2026&utm_content=footer-strip">Outclause</a> ·{" "}
-              <a href="https://claimproof.agenthiveinc.com/?utm_source=agenthiveinc.com&utm_medium=crosslink&utm_campaign=blitz-dec2026&utm_content=footer-strip">ClaimProof</a> ·{" "}
-              <a href="https://saveexit.agenthiveinc.com/?utm_source=agenthiveinc.com&utm_medium=crosslink&utm_campaign=blitz-dec2026&utm_content=footer-strip">SAVE Exit</a>
-            </p>
             <p>
-              <strong>{BRAND_NAME}</strong> · {LEGAL_NAME} · agenthiveinc.com · {FOOTER_LINE.replace(`${BRAND_NAME} · `, "")}
+              <strong>{BRAND_NAME}</strong> · {LEGAL_NAME} · {FOOTER_LINE.replace(`${BRAND_NAME} · `, "")}
             </p>
-            <p>© 2026 {BRAND_NAME}</p>
+            <p>© 2027 {BRAND_NAME}</p>
             <img
               className="duns-badge"
               src="/duns-registered.png"
@@ -208,7 +190,6 @@ export default function Layout() {
               loading="lazy"
             />
           </div>
-
         </div>
       </footer>
     </div>

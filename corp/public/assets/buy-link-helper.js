@@ -22,6 +22,7 @@
   "use strict";
   try {
     var PRODUCT_URLS = {
+      "fd-starter-2027": "https://buy.stripe.com/28E4gz2Es5yPdL7gOK2ZO2w",
       sprint2500: "https://firstdeploy.ai/triage",
       retainer3500: "https://firstdeploy.ai/triage",
       audit150: "https://buy.stripe.com/eVq9ATbaY6CT6iF7ea2ZO1g",
@@ -50,7 +51,7 @@
       concierge2000: 1, ainexusTier1: 1, ainexusTier2: 1, bfmerch: 1, cardbutler: 1,
       pqsnap149: 1, pqplan1500: 1, pqmonitor149: 1, secreview2500: 1, pqaddon750: 1,
       readinesscheck249: 1, readinesstabletop1500: 1,
-      tailnetreview99: 1, tailnetlockdown399: 1, umberfinch99: 1
+      tailnetreview99: 1, tailnetlockdown399: 1, umberfinch99: 1, "fd-starter-2027": 1
     };
 
     function cleanId(s) {
@@ -91,6 +92,7 @@
       readinesscheck249: [249, "once"], readinesstabletop1500: [1500, "once"],
       tailnetreview99: [99, "once"], tailnetlockdown399: [399, "once"],
       umberfinch99: [99, "once"],
+      "fd-starter-2027": [397, "once"],
     };
     function resolveUtms(el, product) {
       var qs = q();
@@ -104,7 +106,37 @@
       if (!ALLOWED_CAMPAIGN[campaign]) campaign = product;
       return { source: source, medium: medium, campaign: campaign, content: content, term: term };
     }
+    function pageSlug() {
+      var path = (location.pathname || "/").replace(/^\/+|\/+$/g, "");
+      return path ? path.replace(/\//g, "-") : "home";
+    }
+    function passUtms(u) {
+      var qs = q();
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (key) {
+        var value = qs.get(key);
+        if (value) u.searchParams.set(key, value.slice(0, 200));
+      });
+    }
+    function decorateStarter(base) {
+      var u = new URL(base);
+      var source = (q().get("utm_source") || "direct").slice(0, 80);
+      var page = pageSlug();
+      u.searchParams.set("client_reference_id", source + "_agenthive_" + page);
+      passUtms(u);
+      return {
+        href: u.toString(),
+        lead: source + "_agenthive_" + page,
+        utm: {
+          source: source,
+          medium: q().get("utm_medium") || "",
+          campaign: q().get("utm_campaign") || "",
+          content: q().get("utm_content") || "",
+          term: q().get("utm_term") || ""
+        }
+      };
+    }
     function decorateUrl(base, product, el) {
+      if (product === "fd-starter-2027") return decorateStarter(base);
       var u = new URL(base);
       var lead = resolveLeadId(el);
       var utm = resolveUtms(el, product);
@@ -124,6 +156,7 @@
             "buy_click",
             {
               product: product,
+              offer: product === "fd-starter-2027" ? "fd-starter-2027" : product,
               price: priced ? priced[0] : null,
               price_currency: "USD",
               billing: priced ? priced[1] : null,
@@ -171,6 +204,7 @@
       if (/\/go\/tailnet-review(\?|$)/.test(href)) return "tailnetreview99";
       if (/\/go\/tailnet-lockdown(\?|$)/.test(href)) return "tailnetlockdown399";
       if (/5kQ9ATbaY0ev4ax9mi2ZO2v/.test(href) || /\/go\/claude-cleanup(\?|$)/.test(href)) return "umberfinch99";
+      if (/28E4gz2Es5yPdL7gOK2ZO2w/.test(href)) return "fd-starter-2027";
       return p || "unknown";
     }
 

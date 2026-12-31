@@ -64,7 +64,7 @@ describe("build-first search pages (MAR-9)", () => {
     const home = render("/");
     const [main, footer] = home.split("<footer");
     const guide = BUILD_FIRST_PAGES[0];
-    expect(footer).toContain(`href="${guide.path}"`);
+    expect(footer).toContain('href="/about"');
     for (const page of BUILD_FIRST_PAGES) expect(main).not.toContain(`href="${page.path}"`);
     for (const page of BUILD_FIRST_PAGES.slice(1)) expect(render(guide.path)).toContain(`href="${page.path}"`);
   });

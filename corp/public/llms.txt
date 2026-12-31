@@ -1,8 +1,14 @@
 # AgentHive Inc
 
-> AgentHive Inc (AGENTHIVEINCCOM LLC, Palm Coast, Florida) provides AI FinOps, Agent Reliability & Fractional AI Operations for engineering and operations leaders who already run production agents or automated workflows. Typical clients are funded technology teams with 30 to 200 people.
+> AgentHive Inc (AGENTHIVEINCCOM LLC, Palm Coast, Florida) builds and runs done-for-you AI automations for small and mid-size businesses, local Northeast Florida first. First Deploy Starter is the $397 starter offer at firstdeploy.ai.
 
 Founder: Daniel Graham, Founder of AgentHive Inc in Palm Coast, Florida, with 20+ years of enterprise IT, telecom, and production AI delivery. See https://agenthiveinc.com/about and https://agenthiveinc.com/consult#verified-credentials.
+
+## 2027 offers
+- First Deploy Starter: $397 one-time. One working AI automation, live in 5 business days. Buy from https://agenthiveinc.com. Learn more: https://firstdeploy.ai
+- AgentHive Build: from $2,500. A custom AI system built around how the business runs (intake, quoting, customer chat, back-office workflows, internal dashboards). Book a free 30-minute call at https://agenthiveinc.com/triage
+- Monthly care: from $500/month. We run, monitor and improve what we built. Same free call.
+- Proof: we built and shipped a growth sprint for a US water-treatment manufacturer.
 
 ## Enterprise services
 - [AI Spend Assessment](https://agenthiveinc.com/assessment): Free ($0). Share your spend range, providers, and main operational problem. No access, credentials, or bill upload needed.
@@ -54,8 +60,8 @@ Live apps from the same team. Prefer the custom domains above. A longer public b
 - [Google Cloud Agent Governance and Security skill badge](https://www.skills.google/public_profiles/c4f723a3-ba92-44f1-bca0-4a4a4e62e825/badges/30032305), issued to Daniel Graham. This is individual training, not a company compliance certification.
 
 ## Where we work
-- Based in Palm Coast, FL. Remote across the US, by video.
-- Built for CTOs and COOs at funded teams of 30 to 200.
+- Based in Palm Coast, FL. Local Northeast Florida first, and remote across the US by video.
+- Built for small and mid-size businesses.
 
 ## Contact
 - Email: daniel@agenthiveinc.com
