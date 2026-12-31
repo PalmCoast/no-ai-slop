@@ -66,9 +66,31 @@ export function sprintCheckoutProps(from: string) {
     "data-utm-content": from,
   };
 }
-export const HOME_H1 = "Stop paying for AI runs you don’t need.";
-export const HOME_LEDE = "We find wasted AI spend, stabilize production agents, and put spending controls in place in five business days from kickoff.";
-export const HOME_DESCRIPTION = "AI FinOps and agent reliability for teams already running AI agents. Start with a free spend assessment or a $2,500 five-business-day stabilization sprint.";
+export const HOME_H1 = "Done-for-you AI builds for local businesses.";
+export const HOME_LEDE = "AgentHive Inc builds and runs AI automations for small and mid-size businesses, starting in Northeast Florida. First Deploy Starter is the way in.";
+export const HOME_DESCRIPTION = "Done-for-you AI builds and automations for small and mid-size businesses in Northeast Florida. Start with First Deploy Starter at $397.";
+export const HERO_SWARM_LINE = "Our agents swarm in the hive, if you can dream it we can build it or fix it";
+export const FD_STARTER_NAME = "First Deploy Starter";
+export const FD_STARTER_PRICE = "$397";
+export const FD_STARTER_OFFER = "fd-starter-2027";
+export const FD_STARTER_STRIPE_URL = "https://buy.stripe.com/28E4gz2Es5yPdL7gOK2ZO2w";
+export const BUILD_NAME = "AgentHive Build";
+export const BUILD_PRICE = "from $2,500";
+export const CARE_NAME = "Monthly care";
+export const CARE_PRICE = "from $500/month";
+export const CALL_CTA_LABEL = "Book a free 30-minute call";
+export function fdStarterCheckoutHref(page = "home"): string {
+  return `${FD_STARTER_STRIPE_URL}?client_reference_id=${encodeURIComponent(`direct_agenthive_${page}`)}`;
+}
+export function fdStarterCheckoutProps(from: string, page = "home") {
+  return {
+    href: fdStarterCheckoutHref(page),
+    "data-product": FD_STARTER_OFFER,
+    "data-offer": FD_STARTER_OFFER,
+    "data-ph-cta": "buy",
+    "data-ph-from": from,
+  };
+}
 /** Legacy names kept so older imports compile; they now point at the sprint. */
 export const FD_AUDIT_STRIPE_URL = SPRINT_STRIPE_URL;
 export const FD_AUDIT_URL = HIVE_CONSULT_PATH;
@@ -112,7 +134,7 @@ export const HOW_IT_WORKS = [
   { h: "We build a working preview of your new setup.", p: "It runs on your products and your prices, and you can click through it on your phone." },
   { h: "You approve it, we launch it.", p: "Fixed price agreed before we start: 50% to begin, the rest as you see it go live." },
 ];
-export const FOOTER_LINE = "AgentHive Inc · Palm Coast, FL · firstdeploy.ai";
+export const FOOTER_LINE = "AgentHive Inc · Palm Coast, FL · +1 320-335-6186 · firstdeploy.ai";
 export const INDEXME_NAME = "IndexMe.lol";
 export const INDEXME_URL = "https://indexme.lol/";
 export const INDEXME_BLURB = "honest IndexNow indexing desk";

@@ -77,14 +77,10 @@ describe("AI spend leak estimator logic", () => {
     expect(result.ok).toBe(true);
   });
 
-  it("renders the estimator section on the homepage with honest defaults", () => {
+  it("keeps the estimator off the 2027 homepage", () => {
     const home = render("/");
-    expect(home).toContain('id="estimator"');
-    expect(home).toContain("Where does your AI spend leak?");
-    expect(home).toContain("Pick a provider above to see the first checks in a sprint.");
-    expect(home).toContain("Not a measurement or a promise.");
-    expect(home).toContain('href="/assessment?from=estimator"');
-    expect(home).not.toMatch(/you are wasting|average company saves|guaranteed saving/i);
+    expect(home).not.toContain('id="estimator"');
+    expect(home).not.toContain("Where does your AI spend leak?");
   });
 
   // Regression guard (preview QA crash): state updaters run after the event

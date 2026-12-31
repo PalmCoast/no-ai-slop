@@ -5,12 +5,14 @@ import { ENTERPRISE_PAGE_SEO, sitemapXml } from "../shared/seo";
 import { render } from "../src/entry-server";
 
 describe("enterprise offer and route contract", () => {
-  it("uses the service catalog on the homepage, in rendered offer pages and in llms.txt", () => {
+  it("uses the 2027 offer ladder on the homepage and keeps prior service pages in llms.txt", () => {
     const llms = readFileSync(new URL("../public/llms.txt", import.meta.url), "utf8");
     const home = render("/");
+    expect(home).toContain("$397");
+    expect(home).toContain("from $2,500");
+    expect(home).toContain("from $500/month");
+    expect(home).not.toContain("$3,500");
     for (const offer of Object.values(SERVICES)) {
-      expect(home).toContain(offer.priceLabel);
-      expect(home).toContain(offer.path);
       const line = llms.split("\n").find((text) => text.includes(`https://agenthiveinc.com${offer.path})`));
       expect(line).toContain(offer.name);
       expect(line).toContain(offer.priceLabel);

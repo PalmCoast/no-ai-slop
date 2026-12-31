@@ -179,6 +179,29 @@
 .sh-faqs summary { cursor: pointer; font-weight: 700; padding: 1rem .15rem; }
 .sh-faqs summary::marker { color: #765514; }
 .sh-faqs p { padding: 0 .15rem 1.05rem; }
+.sh-swarm {
+  background: #0e0f0c;
+  padding: 0 0 clamp(2rem, 5vw, 3.5rem);
+}
+.sh-swarm img {
+  width: 100%;
+  height: auto;
+  max-height: 28rem;
+  object-fit: cover;
+  border-radius: .6rem;
+}
+.sh-swarm p {
+  margin-top: 1.1rem;
+  max-width: 38rem;
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  line-height: 1.35;
+  color: var(--sh-ink);
+}
+.sh-offer .sh-buy { margin-top: 1.2rem; width: 100%; }
+.sh-offer .sh-link { margin-top: .4rem; }
+.sh-offer-price { color: #22231f; font-weight: 700; margin-bottom: .35rem; }
+.sh-buy-ink { margin-top: .9rem; }
+.sh-deliverables .sh-link { margin-top: .55rem; }
 .sh-close { border-bottom: 1px solid #514f3e; }
 .sh-close .sh-split { align-items: center; }
 .sh-section h2 + .sh-link { margin-top: .6rem; }

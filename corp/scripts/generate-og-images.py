@@ -122,13 +122,13 @@ def render(spec: dict, jpeg: bool = False) -> Image.Image:
 PAGES = [
     {
         "file": "og-home.png",
-        "eyebrow": "AI FINOPS & AGENT RELIABILITY",
-        "headline": "Stop paying for AI runs you don't need.",
-        "headline_size": 60,
+        "eyebrow": "PALM COAST, FL · 2027",
+        "headline": "Done-for-you AI builds for local businesses.",
+        "headline_size": 52,
         "gold_last_line": True,
-        "sub": "Free AI Spend Assessment, or the $2,500 Stabilization Sprint in 5 business days.",
-        "chips": ["Free assessment", "$2,500 sprint · 5 business days"],
-        "bars": True,
+        "sub": "First Deploy Starter is $397. Larger builds and monthly care start with a call.",
+        "chips": ["$397 starter", "from $2,500 builds"],
+        "bars": False,
     },
     {
         "file": "og-consult.png",

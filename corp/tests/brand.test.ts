@@ -83,22 +83,29 @@ describe("AgentHive Inc brand facts", () => {
     expect(HERO_WHAT).toMatch(/live, functional proof-of-concept and walk you through it/);
     // Build-first hero (2026-12-06): guard banned claims instead of the old CTO-only word list.
     expect(`${HERO_H1} ${HERO_WHAT}`).not.toMatch(/70k|guarantee|refund|money-back|risk-free|Smith/i);
-    expect(FOOTER_LINE).toBe("AgentHive Inc · Palm Coast, FL · firstdeploy.ai");
+    expect(FOOTER_LINE).toBe("AgentHive Inc · Palm Coast, FL · +1 320-335-6186 · firstdeploy.ai");
   });
 
-  it("prerenders the assessment as the primary path and retains direct sprint checkout", () => {
+  it("prerenders the 2027 offer ladder and First Deploy Starter checkout", () => {
     const home = render("/");
     const main = home.match(/<main>([\s\S]+?)<\/main>/)?.[1];
     expect(main).toBeDefined();
     expect(main).toContain(HOME_H1);
-    expect(main).toContain("20+ years");
+    expect(main).toContain("Our agents swarm in the hive, if you can dream it we can build it or fix it");
+    expect(main).toContain("First Deploy Starter");
+    expect(main).toContain("$397");
+    expect(main).toContain("AgentHive Build");
+    expect(main).toContain("from $2,500");
+    expect(main).toContain("Monthly care");
+    expect(main).toContain("from $500/month");
+    expect(main).toContain("water-treatment manufacturer");
+    expect(main).toContain("https://buy.stripe.com/28E4gz2Es5yPdL7gOK2ZO2w");
+    expect(main).toContain("client_reference_id=direct_agenthive_home");
+    expect(main).toContain('data-product="fd-starter-2027"');
+    expect(main).toContain("https://firstdeploy.ai/");
+    expect(main).toContain("/triage?from=home-hero");
+    expect(main).not.toMatch(/\$3,500|\/go\/sprint|\/go\/retainer|whop\.com|prototype|netlify\.app|Ad Sprint/i);
     expect(main).not.toContain("70+");
-    expect(main).toContain('href="/assessment?from=home-hero"');
-    expect(main).toContain("Five business days from kickoff");
-    expect(main).toContain("No retainer required");
-    expect(main).not.toMatch(/prototype|\/go\/retainer|netlify\.app|Ad Sprint/i);
-    const checkoutSlots = [...home.matchAll(/href="\/go\/sprint\?from=([^"]+)" data-product="sprint2500"/g)].map((m) => m[1]);
-    expect(checkoutSlots).toEqual(["home-hero", "home-close"]);
   });
 
   it("About keeps Inc vs LLC, the shop line, and the 320 consult line", () => {
@@ -121,12 +128,14 @@ describe("AgentHive Inc brand facts", () => {
     expect(layout).not.toMatch(/OTHER_HIVES|agenthive\.io|agenthive\.co\b/);
   });
 
-  it("footer leads to enterprise services and separates the application portfolio", () => {
+  it("footer shows AgentHive Inc, Palm Coast, the phone, and firstdeploy.ai", () => {
     const footer = render("/").split("<footer")[1];
-    for (const path of ["/assessment?from=home-footer", "/consult", "/concierge", "/trust", "/labs", FD_URL]) {
-      expect(footer).toContain(`href="${path}"`);
-    }
-    expect(footer).not.toMatch(/brooms\.ai|netlify\.app|\/triage|href="\/ads|ram-deals/);
+    expect(footer).toContain("AgentHive Inc");
+    expect(footer).toContain("Palm Coast, FL");
+    expect(footer).toContain("+1 320-335-6186");
+    expect(footer).toContain(`href="${FD_URL}"`);
+    expect(footer).toContain('href="/trust"');
+    expect(footer).not.toMatch(/brooms\.ai|netlify\.app|href="\/ads|ram-deals|\$3,500|\/consult|\/concierge|claude-desktop|Barrington|32137/);
   });
 
   it("does not ship delivery promises or guarantee wording", () => {
@@ -175,6 +184,8 @@ describe("AgentHive Inc brand facts", () => {
         .replace(/https:\/\/firstdeploy\.ai[^\s"'`]*/g, "")
         .replace(/firstdeploy\.ai/g, "")
         .replace(/FD_NAME/g, "First Deploy AI")
+        .replace(/First Deploy Starter/g, "")
+        .replace(/FD_STARTER_NAME/g, "")
         .replace(/FD_URL/g, "")
         .replace(/FD_CHECK_URL/g, "")
         .replace(/FD_CONSULT_URL/g, "")

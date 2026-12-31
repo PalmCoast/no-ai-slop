@@ -17,6 +17,12 @@ import {
   HOME_DESCRIPTION,
   HOME_H1,
   HOME_LEDE,
+  FD_STARTER_NAME,
+  FD_STARTER_STRIPE_URL,
+  BUILD_NAME,
+  CARE_NAME,
+  CALL_CTA_LABEL,
+  fdStarterCheckoutHref,
   HIVE_CONSULT_URL,
   INDEXME_NAME,
   LEGAL_NAME,
@@ -26,7 +32,6 @@ import {
   PICKS_URL,
   HIVE_CONSULT_PATH,
   SPRINT_BUY_LABEL,
-  SPRINT_GO_HREF,
   SPRINT_NAME,
   SPRINT_NEXT_STEP,
   SPRINT_PRICE_AMOUNT,
@@ -96,7 +101,7 @@ export type SeoPage = {
 };
 
 const OG_HOME = `${BRAND_URL}/og-home.png`;
-const OG_HOME_ALT = "AgentHive Inc — Stop paying for AI runs you don't need. Free assessment or the $2,500 sprint in 5 business days.";
+const OG_HOME_ALT = "AgentHive Inc — Done-for-you AI builds for small businesses in Palm Coast, FL.";
 
 const ENTERPRISE_ROUTE_DETAILS = [
   { path: ASSESSMENT_PATH, h1: "Free AI Spend Assessment", title: "Free AI Spend Assessment", description: SERVICES.assessment.summary, ogImage: `${BRAND_URL}/og-assessment.png`, ogImageAlt: "Free AI Spend Assessment from AgentHive Inc: no bill upload or system access needed to start.", lastmod: "2026-12-15" },
@@ -117,13 +122,13 @@ export const ENTERPRISE_PAGE_SEO: SeoPage[] = [
 export const PAGE_SEO: SeoPage[] = [
   {
     path: "/",
-    lastmod: "2026-12-15",
+    lastmod: "2026-12-31",
     ogImage: OG_HOME,
     ogImageAlt: OG_HOME_ALT,
-    title: `${POSITIONING} | AgentHive Inc`,
+    title: `Done-for-you AI builds for small businesses | AgentHive Inc`,
     description: HOME_DESCRIPTION,
     h1: HOME_H1,
-    bodyHtml: `<main id="route-home" class="section"><div class="container"><p>${POSITIONING}</p><h1 class="display">${HOME_H1}</h1><p class="lede">${HOME_LEDE}</p><p><a href="${ASSESSMENT_PATH}">Get your free AI spend assessment</a> · <a href="${sprintCheckoutProps("home-prerender").href}">${SPRINT_BUY_LABEL}</a></p><p><a href="/consult">Read the full sprint scope</a>.</p></div></main>`,
+    bodyHtml: `<main id="route-home" class="section"><div class="container"><p>${POSITIONING}</p><h1 class="display">${HOME_H1}</h1><p class="lede">${HOME_LEDE}</p><p><a href="${fdStarterCheckoutHref("home")}">${FD_STARTER_NAME}</a> · <a href="/triage">${CALL_CTA_LABEL}</a> · <a href="${FD_URL}">firstdeploy.ai</a></p><p>${BUILD_NAME}, ${CARE_NAME}.</p></div></main>`,
   },
   ...ENTERPRISE_PAGE_SEO,
   {
@@ -446,11 +451,11 @@ export function organizationJsonLd() {
         sameAs: [...ORG_SAME_AS],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "AI ops for funded teams",
+          name: "Done-for-you AI builds and automations",
           itemListElement: [
-            { "@type": "Offer", name: "Free 30-minute Architecture & Spend Triage", price: "0.00", priceCurrency: "USD", url: TRIAGE_URL },
-            { "@type": "Offer", name: SPRINT_NAME, description: "Fixed price, delivered in 5 business days. Cut AI agent spend and stop loops, drift and redundant runs.", price: SPRINT_PRICE_AMOUNT, priceCurrency: "USD", url: `${BRAND_URL}/consult` },
-            monthlyOffer(CONCIERGE_NAME, CONCIERGE_PRICE_AMOUNT, CONCIERGE_URL),
+            { "@type": "Offer", name: FD_STARTER_NAME, description: "One working AI automation, live in 5 business days.", price: "397.00", priceCurrency: "USD", url: FD_STARTER_STRIPE_URL },
+            { "@type": "Offer", name: BUILD_NAME, description: "A custom AI system built around how the business runs.", priceCurrency: "USD", url: TRIAGE_URL, priceSpecification: { "@type": "PriceSpecification", minPrice: "2500.00", priceCurrency: "USD" } },
+            monthlyOffer(CARE_NAME, "500.00", TRIAGE_URL),
           ],
         },
       },
@@ -465,7 +470,7 @@ export function organizationJsonLd() {
         address,
         areaServed: "US",
         parentOrganization: { "@id": orgId },
-        description: `${BRAND_NAME} is AI ops for funded teams of 30 to 200: a free 30-minute Architecture & Spend Triage, a $2,500 Agent Audit & Stabilization Sprint delivered in 5 business days, and a $3,500/mo Fractional AI Ops retainer. ${ADDRESS_LINE}.`,
+        description: `${BRAND_NAME} builds and runs AI automations for small and mid-size businesses, local Northeast Florida first. First Deploy Starter is $397. AgentHive Build starts at $2,500. Monthly care starts at $500. ${ADDRESS_LINE}.`,
       },
     ],
   };
@@ -546,7 +551,7 @@ function homeService(slug: string, name: string, description: string, offer: Rec
     "@id": `${BRAND_URL}/#service-${slug}`,
     name,
     description,
-    serviceType: "AI agent spend audit and AI operations",
+    serviceType: "Done-for-you AI builds and automations",
     provider: { "@id": `${BRAND_URL}/#organization` },
     areaServed: { "@type": "Country", name: "United States" },
     offers: offer,
@@ -625,7 +630,7 @@ export function jsonLdFor(page: SeoPage): object | null {
         {
           ...org,
           alternateName: ["AgentHive", "agenthiveinc.com"],
-          description: `${BRAND_NAME} provides ${POSITIONING}. ${FD_NAME} is its implementation service brand.`,
+          description: `${BRAND_NAME} provides ${POSITIONING} for small and mid-size businesses. First Deploy Starter is the starter offer at firstdeploy.ai.`,
           founder: { "@id": DANIEL_ID },
           brand: { "@type": "Brand", name: FD_NAME, url: FD_URL },
         },
@@ -638,7 +643,7 @@ export function jsonLdFor(page: SeoPage): object | null {
           name: BRAND_NAME,
           publisher: { "@id": orgId },
         },
-        homeService("sprint", SPRINT_NAME, HOME_DESCRIPTION, { "@type": "Offer", price: SPRINT_PRICE_AMOUNT, priceCurrency: "USD", url: `${BRAND_URL}${SPRINT_GO_HREF}` }),
+        homeService("starter", FD_STARTER_NAME, "One working AI automation, live in 5 business days.", { "@type": "Offer", price: "397.00", priceCurrency: "USD", url: FD_STARTER_STRIPE_URL }),
         { ...faqPage(HOME_FAQS), "@id": `${BRAND_URL}/#faq` },
       ],
     };
